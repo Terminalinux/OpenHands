@@ -175,7 +175,7 @@ function MCPSettingsScreen() {
                 onClick={handleAddRuflo}
                 isDisabled={isLoading || isAddingMcpServer}
               >
-                Ruflo · Add MCP Server
+                Ruflo · {t(I18nKey.SETTINGS$MCP_ADD_SERVER)}
               </BrandButton>
             )}
           </div>
