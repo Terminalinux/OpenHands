@@ -362,6 +362,10 @@ class ActionExecutionClient(Runtime):
     def browse_interactive(self, action: BrowseInteractiveAction) -> Observation:
         return self.send_action_for_execution(action)
 
+    def _mcp_network_env(self) -> dict[str, str]:
+        """Optional connection settings for sandboxed MCP processes."""
+        return {}
+
     def get_mcp_config(
         self, extra_stdio_servers: list[MCPStdioServerConfig] | None = None
     ) -> MCPConfig:
@@ -407,6 +411,12 @@ class ActionExecutionClient(Runtime):
             stdio_tools = [
                 server.model_dump(mode='json') for server in combined_servers
             ]
+            # The MCP stdio transport filters the parent process environment.
+            # Keep network defaults local to the outgoing runtime request.
+            defaults = self._mcp_network_env()
+            if defaults:
+                for tool in stdio_tools:
+                    tool['env'] = {**defaults, **tool.get('env', {})}
             stdio_tools.sort(key=lambda x: x.get('name', ''))  # Sort by server name
 
             self.log(

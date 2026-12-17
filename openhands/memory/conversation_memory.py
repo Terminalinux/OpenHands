@@ -236,6 +236,19 @@ class ConversationMemory:
         ) or (isinstance(action, CmdRunAction) and action.source == 'agent'):
             tool_metadata = action.tool_call_metadata
 
+            if (
+                isinstance(action, CmdRunAction)
+                and action.is_static
+                and tool_metadata is None
+                and action.source == 'agent'
+            ):
+                # Operator-defined plan checks are dispatched by the controller.
+                return [
+                    Message(
+                        role='assistant', content=[TextContent(text=action.message)]
+                    )
+                ]
+
             # Allow user actions to skip tool metadata validation
             if action.source == 'user' and tool_metadata is None:
                 # For user-initiated actions without tool metadata, create a simple message
@@ -390,9 +403,9 @@ class ConversationMemory:
             # and the observation content should not have been modified after initialization
             # we keep this truncation for backwards compatibility for a time
             if obs.tool_call_metadata is None:
-                # if it doesn't have tool call metadata, it was triggered by a user action
+                origin = 'controller' if obs.source == 'agent' else 'user'
                 text = truncate_content(
-                    f'\nObserved result of command executed by user:\n{obs.to_agent_observation()}',
+                    f'\nObserved result of command executed by {origin}:\n{obs.to_agent_observation()}',
                     max_message_chars,
                 )
             else:

@@ -10,7 +10,13 @@ describe("Ruflo MCP preset", () => {
     expect(createRufloMcpServer()).toEqual({
       name: "ruflo",
       command: "npx",
-      args: ["-y", `@claude-flow/cli@${RUFLO_CLI_VERSION}`, "mcp", "start"],
+      args: [
+        "-y",
+        `--package=@claude-flow/cli@${RUFLO_CLI_VERSION}`,
+        "claude-flow",
+        "mcp",
+        "start",
+      ],
       env: { CLAUDE_FLOW_MCP_TRANSPORT: "stdio" },
     });
     expect(RUFLO_CLI_VERSION).toBe("3.88.0");

@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
+import { useProductionEnabled } from "#/hooks/query/use-production";
 
 import { useConversationId } from "#/hooks/use-conversation-id";
 import { useCommandStore } from "#/state/command-store";
@@ -150,6 +151,7 @@ function AppContent() {
     t,
   ]);
 
+  const production = useProductionEnabled();
   const isV0Conversation = conversation?.conversation_version === "V0";
 
   const content = (
@@ -161,7 +163,7 @@ function AppContent() {
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4.5 pt-2 lg:pt-0">
             <ConversationNameWithStatus />
-            <ConversationTabs />
+            <ConversationTabs production={production && isV0Conversation} />
           </div>
 
           <ConversationMain />

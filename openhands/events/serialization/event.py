@@ -6,6 +6,11 @@ from typing import Any
 from pydantic import BaseModel
 
 from openhands.events import Event, EventSource
+from openhands.events.action import (
+    ActionConfirmationStatus,
+    FileEditAction,
+    FileReadAction,
+)
 from openhands.events.serialization.action import action_from_dict
 from openhands.events.serialization.observation import observation_from_dict
 from openhands.events.serialization.utils import remove_fields
@@ -99,6 +104,13 @@ def _convert_pydantic_to_dict(obj: BaseModel | dict) -> dict:
 
 def event_to_dict(event: 'Event') -> dict:
     props = asdict(event)
+    # Preserve pending and rejected decisions through the EventStream round
+    # trip. The 0.62 sandbox accepts the original wire format once confirmed.
+    if (
+        isinstance(event, (FileReadAction, FileEditAction))
+        and event.confirmation_state == ActionConfirmationStatus.CONFIRMED
+    ):
+        props.pop('confirmation_state', None)
     d = {}
     for key in TOP_KEYS:
         if hasattr(event, key) and getattr(event, key) is not None:

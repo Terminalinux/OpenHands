@@ -9,7 +9,13 @@ export function createRufloMcpServer(): MCPStdioServer {
   return {
     name: RUFLO_MCP_SERVER_NAME,
     command: "npx",
-    args: ["-y", `@claude-flow/cli@${RUFLO_CLI_VERSION}`, "mcp", "start"],
+    args: [
+      "-y",
+      `--package=@claude-flow/cli@${RUFLO_CLI_VERSION}`,
+      "claude-flow",
+      "mcp",
+      "start",
+    ],
     env: { CLAUDE_FLOW_MCP_TRANSPORT: "stdio" },
   };
 }

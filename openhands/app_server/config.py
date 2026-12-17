@@ -172,7 +172,11 @@ def config_from_env() -> AppServerConfig:
         elif os.getenv('RUNTIME') in ('local', 'process'):
             config.sandbox_spec = ProcessSandboxSpecServiceInjector()
         else:
-            config.sandbox_spec = DockerSandboxSpecServiceInjector()
+            # V0 list/get also resolve this injector for compatibility. Do
+            # not download an unrelated Agent Server image when V1 is off.
+            config.sandbox_spec = DockerSandboxSpecServiceInjector(
+                pull_if_missing=os.getenv('ENABLE_V1') != '0'
+            )
 
     if config.app_conversation_info is None:
         config.app_conversation_info = SQLAppConversationInfoServiceInjector()

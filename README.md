@@ -30,6 +30,12 @@
 
 🙌 Welcome to OpenHands, a [community](COMMUNITY.md) focused on AI-driven development. We’d love for you to [join us on Slack](https://dub.sh/openhands).
 
+### Production plans in this fork
+
+Open **Team** in a Docker-backed CodeAct conversation to assign specialists, review dependencies, and run one project-wide verification after implementation. Start from a repository or import a project ZIP in a new conversation. Deployment is optional and requires a separate approval.
+
+[Setup and use](docs/integrations/production-plans.md) · [Русская инструкция](docs/integrations/production-plans.ru.md) · [Design decisions](docs/integrations/production-plan.md) · [Validation results](docs/integrations/production-validation.md)
+
 There are a few ways to work with OpenHands:
 
 ### OpenHands Software Agent SDK

@@ -45,9 +45,12 @@ export function ConfirmationButtons() {
       }
 
       addSubmittedEventId(awaitingAction.id);
-      send(generateAgentStateChangeEvent(state));
+      send({
+        ...generateAgentStateChangeEvent(state),
+        cause: awaitingAction.id,
+      });
     },
-    [send, addSubmittedEventId],
+    [send, addSubmittedEventId, awaitingAction],
   );
 
   // Handle keyboard shortcuts

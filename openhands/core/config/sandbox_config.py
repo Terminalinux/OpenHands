@@ -42,6 +42,8 @@ class SandboxConfig(BaseModel):
         docker_runtime_kwargs: Additional keyword arguments to pass to the Docker runtime when running containers.
             This should be a Python dictionary literal string that will be parsed into a dictionary.
         trusted_dirs: List of directories that can be trusted to run the OpenHands CLI.
+        forward_mcp_network_env: Propagate non-secret Docker proxy and CA settings to stdio tools.
+        enable_vscode: Launch OpenVSCode when the UI can reach the sandbox port.
         vscode_port: The port to use for VSCode. If None, a random port will be chosen.
             This is useful when deploying OpenHands in a remote machine where you need to expose a specific port.
     """
@@ -85,8 +87,14 @@ class SandboxConfig(BaseModel):
     remote_runtime_resource_factor: int = Field(default=1)
     enable_gpu: bool = Field(default=False)
     docker_runtime_kwargs: dict | None = Field(default=None)
+    persist_conversation_workspace: bool = Field(
+        default=False,
+        description='Keep each Docker conversation workspace on its own named volume until the conversation is deleted.',
+    )
     selected_repo: str | None = Field(default=None)
     trusted_dirs: list[str] = Field(default_factory=list)
+    forward_mcp_network_env: bool = Field(default=False)
+    enable_vscode: bool = Field(default=True)
     vscode_port: int | None = Field(default=None)
     volumes: str | None = Field(
         default=None,

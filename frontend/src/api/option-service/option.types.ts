@@ -8,6 +8,7 @@ export interface GetConfigResponse {
   PROVIDERS_CONFIGURED?: Provider[];
   AUTH_URL?: string;
   FEATURE_FLAGS: {
+    PRODUCTION_PLANS?: boolean;
     ENABLE_BILLING: boolean;
     HIDE_LLM_SETTINGS: boolean;
     ENABLE_JIRA: boolean;

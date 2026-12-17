@@ -171,3 +171,95 @@ def test_volumes_default_mode():
 
     # Assert that the mode remains 'rw' (default)
     assert volumes[os.path.abspath('/host/path')]['mode'] == 'rw'
+
+
+def test_workspace_volume_is_separate_and_guards_against_collisions(
+    config, mock_docker_client
+):
+    from openhands.runtime.impl.docker.docker_runtime import (
+        WORKSPACE_LABEL,
+        _workspace_name,
+    )
+
+    runtime = DockerRuntime.__new__(DockerRuntime)
+    runtime.config = config
+    runtime.sid = 'one'
+    runtime.docker_client = mock_docker_client
+    config.sandbox.volumes = 'libraries:/opt/libraries:ro'
+    assert runtime._process_volumes() == {
+        'libraries': {'bind': '/opt/libraries', 'mode': 'ro'}
+    }
+    config.sandbox.persist_conversation_workspace = True
+    name = _workspace_name('one')
+    assert name != _workspace_name('two')
+    volume = mock_docker_client.volumes.create.return_value
+    volume.attrs = {'Labels': {}}
+    with pytest.raises(ValueError, match='unmanaged'):
+        runtime._process_volumes()
+    volume.attrs = {'Labels': {WORKSPACE_LABEL: name}}
+    assert runtime._process_volumes()[name] == {'bind': '/workspace', 'mode': 'rw'}
+    config.sandbox.volumes = 'other:/workspace:rw'
+    with pytest.raises(ValueError, match='existing'):
+        runtime._process_volumes()
+
+
+@pytest.mark.asyncio
+async def test_conversation_deletion_only_removes_managed_volume(mock_docker_client):
+    from docker.errors import NotFound
+
+    from openhands.runtime.impl.docker.docker_runtime import (
+        WORKSPACE_LABEL,
+        _workspace_name,
+    )
+
+    mock_docker_client.containers.get.side_effect = NotFound('already removed')
+    volume = mock_docker_client.volumes.get.return_value
+    volume.attrs = {'Labels': None}
+    await DockerRuntime.delete('one')
+    volume.remove.assert_not_called()
+    volume.attrs = {'Labels': {WORKSPACE_LABEL: _workspace_name('one')}}
+    await DockerRuntime.delete('one')
+    volume.remove.assert_called_once_with()
+
+
+def test_mcp_network_env_is_opt_in_and_excludes_credentials(
+    mock_docker_client, config, event_stream, llm_registry
+):
+    from openhands.core.config.mcp_config import MCPStdioServerConfig
+
+    runtime = DockerRuntime(config, event_stream, llm_registry, sid='network-test')
+    runtime.container = mock_docker_client.containers.get.return_value
+    runtime.container.attrs['Config']['Env'] += [
+        'HTTPS_PROXY=http://proxy.test:8080',
+        'NO_PROXY=localhost,127.0.0.1',
+        'SSL_CERT_FILE=/run/ca.pem',
+        'HTTP_PROXY=http://name:password@proxy.test',
+        'https_proxy=https://proxy.test/?token=hidden',
+        'http_proxy=http://[invalid',
+        'GITHUB_TOKEN=private',
+        'LLM_API_KEY=private',
+    ]
+    assert runtime._mcp_network_env() == {}
+    runtime.config.sandbox.forward_mcp_network_env = True
+    assert runtime._mcp_network_env() == {
+        'HTTPS_PROXY': 'http://proxy.test:8080',
+        'NO_PROXY': 'localhost,127.0.0.1',
+        'SSL_CERT_FILE': '/run/ca.pem',
+    }
+    server = MCPStdioServerConfig(
+        name='fetch',
+        command='uvx',
+        args=['mcp-server-fetch'],
+        env={'SSL_CERT_FILE': '/custom.pem'},
+    )
+    with patch.object(runtime, '_send_action_server_request') as send:
+        send.return_value.status_code = 200
+        send.return_value.json.return_value = {}
+        runtime.get_mcp_config([server])
+        payload = send.call_args.kwargs['json']
+        assert payload[0]['env'] == {
+            'HTTPS_PROXY': 'http://proxy.test:8080',
+            'NO_PROXY': 'localhost,127.0.0.1',
+            'SSL_CERT_FILE': '/custom.pem',
+        }
+    assert server.env == {'SSL_CERT_FILE': '/custom.pem'}

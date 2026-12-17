@@ -346,6 +346,20 @@ class ConversationService {
     return data;
   }
 
+  static async readFile(
+    conversationId: string,
+    file: string,
+    signal: AbortSignal,
+  ) {
+    const url = `${this.getConversationUrl(conversationId)}/select-file`;
+    const { data } = await openHands.get<{ code: string }>(url, {
+      params: { file },
+      headers: this.getConversationHeaders(),
+      signal,
+    });
+    return data.code;
+  }
+
   /**
    * Retrieve the list of files available in the workspace
    * @param conversationId ID of the conversation

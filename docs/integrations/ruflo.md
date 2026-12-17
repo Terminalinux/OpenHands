@@ -2,6 +2,10 @@
 
 This integration adds Ruflo as an optional MCP tool provider. It does not replace OpenHands agent, workspace, runtime, permission, confirmation, git, or conversation systems, and it does not vendor or fork Ruflo source files.
 
+For operator-reviewed team execution, see [Production plans](production-plans.md). The built-in plan runner works without Ruflo or a Claude account. The optional package publishes multiple executables, so the preset explicitly selects `claude-flow`. Replace earlier saved presets manually to use these arguments.
+
+The pinned CLI advertised 400 tools in a clean STDIO discovery check. Review the tool list before enabling the integration. Some providers limit the number of tool definitions per request and compact models have limited context. The CLI and its dependencies also require disk space inside the sandbox. Production plans work independently of this optional server.
+
 ## What the integration adds
 
 Ruflo MCP exposes orchestration and supporting tool families such as agent/swarm coordination, memory and vector retrieval, intelligence/learning, security analysis, and selected browser/system capabilities. The exact tools are discovered from the installed Ruflo CLI at runtime; optional capabilities can vary by installation.
@@ -21,7 +25,7 @@ The preset is intentionally pinned to upstream CLI package version `3.88.0`:
 {
   "name": "ruflo",
   "command": "npx",
-  "args": ["-y", "@claude-flow/cli@3.88.0", "mcp", "start"],
+  "args": ["-y", "--package=@claude-flow/cli@3.88.0", "claude-flow", "mcp", "start"],
   "env": {
     "CLAUDE_FLOW_MCP_TRANSPORT": "stdio"
   }

@@ -8,6 +8,8 @@ import {
 } from "react-router";
 import "./tailwind.css";
 import "./index.css";
+// Home, Team and Code share these scoped rules across client-side navigation.
+import "./components/features/production/production.css";
 import React from "react";
 import { Toaster } from "react-hot-toast";
 

@@ -31,10 +31,8 @@ function MCPSettingsScreen() {
   const { t } = useTranslation();
   const { data: settings, isLoading } = useSettings();
   const { mutate: deleteMcpServer } = useDeleteMcpServer();
-  const {
-    mutate: addMcpServer,
-    isPending: isAddingMcpServer,
-  } = useAddMcpServer();
+  const { mutate: addMcpServer, isPending: isAddingMcpServer } =
+    useAddMcpServer();
   const { mutate: updateMcpServer } = useUpdateMcpServer();
 
   const [view, setView] = useState<"list" | "add" | "edit">("list");
@@ -175,7 +173,7 @@ function MCPSettingsScreen() {
                 onClick={handleAddRuflo}
                 isDisabled={isLoading || isAddingMcpServer}
               >
-                Ruflo · {t(I18nKey.SETTINGS$MCP_ADD_SERVER)}
+                {`Ruflo · ${t(I18nKey.SETTINGS$MCP_ADD_SERVER)}`}
               </BrandButton>
             )}
           </div>

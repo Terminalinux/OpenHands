@@ -156,7 +156,8 @@ async def get_vscode_url(
     try:
         runtime: Runtime = conversation.runtime
         logger.debug(f'Runtime type: {type(runtime)}')
-        logger.debug(f'Runtime VSCode URL: {runtime.vscode_url}')
+        if runtime.config.sandbox.enable_vscode is False:
+            return JSONResponse(content={'vscode_url': None, 'workspace_files': True})
         return JSONResponse(
             status_code=status.HTTP_200_OK, content={'vscode_url': runtime.vscode_url}
         )

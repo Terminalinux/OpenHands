@@ -354,6 +354,16 @@ class WebSession:
 
     async def dispatch(self, data: dict) -> None:
         event = event_from_dict(data.copy())
+        controller = self.agent_session.controller
+        if (
+            controller
+            and controller.production
+            and not controller.production.allow_client(event)
+        ):
+            await self.send_error(
+                'Use the production plan controls or respond to the current approval.'
+            )
+            return
         # This checks if the model supports images
         if isinstance(event, MessageAction) and event.image_urls:
             controller = self.agent_session.controller
