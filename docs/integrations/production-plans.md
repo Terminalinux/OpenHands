@@ -42,6 +42,8 @@ The workspace path restriction is a lexical guard. Docker remains the isolation 
 
 ## Memory and reuse
 
+To start with a reviewable three-task plan, download the [English](templates/production.en.json) or [Russian](templates/production.ru.json) template using **Download raw file** in GitHub. Connect the project, open **Team** and choose **Import template**. This replaces the editable task list. The developer implements the feature, the quality engineer writes acceptance scenarios without running commands, and the reviewer inspects both. Add a goal, a project-wide final check and any release commands before approval. The template contains no commands or authorizations.
+
 **Memory** stores up to 12 operator-written notes of 800 characters each in the conversation's existing state. The bookmark on an event records a reference and opens an empty note. Planning and subsequent assignments receive the saved notes. Removing a note affects future prompts. It cannot revoke a provider request already sent. Common credentials and configured secret values are rejected as a precaution. Never rely on pattern matching to detect every secret.
 
 Templates download only task IDs, roles, deliverables, permissions and dependency edges. Review these strings before sharing. Imports have a 64 KiB limit. Goals, commands, decisions, memory and run state are excluded. The panel tracks one current plan per conversation. Earlier tool events remain in the conversation history when you start a new plan.

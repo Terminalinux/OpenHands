@@ -45,6 +45,23 @@ def exercise(page: Page, origin: str, cid: str, archive: Path, invalid: Path):
     assert snapshot['record']['status'] == 'idle'
     assert snapshot['workspace'].endswith('/' + project['folder'])
     assert project['sha256'] == digest
+    templates = Path(__file__).resolve().parents[2] / 'docs/integrations/templates'
+    # A template replaces the graph without importing authorization or commands.
+    start = panel.get_by_role('button', name='Approve and start plan')
+    check = panel.get_by_label('Final check', exact=True)
+    for language, reviewer in [('en', 'Reviewer'), ('ru', 'Рецензент')]:
+        panel.get_by_label('Import template', exact=True).set_input_files(
+            templates / f'production.{language}.json'
+        )
+        roles = panel.get_by_label('Specialist role')
+        expect(roles).to_have_count(3)
+        expect(roles.last).to_have_value(reviewer)
+        expect(panel.get_by_label('Permissions').last).to_have_value('review')
+        expect(goal).to_have_value('Preserve this draft')
+        expect(check).to_have_value('')
+        expect(start).to_be_disabled()
+    check.fill('test -s README.md')
+    expect(start).to_be_enabled()
     page.get_by_role('button', name='Code', exact=True).click()
     files = page.get_by_role('region', name='Workspace files')
     files.get_by_role('button', name=project['folder'] + '/').click()
