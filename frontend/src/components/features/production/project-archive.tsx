@@ -2,19 +2,23 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FileArchive, FolderCheck } from "lucide-react";
 import { ProductionSnapshot } from "#/api/production/production.types";
+import { useStudioCopy } from "../studio/copy";
 import type { useProjectImport } from "#/hooks/mutation/use-production-command";
 
 export function ProjectArchive({
+  chosen,
   snapshot,
   upload,
   disabled,
   errorMessage,
 }: {
+  chosen?: File;
   snapshot: ProductionSnapshot;
   upload: ReturnType<typeof useProjectImport>;
   disabled: boolean;
   errorMessage: (error: unknown) => string;
 }) {
+  const c = useStudioCopy();
   const { t } = useTranslation();
   const chooser = useRef<HTMLInputElement>(null);
   const [invalid, setInvalid] = useState(false);
@@ -52,6 +56,23 @@ export function ProjectArchive({
   };
   return (
     <div className="oh-archive">
+      {chosen && (
+        <div className="oh-stack oh-chosen">
+          <strong>
+            {c.fileChosen} · {chosen.name}
+          </strong>
+          <small>{c.filePrivacy}</small>
+          <button
+            className="oh-btn oh-primary"
+            type="button"
+            disabled={disabled}
+            onClick={() => select(chosen)}
+          >
+            <FileArchive size={16} />
+            {c.confirmImport}
+          </button>
+        </div>
+      )}
       <div className="oh-line oh-wrap">
         <input
           hidden

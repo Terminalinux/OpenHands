@@ -1,19 +1,19 @@
 /* Scoped to the OSS conversation panel and its workspace entry. */
 .oh-production {
   color-scheme: dark;
-  --oh-bg: #15181e;
-  --oh-inset: #101318;
-  --oh-panel: #20242c;
-  --oh-soft: #292e37;
-  --oh-line: #3b414c;
-  --oh-ink: #f3f4f7;
-  --oh-muted: #abb4c4;
-  --oh-gold: #e7cf82;
-  --oh-gold-ink: #241e0b;
-  --oh-ok: #8dd8ba;
+  --oh-bg: #101422;
+  --oh-inset: #0c1020;
+  --oh-panel: #171c2d;
+  --oh-soft: #202740;
+  --oh-line: #303952;
+  --oh-ink: #f3f5ff;
+  --oh-muted: #a9b4d0;
+  --oh-accent: #ada7ff;
+  --oh-accent-ink: #10102a;
+  --oh-ok: #5cdebb;
   --oh-bad: #ffa79f;
-  --oh-info: #9dbeff;
-  --oh-focus: #b7cdf8;
+  --oh-info: #75d9ff;
+  --oh-focus: #9baaff;
   color: var(--oh-ink);
   font-size: 1rem;
   line-height: 1.5;
@@ -22,15 +22,15 @@
 }
 .oh-production[data-tone="light"] {
   color-scheme: light;
-  --oh-bg: #f7f8fa;
+  --oh-bg: #f7f8ff;
   --oh-inset: #fff;
-  --oh-panel: #f1f3f7;
-  --oh-soft: #e4e9f0;
-  --oh-line: #c8d0db;
-  --oh-ink: #161b25;
-  --oh-muted: #475569;
-  --oh-gold: #795500;
-  --oh-gold-ink: white;
+  --oh-panel: #eef1ff;
+  --oh-soft: #e6e9fd;
+  --oh-line: #ced4eb;
+  --oh-ink: #151934;
+  --oh-muted: #505c76;
+  --oh-accent: #5945cb;
+  --oh-accent-ink: white;
   --oh-ok: #126443;
   --oh-bad: #ab302b;
   --oh-info: #2b54a4;
@@ -114,21 +114,21 @@
   color: var(--oh-ink);
 }
 .oh-production .oh-primary {
-  background: var(--oh-gold);
-  color: var(--oh-gold-ink);
+  background: var(--oh-accent);
+  color: var(--oh-accent-ink);
   border-color: transparent;
   font-weight: 650;
   min-height: 2.6rem;
 }
 .oh-production .oh-primary:not(:disabled):hover {
-  background: color-mix(in srgb, var(--oh-gold), var(--oh-ink) 12%);
+  background: color-mix(in srgb, var(--oh-accent), var(--oh-ink) 12%);
   border-color: transparent;
 }
 .oh-production .oh-danger {
   color: var(--oh-bad);
 }
 .oh-production .oh-accent {
-  color: var(--oh-gold);
+  color: var(--oh-accent);
 }
 .oh-production :is(small, time, .oh-muted, .oh-links, .oh-subline, .oh-deps) {
   font-size: 0.875rem;
@@ -182,72 +182,6 @@
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
-.oh-home {
-  width: min(100% - 3rem, 54rem);
-  margin: 0 auto;
-}
-.oh-home-nav {
-  margin-bottom: 1.5rem;
-}
-.oh-home h1 {
-  font-size: 1.65rem;
-}
-.oh-hero {
-  border-radius: 1rem;
-  padding: clamp(1.3rem, 4cqi, 2.25rem);
-  background: linear-gradient(110deg, var(--oh-bg), var(--oh-panel));
-  border: 1px solid var(--oh-line);
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-.oh-intro {
-  flex: 1;
-}
-.oh-intro .oh-accent {
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-.oh-hero h2 {
-  font-size: clamp(1.55rem, 4.5cqi, 2.25rem);
-  margin: 0.65rem 0 0.6rem;
-  letter-spacing: -0.04em;
-}
-.oh-hero p {
-  color: var(--oh-muted);
-  max-width: 32rem;
-  margin-bottom: 1.35rem;
-}
-.oh-hero .oh-wrap {
-  gap: 0.5rem 1.25rem;
-}
-.oh-diagram {
-  width: 33%;
-  max-width: 16rem;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--oh-gold);
-  aspect-ratio: 243/152;
-  background-image: radial-gradient(var(--oh-line) 0.9px, transparent 0.9px);
-  background-size: 13px 13px;
-}
-.oh-diagram > svg {
-  width: 100%;
-  position: absolute;
-  inset: 0;
-}
-.oh-diagram span {
-  display: grid;
-  place-items: center;
-  width: 21%;
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--oh-gold), transparent 45%);
-  border-radius: 28%;
-  background: var(--oh-bg);
-  z-index: 1;
-}
 .oh-runs {
   margin-top: 1.6rem;
 }
@@ -263,7 +197,7 @@
   border-bottom: 1px solid var(--oh-line);
 }
 .oh-run:hover strong {
-  color: var(--oh-gold);
+  color: var(--oh-accent);
 }
 .oh-run strong,
 .oh-run .oh-muted {
@@ -272,69 +206,12 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-[data-production="true"] > div:not(.oh-home) > div {
-  width: min(100% - 3rem, 54rem);
-  min-width: 0;
-  max-width: 54rem;
-  padding-inline: 0;
-  margin-inline: auto;
-}
-[data-production="true"] [data-testid="repo-connector"],
-[data-production="true"]
-  [data-testid="home-screen-new-conversation-section"]
-  > div {
-  background: #191d23;
-  border-color: #383e49;
-  min-height: 14.4rem;
-  flex: 1;
-  min-width: 0;
-  padding: 1.4rem;
-  border-radius: 1rem;
-}
-[data-production="true"]
-  [data-testid="home-screen-new-conversation-section"]
-  :is(button, a) {
-  border-radius: 0.55rem;
-}
-[data-production="true"]
-  [data-testid="home-screen-recent-conversations-section"]
-  h3 {
-  font-size: 1rem;
-  padding-inline-start: 0.4rem;
-  font-weight: 600;
-}
-[data-production="true"]
-  [data-testid="home-screen-recent-conversations-section"]
-  section
-  > span {
-  font-size: 0.9rem;
-  color: #a1acbf;
-  padding-inline-start: 0.4rem;
-}
-[data-production="true"]:has(.oh-home[data-tone="light"]) {
-  background: #f7f8fa;
-}
-[data-production="true"]:has(.oh-home[data-tone="light"])
-  [data-testid="home-screen-new-conversation-section"]
-  > :is(div, section) {
-  background: white;
-  border-color: #c8d0db;
-  color: #161b25;
-}
-[data-production="true"]:has(.oh-home[data-tone="light"])
-  :is(
-    [data-testid="home-screen-new-conversation-section"],
-    [data-testid="home-screen-recent-conversations-section"]
-  )
-  :is(h3, .text-white, p, .text-content, section > span) {
-  color: #273345;
-}
 .oh-conversation-tabs {
   gap: 0.45rem;
   flex-wrap: wrap;
 }
 .oh-conversation-tabs .oh-production-tab {
-  color: #e7cf82;
+  color: #ada7ff;
 }
 .oh-panel {
   background: var(--oh-bg);
@@ -368,7 +245,7 @@
   white-space: nowrap;
 }
 .oh-panel nav button[aria-pressed="true"] {
-  color: var(--oh-gold);
+  color: var(--oh-accent);
   border-color: currentColor;
 }
 .oh-scroll {
@@ -390,7 +267,7 @@
   font-size: 0.92rem;
   font-weight: 550;
 }
-.oh-panel :is(input:not([type="checkbox"]), textarea, select) {
+.oh-panel :is(input:where(:not([type="checkbox"])), textarea, select) {
   font: inherit;
   font-weight: 400;
   background: var(--oh-inset);
@@ -407,6 +284,8 @@
   font-size: 0.875rem;
 }
 .oh-panel textarea {
+  field-sizing: content;
+  max-height: 24rem;
   resize: vertical;
   display: block;
   min-height: 4rem;
@@ -416,13 +295,13 @@
 }
 .oh-panel select {
   width: auto;
-  max-width: 45%;
-  font-size: 0.875rem;
+  max-width: 47%;
+  font-size: 0.9rem;
 }
 .oh-panel .oh-check input {
   width: 1rem;
   height: 1rem;
-  accent-color: var(--oh-gold);
+  accent-color: var(--oh-accent);
 }
 .oh-panel .oh-input-grid {
   display: grid;
@@ -442,7 +321,7 @@
 }
 .oh-item-editor .oh-number,
 .oh-marker {
-  color: var(--oh-gold);
+  color: var(--oh-accent);
   font-size: 0.9rem;
   font-weight: 600;
   text-align: center;
@@ -456,12 +335,13 @@
   border-radius: 0.35rem;
   background: var(--oh-inset);
   align-items: center;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
+  min-height: 2rem;
   border: 1px solid var(--oh-line);
 }
 .oh-deps button[aria-pressed="true"] {
-  color: var(--oh-gold);
-  border-color: var(--oh-gold);
+  color: var(--oh-accent);
+  border-color: var(--oh-accent);
 }
 .oh-links span[data-ready="true"] {
   color: var(--oh-ok);
@@ -570,14 +450,6 @@
 .oh-history .oh-badge {
   margin-inline-start: 0.35rem;
 }
-@container (max-width: 630px) {
-  .oh-diagram {
-    display: none;
-  }
-  .oh-hero {
-    padding: 1.25rem;
-  }
-}
 @container (max-width: 440px) {
   .oh-panel header.oh-stack {
     padding: 0.65rem 0.85rem 0;
@@ -618,9 +490,6 @@
   }
   .oh-production h2 {
     font-size: 1rem;
-  }
-  .oh-hero h2 {
-    font-size: 1.6rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -698,5 +567,109 @@
 .oh-production .oh-archive progress {
   display: block;
   width: 100%;
-  accent-color: var(--oh-gold);
+  accent-color: var(--oh-accent);
+}
+.oh-production .oh-primary {
+  background: linear-gradient(107deg, #7259e8, #5c51df);
+  color: #fff;
+  border: 1px solid #948aff66;
+  border-radius: 0.75rem;
+  box-shadow: inset 0 1px #ffffff20;
+}
+.oh-production .oh-primary:hover:not(:disabled) {
+  background: #5b48ce;
+  color: #fff;
+}
+.oh-panel header.oh-stack {
+  background: linear-gradient(
+    110deg,
+    var(--oh-panel),
+    color-mix(in srgb, var(--oh-panel), var(--oh-accent) 5%)
+  );
+}
+.oh-panel header h2 {
+  font-weight: 720;
+}
+.oh-panel :is(input:where(:not([type="checkbox"])), textarea, select) {
+  border-radius: 0.66rem;
+  min-height: 2.6rem;
+}
+.oh-panel
+  :is(input:where(:not([type="checkbox"])), textarea, select):focus-visible {
+  outline: 2px solid var(--oh-accent);
+  outline-offset: 1px;
+}
+.oh-panel select {
+  appearance: none;
+  padding-right: 2.38rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16' stroke='%23979fbe' stroke-width='1.7'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 1rem;
+  background-position: calc(100% - 0.8rem) 50%;
+}
+.oh-chosen {
+  width: 100%;
+  margin-bottom: 0.85rem;
+  padding: 0.9rem;
+  background: var(--oh-soft);
+  color: var(--oh-ink);
+  border-radius: 0.76rem;
+}
+.oh-nav-action {
+  background: transparent;
+  color: #9facce;
+  border-radius: 0.72rem;
+  min-height: 2.2rem;
+  justify-content: center;
+  stroke-width: 1.6;
+}
+.oh-nav-action:focus-visible {
+  outline: 2px solid #998cff;
+}
+.oh-nav-action[aria-pressed="true"],
+.oh-nav-action:hover {
+  background: #242744;
+  color: #c3beff;
+}
+.oh-nav-action[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px #8f88ff30;
+}
+.oh-nav-action[aria-pressed="true"] svg {
+  color: #8cddff;
+}
+.oh-production .oh-graph-view svg {
+  width: 100%;
+  height: 100%;
+}
+.oh-production .oh-graph-view button {
+  border-radius: 0.55rem;
+  color: var(--oh-ink);
+  border: 1px solid var(--oh-line);
+}
+.oh-production .oh-graph-view button:hover {
+  border-color: var(--oh-accent);
+}
+.oh-production .oh-item-editor {
+  border-radius: 0.95rem;
+}
+.oh-production .oh-number {
+  font-variant-numeric: tabular-nums;
+}
+.oh-conversation-tabs {
+  gap: 0.32rem;
+}
+@media (max-width: 480px) {
+  .oh-conversation-tabs {
+    gap: 0.18rem;
+  }
+  .oh-conversation-tabs .oh-nav-action {
+    padding-inline: 0.41rem;
+  }
+  .oh-conversation-tabs .oh-nav-action svg {
+    height: 1.09rem;
+    width: 1.09rem;
+  }
+  .oh-subline > span {
+    font-size: 0.8rem;
+  }
 }

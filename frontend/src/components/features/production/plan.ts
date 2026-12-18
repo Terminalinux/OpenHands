@@ -15,7 +15,12 @@ export function addTask(
   mode: WorkItem["mode"],
   role: string,
 ) {
-  const id = Math.max(0, ...tasks.map((item) => item.id)) + 1;
+  const used = new Set(tasks.map((item) => item.id));
+  let id = Math.max(0, ...used) + 1;
+  if (id > 9999) {
+    id = 1;
+    while (used.has(id)) id += 1;
+  }
   return [
     ...tasks,
     {
@@ -68,10 +73,11 @@ export function downloadTemplate(plan: ProductionPlan) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export async function readTemplate(file: File): Promise<WorkItem[]> {
+export function templateTasks(value: {
+  version?: number;
+  tasks?: unknown;
+}): WorkItem[] {
   const invalid = new Error("Invalid template");
-  if (file.size > 65536) throw invalid;
-  const value = JSON.parse(await file.text());
   if (
     value?.version !== 1 ||
     !Array.isArray(value.tasks) ||
@@ -105,4 +111,10 @@ export async function readTemplate(file: File): Promise<WorkItem[]> {
   )
     throw invalid;
   return tasks;
+}
+
+export async function readTemplate(file: File): Promise<WorkItem[]> {
+  const invalid = new Error("Invalid template");
+  if (file.size > 65536) throw invalid;
+  return templateTasks(JSON.parse(await file.text()));
 }

@@ -31,7 +31,7 @@ interface EditorProps {
   submit: (command: ProductionCommand) => void;
 }
 
-function ItemEditor({
+export function ItemEditor({
   item,
   tasks,
   change,

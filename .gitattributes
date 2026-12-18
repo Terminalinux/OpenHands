@@ -5,3 +5,5 @@
 # Git incorrectly thinks some media is text
 *.png -text
 *.mp4 -text
+*.webp -text
+*.ico -text

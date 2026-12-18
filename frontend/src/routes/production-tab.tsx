@@ -1,3 +1,4 @@
+import { useLocation } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocalStorage } from "@uidotdev/usehooks";
@@ -10,6 +11,10 @@ import {
   RefreshCw,
   Workflow,
 } from "lucide-react";
+import {
+  selectedArchive,
+  forgetArchive,
+} from "#/components/features/studio/handoff";
 import { AGENT_STATUS_MAP } from "#/utils/status";
 import { useProduction } from "#/hooks/query/use-production";
 import {
@@ -34,6 +39,8 @@ const sections = [
 function ProductionTab() {
   const { t } = useTranslation();
   const { conversationId } = useConversationId();
+  const { state } = useLocation();
+  const initial = state?.studioDraft;
   const { setHasRightPanelToggled, isRightPanelShown, selectedTab } =
     useConversationStore();
   const [, persist] = useLocalStorage("conversation-right-panel-shown", true);
@@ -69,6 +76,10 @@ function ProductionTab() {
   const upload = useProjectImport(conversationId, data?.record.revision ?? 0);
   const disabled = update.isPending || query.isError || upload.isPending;
   const record = data?.record;
+  const firstPlan = record?.status === "idle" ? initial : null;
+  useEffect(() => {
+    if (record?.project || record?.started_at) forgetArchive(conversationId);
+  }, [conversationId, record?.project, record?.started_at]);
   const scroll = useRef<HTMLDivElement>(null);
   // Keep the operator controls in view when moving from the bottom of a
   // long editor to a running plan, without jumping on every poll.
@@ -169,13 +180,16 @@ function ProductionTab() {
                   )}
                   <ProjectArchive
                     snapshot={data}
+                    chosen={selectedArchive(conversationId)}
                     upload={upload}
                     disabled={disabled || !data.actions.includes("start")}
                     errorMessage={errorMessage}
                   />
                   <PlanEditor
                     key={record.started_at || "new"}
-                    initial={record.status === "draft" ? record.plan : null}
+                    initial={
+                      record.status === "draft" ? record.plan : firstPlan
+                    }
                     disabled={disabled || !data.actions.includes("start")}
                     canPlan={data.actions.includes("plan")}
                     submit={command}

@@ -32,7 +32,7 @@ export function ConversationTabNav({
         aria-pressed={isActive}
         onClick={onClick}
         className={cn(
-          "flex items-center gap-2 rounded-md cursor-pointer",
+          "oh-nav-action flex items-center gap-2 rounded-md cursor-pointer",
           "pl-1.5 pr-2 py-1",
           "text-[#9299AA] bg-[#0D0F11]",
           isActive && "bg-[#25272D] text-white",

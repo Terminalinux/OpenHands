@@ -1,15 +1,17 @@
 import { useEffect, useState, useRef } from "react";
 import { useLocation } from "react-router";
-import { Workflow } from "lucide-react";
+import {
+  Workflow,
+  SquareTerminal as TerminalIcon,
+  Globe2 as GlobeIcon,
+  PanelsTopLeft as ServerIcon,
+  GitCompareArrows as GitChanges,
+  CodeXml as VSCodeIcon,
+  EllipsisVertical as ThreeDotsVerticalIcon,
+  ListChecks as LessonPlanIcon,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocalStorage } from "@uidotdev/usehooks";
-import TerminalIcon from "#/icons/terminal.svg?react";
-import GlobeIcon from "#/icons/globe.svg?react";
-import ServerIcon from "#/icons/server.svg?react";
-import GitChanges from "#/icons/git_changes.svg?react";
-import VSCodeIcon from "#/icons/vscode.svg?react";
-import ThreeDotsVerticalIcon from "#/icons/three-dots-vertical.svg?react";
-import LessonPlanIcon from "#/icons/lesson-plan.svg?react";
 import { cn } from "#/utils/utils";
 import { ConversationTabNav } from "./conversation-tab-nav";
 import { I18nKey } from "#/i18n/declaration";

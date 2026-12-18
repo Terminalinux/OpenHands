@@ -1,8 +1,8 @@
 import { useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
+import { SquarePlus as PlusIcon } from "lucide-react";
 import { I18nKey } from "#/i18n/declaration";
 import { TooltipButton } from "./tooltip-button";
-import PlusIcon from "#/icons/u-plus.svg?react";
 
 interface NewProjectButtonProps {
   disabled?: boolean;

@@ -95,6 +95,8 @@ function AppSettingsScreen() {
       },
       {
         onSuccess: () => {
+          if (languageInputHasChanged)
+            localStorage.removeItem("oh-studio-language");
           handleCaptureConsent(posthog, enableAnalytics);
           displaySuccessToast(t(I18nKey.SETTINGS$SAVED));
         },

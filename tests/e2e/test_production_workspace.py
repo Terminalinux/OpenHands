@@ -69,9 +69,16 @@ def exercise(page: Page, origin: str, cid: str, archive: Path, invalid: Path):
     expect(files.locator('pre')).to_contain_text('Example project')
     tab.click()
     panel.get_by_role('button', name='Memory').click()
-    panel.get_by_label('Project note').fill('Preserve the public API.')
+    note = 'Preserve the public API.'
+    editor = panel.get_by_label('Project note')
+    editor.fill(note)
     panel.get_by_role('button', name='Save note').click()
-    expect(panel.get_by_text('Preserve the public API.')).to_be_visible()
+    # The mutation can publish the updated snapshot before clearing the form.
+    expect(editor).to_have_value('')
+    expect(panel.get_by_role('paragraph').filter(has_text=note)).to_be_visible()
+    stored = page.request.get(f'{origin}/api/conversations/{cid}/production')
+    assert stored.ok
+    assert [n['text'] for n in stored.json()['record']['notes']] == [note]
     page.set_viewport_size({'width': 390, 'height': 844})
     expect(panel).to_be_visible()
     assert panel.evaluate('(el) => el.scrollWidth <= el.clientWidth + 1')

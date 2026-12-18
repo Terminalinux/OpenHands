@@ -17,13 +17,18 @@ function HomeScreen() {
     null,
   );
 
+  if (production)
+    return (
+      <div data-testid="home-screen" data-production="true">
+        <ProductionHome />
+      </div>
+    );
   return (
     <div
       data-testid="home-screen"
-      data-production={production || undefined}
       className="px-0 pt-4 bg-transparent h-full flex flex-col pt-[35px] overflow-y-auto rounded-xl lg:px-[42px] lg:pt-[42px] custom-scrollbar-always"
     >
-      {production ? <ProductionHome /> : <HomeHeader />}
+      <HomeHeader />
 
       <div className="pt-[25px] flex justify-center">
         <div

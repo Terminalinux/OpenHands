@@ -1,14 +1,15 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
-import {
-  AlertCircle,
-  BookOpen,
-  Box,
-  GitBranch,
-  ListChecks,
-  Play,
-  Workflow,
-} from "lucide-react";
+import { AlertCircle } from "lucide-react";
+import { usePaginatedConversations } from "#/hooks/query/use-paginated-conversations";
+import { Studio, type View } from "../studio/studio";
+import { emptyPlan } from "./plan";
+import { selectArchive, useStudioHost } from "../studio/handoff";
+import type { Intent } from "../studio/workspace";
+import { RepoConnector } from "../home/repo-connector";
+import { TaskSuggestions } from "../home/tasks/task-suggestions";
+import { GitRepository } from "#/types/git";
 import { useProductionOverview } from "#/hooks/query/use-production";
 import { useSettings } from "#/hooks/query/use-settings";
 import { useCreateConversation } from "#/hooks/mutation/use-create-conversation";
@@ -85,87 +86,98 @@ function Workflows() {
 }
 
 export function ProductionHome() {
-  const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: settings } = useSettings();
+  const { t } = useTranslation();
   const launch = useCreateConversation();
   const isCreating = useIsCreatingConversation();
-  const { toggle, tone } = useProductionTheme();
-  const launchWorkspace = () =>
+  const { tone } = useProductionTheme();
+  const [selectedRepo, setSelectedRepo] = useState<GitRepository | null>(null);
+  const [page, setPage] = useState<View>("home");
+  const history = usePaginatedConversations(20);
+  const sessions = (history.data?.pages.flatMap((p) => p.results) ?? []).map(
+    (item) => ({
+      id: item.conversation_id,
+      title: item.title,
+      repository: item.selected_repository,
+      updated: item.last_updated_at,
+    }),
+  );
+  const open = (request: Intent) => {
+    if (
+      request.action === "home" ||
+      request.action === "sessions" ||
+      request.action === "repository"
+    ) {
+      setPage(request.action);
+      return;
+    }
+    if (request.action === "agents") {
+      navigate("/microagent-management");
+      return;
+    }
+    if (request.action === "settings") {
+      navigate("/settings");
+      return;
+    }
+    if (isCreating || launch.isPending) return;
+    const plan = request.action === "plan" ? request : undefined;
     launch.mutate(
       {},
       {
-        onSuccess: ({ conversation_id: id }) =>
-          navigate(`/conversations/${id}`, { state: { openProduction: true } }),
+        onSuccess: ({ conversation_id: id }) => {
+          selectArchive(id, plan?.file);
+          navigate(`/conversations/${id}`, {
+            state: plan
+              ? {
+                  openProduction: true,
+                  studioDraft: plan.brief
+                    ? {
+                        ...emptyPlan(),
+                        goal: plan.brief.goal,
+                        tasks: plan.brief.tasks,
+                      }
+                    : undefined,
+                }
+              : undefined,
+          });
+        },
       },
     );
+  };
+  useStudioHost(open);
   return (
-    <div className="oh-production oh-home" data-tone={tone}>
-      <div className="oh-line oh-home-nav">
-        <h1 className="oh-grow">{t("PRODUCTION$WORKSPACE")}</h1>
-        <a
-          href="https://docs.openhands.dev/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="oh-icon"
-          aria-label={t("HOME$GUIDE_MESSAGE_TITLE")}
-          title={t("HOME$GUIDE_MESSAGE_TITLE")}
-        >
-          <BookOpen size={17} />
-        </a>
-        {toggle}
-      </div>
-      <section className="oh-hero">
-        <div className="oh-intro">
-          <div className="oh-line oh-accent">
-            <Workflow size={19} />
-            {t("PRODUCTION$TEAM")}
-          </div>
-          <h2>{t("PRODUCTION$TITLE")}</h2>
-          <p>{t("PRODUCTION$INTRO")}</p>
-          <div className="oh-line oh-wrap">
-            <button
-              type="button"
-              className="oh-btn oh-primary"
-              disabled={isCreating || launch.isSuccess}
-              onClick={launchWorkspace}
-            >
-              <Play size={16} />{" "}
-              {launch.isPending ? t("HOME$LOADING") : t("COMMON$CREATE_A_PLAN")}
-            </button>
-            <Link to="/settings" className="oh-link">
-              <Box size={16} />
-              {settings?.LLM_MODEL || t("COMMON$LANGUAGE_MODEL_LLM")}
-            </Link>
-          </div>
-          {launch.error && (
-            <span role="alert" className="oh-error">
-              {launch.error.message}
-            </span>
-          )}
+    <Studio
+      key={page}
+      initialView={page}
+      model={settings?.LLM_MODEL}
+      configureModel={
+        !!settings && !settings.LLM_API_KEY_SET && !settings.LLM_BASE_URL
+      }
+      busy={isCreating || launch.isPending}
+      launch={open}
+      error={
+        launch.error?.message ||
+        (history.isError ? t("PRODUCTION$UNAVAILABLE") : undefined)
+      }
+      sessions={sessions}
+      loadMore={
+        history.hasNextPage && !history.isFetchingNextPage
+          ? () => history.fetchNextPage()
+          : undefined
+      }
+      openSession={(id) => navigate(`/conversations/${id}`)}
+      overview={
+        <div className="oh-production st-overview" data-tone={tone}>
+          <Workflows />
         </div>
-        <div aria-hidden className="oh-diagram">
-          <svg
-            viewBox="0 0 243 152"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          >
-            <path d="M29 76h19c24 0 14-45 38-45h28m-85 45h19c24 0 14 45 38 45h28m12-90h16c26 0 16 45 41 45h30m-87 45h16c26 0 16-45 41-45h30" />
-            <circle cx="118" cy="31" r="8" />
-            <circle cx="118" cy="121" r="8" />
-            <circle cx="118" cy="31" r="2" fill="currentColor" />
-            <circle cx="118" cy="121" r="2" fill="currentColor" />
-          </svg>
-          <span>
-            <GitBranch size={22} />
-          </span>
-          <span>
-            <ListChecks size={24} />
-          </span>
+      }
+      repository={
+        <div className="st-repo">
+          <RepoConnector onRepoSelection={setSelectedRepo} />
+          <TaskSuggestions filterFor={selectedRepo} />
         </div>
-      </section>
-      <Workflows />
-    </div>
+      }
+    />
   );
 }

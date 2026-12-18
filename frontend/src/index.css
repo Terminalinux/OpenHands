@@ -1,26 +1,35 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Outfit:wght@100..900&display=swap');
+@import "@fontsource-variable/manrope";
 
 :root {
-  --bg-dark: #0c0e10;
-  --bg-light: #292929;
-  --bg-input: #393939;
-  --bg-workspace: #1f2228;
-  --border: #3c3c4a;
-  --text-editor-base: #9099ac;
-  --text-editor-active: #c4cbda;
-  --bg-editor-sidebar: #24272e;
-  --bg-editor-active: #31343d;
-  --border-editor-sidebar: #3c3c4a;
-  background-color: var(--base) !important;
+  --bg-dark: #0b0e17;
+  --bg-light: #171c2d;
+  --bg-input: #20263a;
+  --bg-workspace: #141a2b;
+  --border: #2d3550;
+  --text-editor-base: #a1aecb;
+  --text-editor-active: #dde5ff;
+  --bg-editor-sidebar: #141a2a;
+  --bg-editor-active: #202640;
+  --border-editor-sidebar: #2d3550;
+  background-color: var(--bg-dark) !important;
   --bg-neutral-muted: #afb8c133;
 }
 
 body {
   margin: 0;
   font-family:
-    -apple-system, "SF Pro", BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    "Manrope Variable",
+    -apple-system,
+    "SF Pro",
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Roboto",
+    "Oxygen",
+    "Ubuntu",
+    "Cantarell",
+    "Fira Sans",
+    "Droid Sans",
+    "Helvetica Neue",
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -65,4 +74,83 @@ code {
 .fast-smooth-scroll {
   scroll-behavior: smooth;
   scroll-timeline: 100ms;
+}
+[data-testid="root-layout"]:has([data-production="true"] .oh-studio) {
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  height: 100dvh;
+}
+[data-testid="root-layout"]:has([data-production="true"] .oh-studio) > aside {
+  display: none;
+}
+[data-testid="root-layout"]:has([data-production="true"] .oh-studio) > div {
+  min-width: 0;
+  height: 100%;
+}
+[data-testid="root-layout"] > aside {
+  border-inline-end: 1px solid #22283a;
+  background: #0e111d;
+}
+[data-testid="root-layout"] > aside > nav svg.lucide {
+  stroke-width: 1.65;
+}
+[data-testid="root-layout"] > aside > nav > div:first-child a {
+  border-radius: 0.74rem;
+}
+[data-testid="root-layout"] > aside > nav > div:first-child a:hover {
+  background: #252843;
+}
+[data-testid="root-layout"] > div {
+  min-width: 0;
+}
+.oh-chat-compose {
+  background: linear-gradient(105deg, #181d30, #151b2d);
+  border: 1px solid #303954;
+  box-shadow: 0 10px 38px #04071738;
+  transition: border-color 0.15s;
+}
+.oh-chat-compose:focus-within {
+  border-color: #7b75e5;
+}
+.oh-chat-compose [data-testid="submit-button"] {
+  width: 2.35rem;
+  height: 2.35rem;
+  border: none;
+  border-radius: 0.77rem;
+  background: #705af2;
+}
+.oh-chat-compose [data-testid="submit-button"]:disabled {
+  background: #242b42;
+}
+.oh-chat-mark {
+  filter: drop-shadow(0 6px 24px #6973ff4d);
+}
+[data-testid="suggestions"] {
+  gap: 0.7rem;
+}
+[data-testid="suggestions"] > button {
+  background: #121826;
+  color: #c3cce4;
+  border-color: #2d354d;
+  min-height: 2.88rem;
+}
+[data-testid="suggestions"] > button:hover {
+  background: #202941;
+  border-color: #766dcb;
+}
+@media (max-width: 767px) {
+  [data-testid="root-layout"] > aside {
+    border-bottom: 1px solid #22283a;
+  }
+  [data-testid="root-layout"] > div {
+    min-height: 0;
+  }
+  [data-testid="suggestions"] {
+    gap: 0.58rem;
+  }
+  [data-testid="suggestions"] > button {
+    padding: 0.7rem;
+  }
 }
