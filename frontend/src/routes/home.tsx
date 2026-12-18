@@ -1,5 +1,7 @@
 import React from "react";
 import { PrefetchPageLinks } from "react-router";
+import { ProductionHome } from "#/components/features/production/production-home";
+import { useProductionHome } from "#/hooks/query/use-production";
 import { HomeHeader } from "#/components/features/home/home-header/home-header";
 import { RepoConnector } from "#/components/features/home/repo-connector";
 import { TaskSuggestions } from "#/components/features/home/tasks/task-suggestions";
@@ -10,10 +12,17 @@ import { RecentConversations } from "#/components/features/home/recent-conversat
 <PrefetchPageLinks page="/conversations/:conversationId" />;
 
 function HomeScreen() {
+  const production = useProductionHome();
   const [selectedRepo, setSelectedRepo] = React.useState<GitRepository | null>(
     null,
   );
 
+  if (production)
+    return (
+      <div data-testid="home-screen" data-production="true">
+        <ProductionHome />
+      </div>
+    );
   return (
     <div
       data-testid="home-screen"

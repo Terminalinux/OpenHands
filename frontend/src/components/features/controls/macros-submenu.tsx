@@ -1,12 +1,14 @@
 import { useTranslation } from "react-i18next";
+import {
+  FileText as DocumentIcon,
+  Gauge as TachometerFastIcon,
+  GitPullRequestArrow as PrStatusIcon,
+  PackageCheck as WaterIcon,
+} from "#/components/brand/icons";
 import { ContextMenu } from "#/ui/context-menu";
 import { ContextMenuListItem } from "../context-menu/context-menu-list-item";
 import { ToolsContextMenuIconText } from "./tools-context-menu-icon-text";
 
-import TachometerFastIcon from "#/icons/tachometer-fast.svg?react";
-import PrStatusIcon from "#/icons/pr-status.svg?react";
-import DocumentIcon from "#/icons/document.svg?react";
-import WaterIcon from "#/icons/u-water.svg?react";
 import { I18nKey } from "#/i18n/declaration";
 import { useConversationStore } from "#/state/conversation-store";
 import { REPO_SUGGESTIONS } from "#/utils/suggestions/repo-suggestions";

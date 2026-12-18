@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import ArrowUpIcon from "#/icons/u-arrow-up.svg?react";
+import { ArrowUp as ArrowUpIcon } from "#/components/brand/icons";
 import { cn, getGitPushPrompt } from "#/utils/utils";
 import { useUserProviders } from "#/hooks/use-user-providers";
 import { I18nKey } from "#/i18n/declaration";

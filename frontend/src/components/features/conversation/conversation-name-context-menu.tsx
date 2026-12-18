@@ -1,5 +1,15 @@
 import { useTranslation } from "react-i18next";
 import { useWindowSize } from "@uidotdev/usehooks";
+import {
+  Bot as RobotIcon,
+  CreditCard as CreditCardIcon,
+  Download as DownloadIcon,
+  ExportFile as FileExportIcon,
+  Pencil as EditIcon,
+  Trash2 as DeleteIcon,
+  Wrench as ToolsIcon,
+  X as CloseIcon,
+} from "#/components/brand/icons";
 import { useClickOutsideElement } from "#/hooks/use-click-outside-element";
 import { cn } from "#/utils/utils";
 import { ContextMenu } from "#/ui/context-menu";
@@ -8,14 +18,6 @@ import { Divider } from "#/ui/divider";
 import { I18nKey } from "#/i18n/declaration";
 import { useActiveConversation } from "#/hooks/query/use-active-conversation";
 
-import EditIcon from "#/icons/u-edit.svg?react";
-import RobotIcon from "#/icons/u-robot.svg?react";
-import ToolsIcon from "#/icons/u-tools.svg?react";
-import FileExportIcon from "#/icons/u-file-export.svg?react";
-import DownloadIcon from "#/icons/u-download.svg?react";
-import CreditCardIcon from "#/icons/u-credit-card.svg?react";
-import CloseIcon from "#/icons/u-close.svg?react";
-import DeleteIcon from "#/icons/u-delete.svg?react";
 import { ConversationNameContextMenuIconText } from "./conversation-name-context-menu-icon-text";
 import { CONTEXT_MENU_ICON_TEXT_CLASSNAME } from "#/utils/constants";
 

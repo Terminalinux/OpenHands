@@ -1,8 +1,8 @@
 import React from "react";
+import { Ellipsis as EllipsisIcon } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 import { ConversationStatus } from "#/types/conversation-status";
 import { ConversationCardContextMenu } from "./conversation-card-context-menu";
-import EllipsisIcon from "#/icons/ellipsis.svg?react";
 
 interface ConversationCardActionsProps {
   contextMenuOpen: boolean;

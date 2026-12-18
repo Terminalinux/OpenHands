@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": 1,
+      "role": "Developer",
+      "mode": "edit",
+      "title": "Implement all acceptance criteria in the existing project. Follow the complete path from input to result, including error handling. Preserve existing interfaces. List the changed files, behavior and remaining constraints in the handoff.",
+      "depends_on": []
+    },
+    {
+      "id": 2,
+      "role": "Quality engineer",
+      "mode": "edit",
+      "title": "Extend the existing test suite to cover the full user journey, an important failure and recovery. Assert observable outcomes. Preserve existing checks and leave execution to the final project check. Explain which criteria are covered and which require access to the release target.",
+      "depends_on": [1]
+    },
+    {
+      "id": 3,
+      "role": "Reviewer",
+      "mode": "review",
+      "title": "Read the implementation and tests. Compare them against each acceptance criterion. Check compatibility, access control, error handling and data loss risks. Request changes for material gaps, naming the affected file and expected result. Distinguish source review findings from evidence that requires execution.",
+      "depends_on": [1, 2]
+    }
+  ]
+}

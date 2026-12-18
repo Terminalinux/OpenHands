@@ -1,7 +1,7 @@
 import React from "react";
+import { X as XIcon } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 import { BrandBadge } from "../badge";
-import XIcon from "#/icons/x.svg?react";
 
 interface BadgeInputProps {
   name?: string;

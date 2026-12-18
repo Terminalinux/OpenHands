@@ -1,10 +1,12 @@
 import { useTranslation } from "react-i18next";
+import {
+  PlayCircle as PlayCircleIcon,
+  StopCircle as StopCircleIcon,
+} from "#/components/brand/icons";
 import { useClickOutsideElement } from "#/hooks/use-click-outside-element";
 import { ContextMenu } from "#/ui/context-menu";
 import { I18nKey } from "#/i18n/declaration";
 import { ConversationStatus } from "#/types/conversation-status";
-import StopCircleIcon from "#/icons/stop-circle.svg?react";
-import PlayCircleIcon from "#/icons/play-circle.svg?react";
 import { ServerStatusContextMenuIconText } from "./server-status-context-menu-icon-text";
 import { ServerStatus } from "./server-status";
 import { Divider } from "#/ui/divider";

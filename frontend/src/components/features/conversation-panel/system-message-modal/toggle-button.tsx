@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight } from "#/components/brand/icons";
 import { Typography } from "#/ui/typography";
 
 interface ToggleButtonProps {

@@ -41,6 +41,7 @@ export interface Feedback {
 }
 
 export interface GetVSCodeUrlResponse {
+  workspace_files?: boolean;
   vscode_url: string | null;
   error?: string;
 }

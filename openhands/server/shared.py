@@ -45,7 +45,11 @@ if redis_host:
 
 sio = socketio.AsyncServer(
     async_mode='asgi',
-    cors_allowed_origins='*',
+    cors_allowed_origins=(
+        [origin.strip() for origin in os.environ['PERMITTED_CORS_ORIGINS'].split(',')]
+        if os.getenv('PERMITTED_CORS_ORIGINS')
+        else '*'
+    ),
     client_manager=client_manager,
     # Increase buffer size to 4MB (to handle 3MB files with base64 overhead)
     max_http_buffer_size=4 * 1024 * 1024,

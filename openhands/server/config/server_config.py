@@ -40,7 +40,9 @@ class ServerConfig(ServerConfigInterface):
         config = {
             'APP_MODE': self.app_mode,
             'GITHUB_CLIENT_ID': self.github_client_id,
-            'POSTHOG_CLIENT_KEY': self.posthog_client_key,
+            'POSTHOG_CLIENT_KEY': ''
+            if os.getenv('DISABLE_ANALYTICS') == 'true'
+            else self.posthog_client_key,
             'FEATURE_FLAGS': {
                 'ENABLE_BILLING': self.enable_billing,
                 'HIDE_LLM_SETTINGS': self.hide_llm_settings,

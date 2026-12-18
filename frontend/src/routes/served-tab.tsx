@@ -1,11 +1,14 @@
 import React from "react";
-import { FaArrowRotateRight } from "react-icons/fa6";
-import { FaExternalLinkAlt, FaHome } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
+import {
+  ExternalLink,
+  House,
+  RefreshCw,
+  Server as ServerProcessIcon,
+} from "#/components/brand/icons";
 import { useUnifiedActiveHost } from "#/hooks/query/use-unified-active-host";
 import { PathForm } from "#/components/features/served-host/path-form";
 import { I18nKey } from "#/i18n/declaration";
-import ServerProcessIcon from "#/icons/server-process.svg?react";
 
 function ServedApp() {
   const { t } = useTranslation();
@@ -66,18 +69,18 @@ function ServedApp() {
           onClick={() => window.open(fullUrl, "_blank")}
           className="text-sm"
         >
-          <FaExternalLinkAlt className="w-4 h-4" />
+          <ExternalLink className="w-4 h-4" />
         </button>
         <button
           type="button"
           onClick={() => setRefreshKey((prev) => prev + 1)}
           className="text-sm"
         >
-          <FaArrowRotateRight className="w-4 h-4" />
+          <RefreshCw className="w-4 h-4" />
         </button>
 
         <button type="button" onClick={() => resetUrl()} className="text-sm">
-          <FaHome className="w-4 h-4" />
+          <House className="w-4 h-4" />
         </button>
         <div className="w-full flex">
           <PathForm

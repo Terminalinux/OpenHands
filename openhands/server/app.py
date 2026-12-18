@@ -27,6 +27,7 @@ from openhands.server.routes.manage_conversations import (
     app as manage_conversation_api_router,
 )
 from openhands.server.routes.mcp import mcp_server
+from openhands.server.routes.production import app as production_api_router
 from openhands.server.routes.public import app as public_api_router
 from openhands.server.routes.secrets import app as secrets_router
 from openhands.server.routes.security import app as security_api_router
@@ -90,6 +91,7 @@ app.include_router(settings_router)
 app.include_router(secrets_router)
 if server_config.app_mode == AppMode.OSS:
     app.include_router(git_api_router)
+    app.include_router(production_api_router)
 if server_config.enable_v1:
     app.include_router(v1_router.router)
 app.include_router(trajectory_router)

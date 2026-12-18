@@ -5,6 +5,7 @@ import { initReactI18next } from "react-i18next";
 
 export const AvailableLanguages = [
   { label: "English", value: "en" },
+  { label: "Русский", value: "ru" },
   { label: "日本語", value: "ja" },
   { label: "简体中文", value: "zh-CN" },
   { label: "繁體中文", value: "zh-TW" },
@@ -37,5 +38,9 @@ i18n
     // for region-specific codes not in supportedLngs (per i18next developer)
     nonExplicitSupportedLngs: false,
   });
+
+i18n.on("languageChanged", (language) => {
+  if (typeof document !== "undefined") document.documentElement.lang = language;
+});
 
 export default i18n;

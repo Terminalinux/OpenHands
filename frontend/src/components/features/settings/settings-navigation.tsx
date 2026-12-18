@@ -1,10 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router";
+import { Settings2, X } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 import { Typography } from "#/ui/typography";
 import { I18nKey } from "#/i18n/declaration";
-import SettingsIcon from "#/icons/settings-gear.svg?react";
-import CloseIcon from "#/icons/close.svg?react";
 
 interface NavigationItem {
   to: string;
@@ -37,9 +36,12 @@ export function SettingsNavigation({
 
       {/* Navigation sidebar */}
       <nav
+        id="settings-navigation"
+        aria-label={t(I18nKey.SETTINGS$TITLE)}
+        data-open={isMobileMenuOpen}
         data-testid="settings-navbar"
         className={cn(
-          "flex flex-col gap-6 transition-transform duration-300 ease-in-out",
+          "oh-settings-nav flex flex-col gap-5",
           // Mobile: full screen overlay
           "fixed inset-0 z-50 w-full bg-base-secondary p-4 transform md:transform-none",
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full",
@@ -48,18 +50,18 @@ export function SettingsNavigation({
         )}
       >
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 ml-1 sm:ml-4.5">
-            <SettingsIcon width={16} height={16} />
+          <div className="oh-settings-brand">
+            <Settings2 size={21} aria-hidden />
             <Typography.H2>{t(I18nKey.SETTINGS$TITLE)}</Typography.H2>
           </div>
           {/* Close button - only visible on mobile */}
           <button
             type="button"
             onClick={onCloseMobileMenu}
-            className="md:hidden p-0.5 hover:bg-[#454545] rounded-md transition-colors cursor-pointer"
-            aria-label="Close navigation menu"
+            className="oh-toolbar-icon md:hidden"
+            aria-label={t(I18nKey.BUTTON$CLOSE)}
           >
-            <CloseIcon width={32} height={32} />
+            <X size={22} />
           </button>
         </div>
 
@@ -70,16 +72,11 @@ export function SettingsNavigation({
               key={to}
               to={to}
               onClick={onCloseMobileMenu}
-              className={({ isActive }) =>
-                cn(
-                  "flex items-center gap-3 p-1 sm:px-[14px] sm:py-2 rounded-md transition-colors",
-                  isActive ? "bg-[#454545]" : "hover:bg-[#454545]",
-                )
-              }
+              className="oh-pref-link"
             >
               {icon}
               <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                <Typography.Text className="text-[#A3A3A3] whitespace-nowrap">
+                <Typography.Text className="text-inherit">
                   {t(text as I18nKey)}
                 </Typography.Text>
               </div>

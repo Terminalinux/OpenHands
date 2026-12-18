@@ -11,6 +11,9 @@ posthog = None
 def _init_posthog():
     """Initialize PostHog client lazily."""
     global posthog
+    if os.getenv('DISABLE_ANALYTICS') == 'true':
+        posthog = None
+        return
     if posthog is None:
         try:
             import posthog as ph

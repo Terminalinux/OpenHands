@@ -1,4 +1,4 @@
-import PauseIcon from "#/icons/pause.svg?react";
+import { Pause as PauseIcon } from "#/components/brand/icons";
 
 export interface ChatStopButtonProps {
   handleStop: () => void;

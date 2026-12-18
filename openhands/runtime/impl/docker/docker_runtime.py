@@ -1,8 +1,10 @@
+import hashlib
 import os
 import platform
 import typing
 from functools import lru_cache
 from typing import Callable
+from urllib.parse import urlsplit
 from uuid import UUID
 
 import docker
@@ -31,6 +33,7 @@ from openhands.runtime.runtime_status import RuntimeStatus
 from openhands.runtime.utils import find_available_tcp_port
 from openhands.runtime.utils.command import (
     DEFAULT_MAIN_MODULE,
+    RUNTIME_UID,
     get_action_execution_server_startup_command,
 )
 from openhands.runtime.utils.log_streamer import LogStreamer
@@ -41,6 +44,12 @@ from openhands.utils.shutdown_listener import add_shutdown_listener
 from openhands.utils.tenacity_stop import stop_if_should_exit
 
 CONTAINER_NAME_PREFIX = 'openhands-runtime-'
+WORKSPACE_LABEL = 'org.openhands.conversation.workspace'
+
+
+def _workspace_name(sid: str) -> str:
+    return 'openhands-workspace-' + hashlib.sha256(sid.encode()).hexdigest()
+
 
 EXECUTION_SERVER_PORT_RANGE = (30000, 39999)
 VSCODE_PORT_RANGE = (40000, 49999)
@@ -258,6 +267,41 @@ class DockerRuntime(ActionExecutionClient):
             )
             raise ex
 
+    def _mcp_network_env(self) -> dict[str, str]:
+        """Use only the actual container's non-secret proxy and CA settings."""
+        if not self.config.sandbox.forward_mcp_network_env or self.container is None:
+            return {}
+        result = {}
+        for item in self.container.attrs.get('Config', {}).get('Env') or []:
+            key, _, value = item.partition('=')
+            if key in ('http_proxy', 'HTTP_PROXY', 'https_proxy', 'HTTPS_PROXY'):
+                try:
+                    url = urlsplit(value)
+                    if (
+                        url.scheme in ('http', 'https')
+                        and url.hostname
+                        and not url.username
+                        and not url.password
+                        and not url.query
+                        and not url.fragment
+                        and url.path in ('', '/')
+                    ):
+                        result[key] = value
+                except ValueError:
+                    continue
+            elif key in ('NO_PROXY', 'no_proxy'):
+                result[key] = value
+            elif key in (
+                'REQUESTS_CA_BUNDLE',
+                'SSL_CERT_FILE',
+                'PIP_CERT',
+                'GIT_SSL_CAINFO',
+                'CURL_CA_BUNDLE',
+                'NODE_EXTRA_CA_CERTS',
+            ) and value.startswith('/'):
+                result[key] = value
+        return result
+
     def _process_volumes(self) -> dict[str, dict[str, str]]:
         """Process volume mounts based on configuration.
 
@@ -318,6 +362,24 @@ class DockerRuntime(ActionExecutionClient):
             logger.debug(
                 f'Mount dir (legacy): {self.config.workspace_mount_path} with mode: {mount_mode}'
             )
+
+        if self.config.sandbox.persist_conversation_workspace is True:
+            destination = str(self.workspace_root)
+            if any(
+                os.path.normpath(mount['bind']) == destination
+                for mount in volumes.values()
+            ):
+                raise ValueError(
+                    'Remove the existing workspace mount before enabling a conversation volume.'
+                )
+            name = _workspace_name(self.sid)
+            volume = self.docker_client.volumes.create(
+                name=name, labels={WORKSPACE_LABEL: name}
+            )
+            # Docker returns an existing volume on a name collision.
+            if (volume.attrs.get('Labels') or {}).get(WORKSPACE_LABEL) != name:
+                raise ValueError('Refusing to mount an unmanaged workspace volume.')
+            volumes[name] = {'bind': destination, 'mode': 'rw'}
 
         return volumes
 
@@ -747,14 +809,34 @@ class DockerRuntime(ActionExecutionClient):
         docker_client = cls._init_docker_client()
         try:
             container_name = CONTAINER_NAME_PREFIX + conversation_id
-            container = docker_client.containers.get(container_name)
-            container.remove(force=True)
-        except docker.errors.APIError:
-            pass
+            try:
+                container = docker_client.containers.get(container_name)
+                container.remove(force=True)
+            except docker.errors.NotFound:
+                pass  # The container may have been removed on stop.
+            name = _workspace_name(conversation_id)
+            volume = docker_client.volumes.get(name)
+            if (volume.attrs.get('Labels') or {}).get(WORKSPACE_LABEL) == name:
+                volume.remove()
         except docker.errors.NotFound:
             pass
+        except docker.errors.APIError:
+            logger.warning(
+                'Docker could not remove the conversation resource.', exc_info=True
+            )
         finally:
             docker_client.close()
+
+    @property
+    def workspace_uid(self) -> int:
+        return int(RUNTIME_UID or (1000 if self.config.run_as_openhands else 0))
+
+    def install_project_tree(self, tree: typing.BinaryIO) -> None:
+        """Copy a server-constructed tar tree. Never pass this method an uploaded tar."""
+        if not self.container or not self.container.put_archive(
+            self.config.workspace_mount_path_in_sandbox, tree
+        ):
+            raise OSError('The container did not accept the project files.')
 
     def get_action_execution_server_startup_command(self) -> list[str]:
         return get_action_execution_server_startup_command(

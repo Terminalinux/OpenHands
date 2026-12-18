@@ -1,8 +1,8 @@
-# Getting Started with the OpenHands Frontend
+# ViAib frontend
 
 ## Overview
 
-This is the frontend of the OpenHands project. It is a React application that provides a web interface for the OpenHands project.
+ViAib is a React workspace built on the OpenHands engine. It shares its dashboard, icons and plan editor between the full client and the static site. For the server installer and Cloudflare Pages bundle, see the [deployment guide](../DEPLOY.ru.md).
 
 ## Tech Stack
 
@@ -27,7 +27,7 @@ This is the frontend of the OpenHands project. It is a React application that pr
 
 ```sh
 # Clone the repository
-git clone https://github.com/OpenHands/OpenHands.git
+git clone --branch feat/ruflo-mcp-orchestration https://github.com/Terminalinux/OpenHands.git
 
 # Change the directory to the frontend
 cd OpenHands/frontend

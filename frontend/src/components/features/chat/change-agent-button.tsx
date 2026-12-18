@@ -1,10 +1,12 @@
 import React, { useMemo, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  ChevronDown as ChevronDownSmallIcon,
+  CodeXml as CodeTagIcon,
+  ListChecks as LessonPlanIcon,
+} from "#/components/brand/icons";
 import { Typography } from "#/ui/typography";
 import { I18nKey } from "#/i18n/declaration";
-import CodeTagIcon from "#/icons/code-tag.svg?react";
-import ChevronDownSmallIcon from "#/icons/chevron-down-small.svg?react";
-import LessonPlanIcon from "#/icons/lesson-plan.svg?react";
 import { useConversationStore } from "#/state/conversation-store";
 import { ChangeAgentContextMenu } from "./change-agent-context-menu";
 import { cn } from "#/utils/utils";

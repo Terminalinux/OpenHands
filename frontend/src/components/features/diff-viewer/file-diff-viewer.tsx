@@ -1,12 +1,15 @@
 import { DiffEditor, Monaco } from "@monaco-editor/react";
 import React from "react";
 import { editor as editor_t } from "monaco-editor";
-import { LuFileDiff, LuFileMinus, LuFilePlus } from "react-icons/lu";
-import { IconType } from "react-icons/lib";
+import {
+  ChevronUp,
+  FileDiff,
+  FileMinus,
+  FilePlus2,
+} from "#/components/brand/icons";
 import { GitChangeStatus } from "#/api/open-hands.types";
 import { getLanguageFromPath } from "#/utils/get-language-from-path";
 import { cn } from "#/utils/utils";
-import ChevronUp from "#/icons/chveron-up.svg?react";
 import { useUnifiedGitDiff } from "#/hooks/query/use-unified-git-diff";
 
 interface LoadingSpinnerProps {
@@ -29,10 +32,10 @@ function LoadingSpinner({ className }: LoadingSpinnerProps) {
   );
 }
 
-const STATUS_MAP: Record<GitChangeStatus, string | IconType> = {
-  A: LuFilePlus,
-  D: LuFileMinus,
-  M: LuFileDiff,
+const STATUS_MAP: Record<GitChangeStatus, string | typeof FileDiff> = {
+  A: FilePlus2,
+  D: FileMinus,
+  M: FileDiff,
   R: "Renamed",
   U: "Untracked",
 };

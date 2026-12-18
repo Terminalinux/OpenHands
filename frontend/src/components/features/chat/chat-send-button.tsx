@@ -1,4 +1,4 @@
-import { ArrowUp } from "lucide-react";
+import { SendHorizontal } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 
 export interface ChatSendButtonProps {
@@ -27,7 +27,7 @@ export function ChatSendButton({
       onClick={handleSubmit}
       disabled={disabled}
     >
-      <ArrowUp color={disabled ? "#959CB2" : "white"} />
+      <SendHorizontal size={18} color={disabled ? "#959CB2" : "white"} />
     </button>
   );
 }

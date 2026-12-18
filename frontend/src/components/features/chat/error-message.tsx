@@ -3,10 +3,12 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
 import { useTranslation } from "react-i18next";
+import {
+  ChevronDown as ArrowDown,
+  ChevronUp as ArrowUp,
+} from "#/components/brand/icons";
 import { code } from "../markdown/code";
 import { ol, ul } from "../markdown/list";
-import ArrowDown from "#/icons/angle-down-solid.svg?react";
-import ArrowUp from "#/icons/angle-up-solid.svg?react";
 import i18n from "#/i18n";
 
 interface ErrorMessageProps {
@@ -33,9 +35,9 @@ export function ErrorMessage({ errorId, defaultMessage }: ErrorMessageProps) {
           className="cursor-pointer text-left"
         >
           {showDetails ? (
-            <ArrowUp className="h-4 w-4 ml-2 inline fill-danger" />
+            <ArrowUp className="h-4 w-4 ml-2 inline text-danger" />
           ) : (
-            <ArrowDown className="h-4 w-4 ml-2 inline fill-danger" />
+            <ArrowDown className="h-4 w-4 ml-2 inline text-danger" />
           )}
         </button>
       </div>

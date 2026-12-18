@@ -2,10 +2,12 @@ import React from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
+import {
+  ChevronDown as ArrowDown,
+  ChevronUp as ArrowUp,
+} from "#/components/brand/icons";
 import { code } from "../markdown/code";
 import { ol, ul } from "../markdown/list";
-import ArrowDown from "#/icons/angle-down-solid.svg?react";
-import ArrowUp from "#/icons/angle-up-solid.svg?react";
 import { SuccessIndicator } from "./success-indicator";
 import { ObservationResultStatus } from "./event-content-helpers/get-observation-result";
 
@@ -36,9 +38,9 @@ export function GenericEventMessage({
               className="cursor-pointer text-left"
             >
               {showDetails ? (
-                <ArrowUp className="h-4 w-4 ml-2 inline fill-neutral-300" />
+                <ArrowUp className="h-4 w-4 ml-2 inline text-neutral-300" />
               ) : (
-                <ArrowDown className="h-4 w-4 ml-2 inline fill-neutral-300" />
+                <ArrowDown className="h-4 w-4 ml-2 inline text-neutral-300" />
               )}
             </button>
           )}

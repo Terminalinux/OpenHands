@@ -1,19 +1,16 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import { BrandButton } from "#/components/features/settings/brand-button";
-import { useSettings } from "#/hooks/query/use-settings";
-import RepoForkedIcon from "#/icons/repo-forked.svg?react";
+import { Blocks, FolderGit2 } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 
 export function ConnectToProviderMessage() {
-  const { isLoading } = useSettings();
   const { t } = useTranslation();
 
   return (
     <div className="flex flex-col gap-4 justify-between h-full">
       <div className="flex flex-col gap-2.5">
         <div className="flex items-center gap-[10px]">
-          <RepoForkedIcon width={24} height={24} />
+          <FolderGit2 size={23} />
           <span className="leading-5 font-bold text-base text-white">
             {t(I18nKey.COMMON$OPEN_REPOSITORY)}
           </span>
@@ -23,17 +20,10 @@ export function ConnectToProviderMessage() {
       <Link
         data-testid="navigate-to-settings-button"
         to="/settings/integrations"
-        className="self-start w-full"
+        className="oh-provider-link"
       >
-        <BrandButton
-          type="button"
-          variant="primary"
-          isDisabled={isLoading}
-          className="w-full font-semibold"
-        >
-          {!isLoading && t("SETTINGS$TITLE")}
-          {isLoading && t("HOME$LOADING")}
-        </BrandButton>
+        <Blocks size={18} />
+        {t("SETTINGS$NAV_INTEGRATIONS")}
       </Link>
     </div>
   );

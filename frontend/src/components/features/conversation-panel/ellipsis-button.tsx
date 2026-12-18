@@ -1,4 +1,4 @@
-import ThreeDotsVerticalIcon from "#/icons/three-dots-vertical.svg?react";
+import { EllipsisVertical as ThreeDotsVerticalIcon } from "#/components/brand/icons";
 
 interface EllipsisButtonProps {
   onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;

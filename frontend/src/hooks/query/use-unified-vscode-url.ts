@@ -10,6 +10,7 @@ import { useBatchAppConversations } from "./use-batch-app-conversations";
 import { useBatchSandboxes } from "./use-batch-sandboxes";
 
 interface VSCodeUrlResult {
+  workspaceFiles?: boolean;
   url: string | null;
   error: string | null;
 }
@@ -82,6 +83,9 @@ export const useUnifiedVSCodeUrl = () => {
       // V0 (Legacy): Use the legacy API endpoint
       const data = await ConversationService.getVSCodeUrl(conversationId);
 
+      if (data.workspace_files) {
+        return { url: null, error: null, workspaceFiles: true };
+      }
       if (data.vscode_url) {
         return {
           url: transformVSCodeUrl(data.vscode_url),

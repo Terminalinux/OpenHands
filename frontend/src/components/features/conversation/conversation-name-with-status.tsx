@@ -8,7 +8,7 @@ import { useUnifiedResumeConversationSandbox } from "#/hooks/mutation/use-unifie
 import { useUserProviders } from "#/hooks/use-user-providers";
 import { getStatusColor } from "#/utils/utils";
 import { AgentState } from "#/types/agent-state";
-import DebugStackframeDot from "#/icons/debug-stackframe-dot.svg?react";
+import { StatusDot } from "#/components/brand/icons";
 import { ServerStatusContextMenu } from "../controls/server-status-context-menu";
 import { ConversationName } from "./conversation-name";
 
@@ -55,7 +55,7 @@ export function ConversationNameWithStatus() {
   return (
     <div className="flex items-center">
       <div className="group relative">
-        <DebugStackframeDot
+        <StatusDot
           className="ml-[3.5px] w-6 h-6 cursor-pointer"
           color={statusColor}
         />

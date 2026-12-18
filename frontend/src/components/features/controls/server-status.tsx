@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import DebugStackframeDot from "#/icons/debug-stackframe-dot.svg?react";
+import { StatusDot } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { ConversationStatus } from "#/types/conversation-status";
 import { AgentState } from "#/types/agent-state";
@@ -79,7 +79,7 @@ export function ServerStatus({
   return (
     <div className={className} data-testid="server-status">
       <div className="flex items-center">
-        <DebugStackframeDot className="w-6 h-6" color={statusColor} />
+        <StatusDot className="w-6 h-6" color={statusColor} />
         <span className="text-[13px] text-white font-normal">{statusText}</span>
       </div>
     </div>

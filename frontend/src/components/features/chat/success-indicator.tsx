@@ -1,6 +1,8 @@
-import { FaClock } from "react-icons/fa";
-import CheckCircle from "#/icons/check-circle-solid.svg?react";
-import XCircle from "#/icons/x-circle-solid.svg?react";
+import {
+  CircleCheck as CheckCircle,
+  CircleX as XCircle,
+  Clock,
+} from "#/components/brand/icons";
 import { ObservationResultStatus } from "./event-content-helpers/get-observation-result";
 
 interface SuccessIndicatorProps {
@@ -13,21 +15,21 @@ export function SuccessIndicator({ status }: SuccessIndicatorProps) {
       {status === "success" && (
         <CheckCircle
           data-testid="status-icon"
-          className="h-4 w-4 ml-2 inline fill-success"
+          className="h-4 w-4 ml-2 inline text-success"
         />
       )}
 
       {status === "error" && (
         <XCircle
           data-testid="status-icon"
-          className="h-4 w-4 ml-2 inline fill-danger"
+          className="h-4 w-4 ml-2 inline text-danger"
         />
       )}
 
       {status === "timeout" && (
-        <FaClock
+        <Clock
           data-testid="status-icon"
-          className="h-4 w-4 ml-2 inline fill-yellow-500"
+          className="h-4 w-4 ml-2 inline text-yellow-500"
         />
       )}
     </span>

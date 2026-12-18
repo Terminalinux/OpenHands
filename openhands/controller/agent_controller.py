@@ -4,9 +4,11 @@ import asyncio
 import copy
 import os
 import time
+from contextlib import nullcontext
 from typing import TYPE_CHECKING, Callable
 
 if TYPE_CHECKING:
+    from openhands.controller.production.coordinator import ProductionCoordinator
     from openhands.security.analyzer import SecurityAnalyzer
 
 from litellm.exceptions import (  # noqa
@@ -114,6 +116,7 @@ class AgentController:
     parent: 'AgentController | None' = None
     delegate: 'AgentController | None' = None
     _pending_action_info: tuple[Action, float] | None = None  # (action, timestamp)
+    production: ProductionCoordinator | None = None
     _closed: bool = False
     _cached_first_user_message: MessageAction | None = None
 
@@ -482,6 +485,8 @@ class AgentController:
         if hasattr(event, 'hidden') and event.hidden:
             return
 
+        if self.production and not self.production.allow_event(event):
+            return
         self.state_tracker.add_history(event)
 
         if isinstance(event, Action):
@@ -508,7 +513,12 @@ class AgentController:
     async def _handle_action(self, action: Action) -> None:
         """Handles an Action from the agent or delegate."""
         if isinstance(action, ChangeAgentStateAction):
-            await self.set_agent_state_to(action.agent_state)  # type: ignore
+            # A socket decision may be queued while HTTP cancellation wins.
+            # Validate and reissue the exact pending action under the same lock.
+            with self.production.lock if self.production else nullcontext():
+                if self.production and not self.production.allow_event(action):
+                    return
+                await self.set_agent_state_to(action.agent_state)  # type: ignore
         elif isinstance(action, MessageAction):
             await self._handle_message_action(action)
         elif isinstance(action, AgentDelegateAction):
@@ -554,6 +564,8 @@ class AgentController:
             if self.state.agent_state == AgentState.AWAITING_USER_CONFIRMATION:
                 return
 
+            if self.production:
+                self.production.observe(self._pending_action, observation)
             self._pending_action = None
 
             if self.state.agent_state == AgentState.USER_CONFIRMED:
@@ -674,6 +686,8 @@ class AgentController:
             f'Setting agent({self.agent.name}) state from {self.state.agent_state} to {new_state}',
         )
 
+        if self.production:
+            self.production.on_state(new_state)
         if new_state == self.state.agent_state:
             return
 
@@ -921,6 +935,9 @@ class AgentController:
             return
 
         action: Action = NullAction()
+        production = (
+            self.production if self.production and self.production.active else None
+        )
 
         if self._replay_manager.should_replay():
             # in replay mode, we don't let the agent to proceed
@@ -928,7 +945,9 @@ class AgentController:
             action = self._replay_manager.step()
         else:
             try:
-                action = self.agent.step(self.state)
+                action = (
+                    production.step() if production else self.agent.step(self.state)
+                )
                 if action is None:
                     raise LLMNoActionError('No action was returned')
                 action._source = EventSource.AGENT  # type: ignore [attr-defined]
@@ -952,6 +971,10 @@ class AgentController:
                 # We have to rely on string-matching because LiteLLM doesn't consistently
                 # wrap the failure in a ContextWindowExceededError
                 error_str = str(e).lower()
+                if production:
+                    # The worker owns an isolated view. Condensing the parent's
+                    # history would neither shrink that view nor fix the error.
+                    raise
                 if (
                     'contextwindowexceedederror' in error_str
                     or 'prompt is too long' in error_str
@@ -1018,20 +1041,25 @@ class AgentController:
                     action.confirmation_state = (  # type: ignore[union-attr]
                         ActionConfirmationStatus.AWAITING_CONFIRMATION
                     )
-            self._pending_action = action
+        # A pause or cancellation can arrive during the provider request or
+        # risk analysis. Never dispatch a superseded proposal.
+        with production.lock if production else nullcontext():
+            if production and not production.dispatch(action):
+                return
+            if action.runnable:
+                self._pending_action = action
+            if not isinstance(action, NullAction):
+                if (
+                    hasattr(action, 'confirmation_state')
+                    and action.confirmation_state
+                    == ActionConfirmationStatus.AWAITING_CONFIRMATION
+                ):
+                    await self.set_agent_state_to(AgentState.AWAITING_USER_CONFIRMATION)
 
-        if not isinstance(action, NullAction):
-            if (
-                hasattr(action, 'confirmation_state')
-                and action.confirmation_state
-                == ActionConfirmationStatus.AWAITING_CONFIRMATION
-            ):
-                await self.set_agent_state_to(AgentState.AWAITING_USER_CONFIRMATION)
-
-            # Create and log metrics for frontend display
-            self._prepare_metrics_for_frontend(action)
-
-            self.event_stream.add_event(action, action._source)  # type: ignore [attr-defined]
+                self._prepare_metrics_for_frontend(action)
+                self.event_stream.add_event(action, action._source)  # type: ignore [attr-defined]
+                if production:
+                    production.published(action)
 
         log_level = 'info' if LOG_ALL_EVENTS else 'debug'
         self.log(log_level, str(action), extra={'msg_type': 'ACTION'})
@@ -1388,4 +1416,6 @@ Agent is now continuing with the same task...
             await self._perform_loop_recovery(stuck_analysis)
 
     def save_state(self):
-        self.state_tracker.save_state()
+        # Serialize saves from the event and HTTP control threads.
+        with self.production.lock if self.production else nullcontext():
+            self.state_tracker.save_state()

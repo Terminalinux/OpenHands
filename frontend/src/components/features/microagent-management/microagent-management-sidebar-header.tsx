@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { CircleHelp } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
-import QuestionCircleIcon from "#/icons/question-circle.svg?react";
 import { DOCUMENTATION_URL } from "#/utils/constants";
 
 export function MicroagentManagementSidebarHeader() {
@@ -18,7 +18,11 @@ export function MicroagentManagementSidebarHeader() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <QuestionCircleIcon className="inline-block ml-1" />
+          <CircleHelp
+            size={17}
+            className="inline-block ml-1 text-primary"
+            aria-label={t(I18nKey.MICROAGENT_MANAGEMENT$DESCRIPTION)}
+          />
         </a>
       </p>
     </div>

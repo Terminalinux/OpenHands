@@ -1,7 +1,9 @@
 import { useTranslation } from "react-i18next";
+import {
+  ThumbsDown as ThumbDownIcon,
+  ThumbsUp as ThumbsUpIcon,
+} from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
-import ThumbsUpIcon from "#/icons/thumbs-up.svg?react";
-import ThumbDownIcon from "#/icons/thumbs-down.svg?react";
 import { TrajectoryActionButton } from "#/components/shared/buttons/trajectory-action-button";
 
 interface TrajectoryActionsProps {

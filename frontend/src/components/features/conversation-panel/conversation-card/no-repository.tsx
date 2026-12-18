@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { FolderGit2 as RepoForkedIcon } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
-import RepoForkedIcon from "#/icons/repo-forked.svg?react";
 
 export function NoRepository() {
   const { t } = useTranslation();

@@ -107,9 +107,25 @@ export default function MainApp() {
   React.useEffect(() => {
     // Don't change language when on TOS page
     if (!isOnTosPage && settings?.LANGUAGE) {
-      i18n.changeLanguage(settings.LANGUAGE);
+      let preferred: string | null = null;
+      if (config.data?.FEATURE_FLAGS?.PRODUCTION_PLANS) {
+        try {
+          preferred = localStorage.getItem("oh-studio-language");
+        } catch {
+          // Keep the saved server language if this browser disallows storage.
+        }
+      }
+      i18n.changeLanguage(
+        preferred === "ru" || preferred === "en"
+          ? preferred
+          : settings.LANGUAGE,
+      );
     }
-  }, [settings?.LANGUAGE, isOnTosPage]);
+  }, [
+    settings?.LANGUAGE,
+    isOnTosPage,
+    config.data?.FEATURE_FLAGS?.PRODUCTION_PLANS,
+  ]);
 
   React.useEffect(() => {
     // Don't show consent form when on TOS page

@@ -1,4 +1,4 @@
-import { lazy, useMemo } from "react";
+import { lazy, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ConversationLoading } from "../../conversation-loading";
 import { I18nKey } from "#/i18n/declaration";
@@ -15,7 +15,22 @@ const EditorTab = lazy(() => import("#/routes/changes-tab"));
 const BrowserTab = lazy(() => import("#/routes/browser-tab"));
 const ServedTab = lazy(() => import("#/routes/served-tab"));
 const VSCodeTab = lazy(() => import("#/routes/vscode-tab"));
+const ProductionTab = lazy(() => import("#/routes/production-tab"));
 const PlannerTab = lazy(() => import("#/routes/planner-tab"));
+
+// Keep an unsent draft while inspecting terminal output and changes.
+function PlanSlot({ active }: { active: boolean }) {
+  const [opened, setOpened] = useState(active);
+  useEffect(() => {
+    if (active) setOpened(true);
+  }, [active]);
+  if (!active && !opened) return null;
+  return (
+    <TabWrapper isActive={active}>
+      <ProductionTab />
+    </TabWrapper>
+  );
+}
 
 export function ConversationTabContent() {
   const { selectedTab, shouldShownAgentLoading } = useConversationStore();
@@ -29,6 +44,7 @@ export function ConversationTabContent() {
   const isServedActive = selectedTab === "served";
   const isVSCodeActive = selectedTab === "vscode";
   const isTerminalActive = selectedTab === "terminal";
+  const isProduction = selectedTab === "production";
   const isPlannerActive = selectedTab === "planner";
 
   // Define tab configurations
@@ -82,23 +98,30 @@ export function ConversationTabContent() {
     isPlannerActive,
   ]);
 
-  if (shouldShownAgentLoading) {
-    return <ConversationLoading />;
-  }
-
+  // A reconnect must not discard edits in an already opened team plan.
+  const loading = shouldShownAgentLoading;
   return (
     <TabContainer>
-      <ConversationTabTitle title={conversationTabTitle} />
+      {!isProduction && !loading && (
+        <ConversationTabTitle title={conversationTabTitle} />
+      )}
       <TabContentArea>
-        {tabs.map(({ key, component: Component, isActive }) => (
-          <TabWrapper
-            // Force Terminal tab remount to reset XTerm buffer/state when conversationId changes
-            key={key === "terminal" ? `${key}-${conversationId}` : key}
-            isActive={isActive}
-          >
-            <Component />
-          </TabWrapper>
-        ))}
+        <PlanSlot active={isProduction && !loading} key={conversationId} />
+        {loading && <ConversationLoading key={`loading-${conversationId}`} />}
+        {!loading &&
+          tabs.map(({ key, component: Component, isActive }) => (
+            <TabWrapper
+              // Force Terminal tab remount to reset XTerm buffer/state when conversationId changes
+              key={
+                key === "terminal" || key === "vscode"
+                  ? `${key}-${conversationId}`
+                  : key
+              }
+              isActive={isActive}
+            >
+              <Component />
+            </TabWrapper>
+          ))}
       </TabContentArea>
     </TabContainer>
   );

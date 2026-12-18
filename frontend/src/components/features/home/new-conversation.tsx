@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
+import { SquarePlus as PlusIcon } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { BrandButton } from "../settings/brand-button";
 import { useCreateConversation } from "#/hooks/mutation/use-create-conversation";
 import { useIsCreatingConversation } from "#/hooks/use-is-creating-conversation";
-import PlusIcon from "#/icons/u-plus.svg?react";
 
 export function NewConversation() {
   const { t } = useTranslation();

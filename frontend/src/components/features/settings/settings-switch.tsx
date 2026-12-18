@@ -41,7 +41,7 @@ export function SettingsSwitch({
       )}
     >
       <input
-        hidden
+        className="sr-only oh-switch-control"
         data-testid={testId}
         name={name}
         type="checkbox"

@@ -517,24 +517,6 @@ export const getConversationStatusLabel = (
 // Task Tracking Utility Functions
 
 /**
- * Get the status icon for a task status
- * @param status The task status
- * @returns The emoji icon for the status
- */
-export const getStatusIcon = (status: string) => {
-  switch (status) {
-    case "todo":
-      return "⏳";
-    case "in_progress":
-      return "🔄";
-    case "done":
-      return "✅";
-    default:
-      return "❓";
-  }
-};
-
-/**
  * Get the CSS class names for a task status badge
  * @param status The task status
  * @returns The CSS class names for styling the status badge

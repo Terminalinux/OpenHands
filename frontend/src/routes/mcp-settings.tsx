@@ -11,6 +11,7 @@ import { MCPServerForm } from "#/components/features/settings/mcp-settings/mcp-s
 import { ConfirmationModal } from "#/components/shared/modals/confirmation-modal";
 import { BrandButton } from "#/components/features/settings/brand-button";
 import { MCPConfig } from "#/types/settings";
+import { createRufloMcpServer, isRufloMcpServer } from "#/utils/ruflo-mcp";
 
 type MCPServerType = "sse" | "stdio" | "shttp";
 
@@ -30,7 +31,8 @@ function MCPSettingsScreen() {
   const { t } = useTranslation();
   const { data: settings, isLoading } = useSettings();
   const { mutate: deleteMcpServer } = useDeleteMcpServer();
-  const { mutate: addMcpServer } = useAddMcpServer();
+  const { mutate: addMcpServer, isPending: isAddingMcpServer } =
+    useAddMcpServer();
   const { mutate: updateMcpServer } = useUpdateMcpServer();
 
   const [view, setView] = useState<"list" | "add" | "edit">("list");
@@ -71,6 +73,19 @@ function MCPSettingsScreen() {
       timeout: typeof server === "object" ? server.timeout : undefined,
     })),
   ];
+
+  const hasRuflo = allServers.some(
+    (server) => server.type === "stdio" && isRufloMcpServer(server),
+  );
+
+  const handleAddRuflo = () => {
+    if (hasRuflo || isAddingMcpServer) return;
+
+    addMcpServer(
+      { type: "stdio", ...createRufloMcpServer() },
+      { onSuccess: () => setView("list") },
+    );
+  };
 
   const handleAddServer = (serverConfig: MCPServerConfig) => {
     addMcpServer(serverConfig, {
@@ -140,15 +155,28 @@ function MCPSettingsScreen() {
     <div className="flex flex-col gap-5">
       {view === "list" && (
         <>
-          <BrandButton
-            testId="add-mcp-server-button"
-            type="button"
-            variant="primary"
-            onClick={() => setView("add")}
-            isDisabled={isLoading}
-          >
-            {t(I18nKey.SETTINGS$MCP_ADD_SERVER)}
-          </BrandButton>
+          <div className="flex flex-wrap gap-3">
+            <BrandButton
+              testId="add-mcp-server-button"
+              type="button"
+              variant="primary"
+              onClick={() => setView("add")}
+              isDisabled={isLoading}
+            >
+              {t(I18nKey.SETTINGS$MCP_ADD_SERVER)}
+            </BrandButton>
+            {!hasRuflo && (
+              <BrandButton
+                testId="add-ruflo-server-button"
+                type="button"
+                variant="secondary"
+                onClick={handleAddRuflo}
+                isDisabled={isLoading || isAddingMcpServer}
+              >
+                {`Ruflo · ${t(I18nKey.SETTINGS$MCP_ADD_SERVER)}`}
+              </BrandButton>
+            )}
+          </div>
 
           <MCPServerList
             servers={allServers}

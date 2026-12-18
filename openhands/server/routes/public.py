@@ -3,9 +3,11 @@ from typing import Any
 from fastapi import APIRouter
 
 from openhands.controller.agent import Agent
+from openhands.controller.production.models import enabled as production_enabled
 from openhands.security.options import SecurityAnalyzers
 from openhands.server.dependencies import get_dependencies
 from openhands.server.shared import config, server_config
+from openhands.server.types import AppMode
 from openhands.utils.llm import get_supported_llm_models
 
 app = APIRouter(prefix='/api/options', dependencies=get_dependencies())
@@ -66,4 +68,7 @@ async def get_config() -> dict[str, Any]:
     Returns:
         dict[str, Any]: The current server configuration.
     """
-    return server_config.get_config()
+    options = server_config.get_config()
+    if server_config.app_mode == AppMode.OSS and production_enabled(config.runtime):
+        options.setdefault('FEATURE_FLAGS', {})['PRODUCTION_PLANS'] = True
+    return options

@@ -95,6 +95,8 @@ function AppSettingsScreen() {
       },
       {
         onSuccess: () => {
+          if (languageInputHasChanged)
+            localStorage.removeItem("oh-studio-language");
           handleCaptureConsent(posthog, enableAnalytics);
           displaySuccessToast(t(I18nKey.SETTINGS$SAVED));
         },
@@ -285,7 +287,7 @@ function AppSettingsScreen() {
         </div>
       )}
 
-      <div className="flex gap-6 p-6 justify-end">
+      <div className="oh-settings-footer flex gap-6 p-6 justify-end">
         <BrandButton
           testId="submit-button"
           variant="primary"

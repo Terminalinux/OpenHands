@@ -2,11 +2,16 @@ import asyncio
 import json
 import time
 from logging import LoggerAdapter
+from pathlib import PurePosixPath
 from types import MappingProxyType
 from typing import Callable, cast
 
+from openhands.agenthub.codeact_agent.codeact_agent import CodeActAgent
 from openhands.controller import AgentController
 from openhands.controller.agent import Agent
+from openhands.controller.production.coordinator import ProductionCoordinator
+from openhands.controller.production.models import enabled as production_enabled
+from openhands.controller.production.project import ProjectImport
 from openhands.controller.replay import ReplayManager
 from openhands.controller.state.state import State
 from openhands.core.config import AgentConfig, LLMConfig, OpenHandsConfig
@@ -25,7 +30,7 @@ from openhands.llm.llm_registry import LLMRegistry
 from openhands.mcp import add_mcp_tools_to_agent
 from openhands.memory.memory import Memory
 from openhands.microagent.microagent import BaseMicroagent
-from openhands.runtime import get_runtime_cls
+from openhands.runtime import DockerRuntime, get_runtime_cls
 from openhands.runtime.base import Runtime
 from openhands.runtime.impl.remote.remote_runtime import RemoteRuntime
 from openhands.runtime.runtime_status import RuntimeStatus
@@ -188,6 +193,33 @@ class AgentSession:
                     agent_configs=agent_configs,
                 )
 
+                if (
+                    runtime_connected
+                    and production_enabled(runtime_name)
+                    and isinstance(agent, CodeActAgent)
+                    and agent.config.enable_editor
+                    and agent.config.enable_cmd
+                    and agent.config.enable_finish
+                    and not agent.config.enable_llm_editor
+                    and repo_directory not in ('.', '..')
+                ):
+                    root = PurePosixPath(config.workspace_mount_path_in_sandbox)
+                    workspace = root / repo_directory if repo_directory else root
+                    importer = None
+                    if (
+                        not selected_repository
+                        and isinstance(self.runtime, DockerRuntime)
+                        and not config.file_uploads_restrict_file_types
+                    ):
+                        importer = ProjectImport(
+                            self.runtime.install_project_tree,
+                            self.runtime.workspace_uid,
+                            config.file_uploads_max_file_size_mb,
+                        )
+                    self.controller.production = ProductionCoordinator(
+                        self.controller, str(workspace), importer
+                    )
+
             if not self._closed:
                 if initial_message:
                     self.event_stream.add_event(initial_message, EventSource.USER)
@@ -239,6 +271,11 @@ class AgentSession:
         if self.event_stream is not None:
             self.event_stream.close()
         if self.controller is not None:
+            coordinator = self.controller.production
+            if coordinator and coordinator.importer:
+                with coordinator.lock:
+                    if not coordinator.importing:
+                        coordinator.importer.discard()
             self.controller.save_state()
             await self.controller.close()
         if self.runtime is not None:

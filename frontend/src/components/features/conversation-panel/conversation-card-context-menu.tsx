@@ -1,13 +1,13 @@
+import { useTranslation } from "react-i18next";
 import {
-  Trash,
-  Power,
-  Pencil,
+  Bot,
   Download,
+  Pencil,
+  Power,
+  Trash,
   Wallet,
   Wrench,
-  Bot,
-} from "lucide-react";
-import { useTranslation } from "react-i18next";
+} from "#/components/brand/icons";
 import { useClickOutsideElement } from "#/hooks/use-click-outside-element";
 import { cn } from "#/utils/utils";
 import { ContextMenu } from "#/ui/context-menu";

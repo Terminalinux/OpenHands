@@ -1,9 +1,23 @@
 <a name="readme-top"></a>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/All-Hands-AI/docs/main/openhands/static/img/logo.png" alt="Logo" width="200">
-  <h1 align="center" style="border-bottom: none">OpenHands: AI-Driven Development</h1>
+  <img src="frontend/public/mark.svg" alt="" width="92">
+  <h1>ViAib</h1>
+  <p>A private development workspace for project plans, agents and code review.</p>
+  <p><a href="DEPLOY.ru.md">Установка на Linux и Cloudflare</a> · <a href="docs/integrations/production-plans.ru.md">Планы и работа с агентами</a></p>
 </div>
+
+## Project plans
+
+Open **Team** in a Docker-backed CodeAct conversation to assign specialists, review dependencies, and run one project-wide verification after implementation. Start from a repository or import a project ZIP in a new conversation. Deployment is optional and requires a separate approval.
+
+ViAib includes a bilingual workspace, a browser-based plan editor and a portable Linux installer. You can host the planner separately on Cloudflare Pages. Code execution stays on the private Docker server.
+
+[Setup and use](docs/integrations/production-plans.md) · [Русская инструкция](docs/integrations/production-plans.ru.md) · [Установка на сервер и Cloudflare](DEPLOY.ru.md) · [Design decisions](docs/integrations/production-plan.md) · [Validation results](docs/integrations/production-validation.md)
+
+ViAib is based on the [OpenHands](https://github.com/OpenHands/OpenHands) open source engine. Its original package names, notices and license are retained for compatibility. The following documentation describes the upstream project.
+
+## OpenHands
 
 
 <div align="center">

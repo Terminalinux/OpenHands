@@ -1,0 +1,18 @@
+[Unit]
+Description=ViAib (private, single user)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/ViAib
+# Environment=OH_PUBLIC_ORIGIN=https://code.example.org
+# Environment=OH_STUDIO_ORIGIN=https://studio.example.org
+ExecStart=/bin/bash %h/ViAib/start.sh
+UMask=0077
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=130
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

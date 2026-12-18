@@ -1,4 +1,4 @@
-import PaperclipIcon from "#/icons/paper-clip.svg?react";
+import { Paperclip as PaperclipIcon } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 
 export interface ChatAddFileButtonProps {
@@ -14,7 +14,7 @@ export function ChatAddFileButton({
     <button
       type="button"
       className={cn(
-        "h-[25px] relative shrink-0 w-[13px] cursor-pointer transition-all duration-200 hover:scale-110 active:scale-95",
+        "h-[28px] relative shrink-0 w-[24px] cursor-pointer transition-all duration-200 hover:scale-110 active:scale-95",
         disabled && "cursor-not-allowed",
       )}
       data-name="Shape"
@@ -22,7 +22,7 @@ export function ChatAddFileButton({
       onClick={handleFileIconClick}
     >
       <PaperclipIcon
-        className="block max-w-none w-[13px] h-[25px]"
+        className="block max-w-none w-5 h-5"
         color={disabled ? "#959CB2" : "white"}
       />
     </button>

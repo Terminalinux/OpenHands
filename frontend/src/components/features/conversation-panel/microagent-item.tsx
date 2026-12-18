@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight } from "#/components/brand/icons";
 import { Microagent } from "#/api/open-hands.types";
 import { Typography } from "#/ui/typography";
 import { MicroagentTriggers } from "./microagent-triggers";

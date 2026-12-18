@@ -1,5 +1,5 @@
 import React from "react";
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "#/components/brand/icons";
 import { RemoveFileButton } from "./remove-file-button";
 
 interface UploadedImageProps {

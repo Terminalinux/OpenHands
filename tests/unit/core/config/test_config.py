@@ -312,7 +312,11 @@ user_id = 1001
     assert default_config.workspace_mount_path_in_sandbox == '/workspace'
 
 
-def test_sandbox_config_from_toml(monkeypatch, default_config, temp_toml_file):
+def test_sandbox_config_from_toml(
+    monkeypatch, default_config, temp_toml_file, tmp_path
+):
+    # This test clears HOME. Never initialize the real user's file store.
+    default_config.file_store_path = str(tmp_path / 'store')
     # Test loading configuration from a new-style TOML file
     with open(temp_toml_file, 'w', encoding='utf-8') as toml_file:
         toml_file.write(

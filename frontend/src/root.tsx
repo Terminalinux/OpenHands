@@ -8,6 +8,8 @@ import {
 } from "react-router";
 import "./tailwind.css";
 import "./index.css";
+// Home, Team and Code share these scoped rules across client-side navigation.
+import "./components/features/production/production.css";
 import React from "react";
 import { Toaster } from "react-hot-toast";
 
@@ -17,6 +19,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#0b0e17" />
+        <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
         <Meta />
         <Links />
       </head>
@@ -32,8 +38,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export const meta: MetaFunction = () => [
-  { title: "OpenHands" },
-  { name: "description", content: "Let's Start Building!" },
+  { title: "ViAib" },
+  {
+    name: "description",
+    content: "ViAib for engineering projects, team plans and code review.",
+  },
 ];
 
 export default function App() {

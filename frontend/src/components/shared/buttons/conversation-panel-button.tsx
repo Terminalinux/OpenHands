@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { MessagesSquare as ListIcon } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
-import ListIcon from "#/icons/list.svg?react";
 import { TooltipButton } from "./tooltip-button";
 import { cn } from "#/utils/utils";
 

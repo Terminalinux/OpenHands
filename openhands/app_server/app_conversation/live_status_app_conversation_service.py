@@ -76,7 +76,9 @@ from openhands.sdk.workspace.remote.async_remote_workspace import AsyncRemoteWor
 from openhands.tools.preset.default import get_default_agent
 from openhands.tools.preset.planning import get_planning_agent
 
-_conversation_info_type_adapter = TypeAdapter(list[ConversationInfo | None])
+_conversation_info_type_adapter: TypeAdapter[list[ConversationInfo | None]] = (
+    TypeAdapter(list[ConversationInfo | None])
+)
 _logger = logging.getLogger(__name__)
 GIT_TOKEN = 'GIT_TOKEN'
 

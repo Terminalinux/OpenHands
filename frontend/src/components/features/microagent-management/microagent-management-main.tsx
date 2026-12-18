@@ -6,7 +6,11 @@ import { MicroagentManagementViewMicroagent } from "./microagent-management-view
 import { MicroagentManagementError } from "./microagent-management-error";
 import { MicroagentManagementConversationStopped } from "./microagent-management-conversation-stopped";
 
-export function MicroagentManagementMain() {
+export function MicroagentManagementMain({
+  actions,
+}: {
+  actions?: React.ReactNode;
+}) {
   const { selectedMicroagentItem } = useMicroagentManagementStore();
 
   const { microagent, conversation } = selectedMicroagentItem ?? {};
@@ -42,8 +46,8 @@ export function MicroagentManagementMain() {
       return <MicroagentManagementConversationStopped />;
     }
 
-    return <MicroagentManagementDefault />;
+    return <MicroagentManagementDefault>{actions}</MicroagentManagementDefault>;
   }
 
-  return <MicroagentManagementDefault />;
+  return <MicroagentManagementDefault>{actions}</MicroagentManagementDefault>;
 }

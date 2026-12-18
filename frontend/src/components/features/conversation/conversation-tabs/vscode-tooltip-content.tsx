@@ -1,14 +1,16 @@
-import { FaExternalLinkAlt } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
+import { ExternalLink } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { RUNTIME_INACTIVE_STATES } from "#/types/agent-state";
 import { transformVSCodeUrl } from "#/utils/vscode-url-helper";
 import { useConversationId } from "#/hooks/use-conversation-id";
 import ConversationService from "#/api/conversation-service/conversation-service.api";
+import { useUnifiedVSCodeUrl } from "#/hooks/query/use-unified-vscode-url";
 import { useAgentState } from "#/hooks/use-agent-state";
 
 export function VSCodeTooltipContent() {
   const { curAgentState } = useAgentState();
+  const { data: editor } = useUnifiedVSCodeUrl();
 
   const { t } = useTranslation();
   const { conversationId } = useConversationId();
@@ -35,8 +37,9 @@ export function VSCodeTooltipContent() {
   return (
     <div className="flex items-center gap-2">
       <span>{t(I18nKey.COMMON$CODE)}</span>
-      {!RUNTIME_INACTIVE_STATES.includes(curAgentState) ? (
-        <FaExternalLinkAlt
+      {!editor?.workspaceFiles &&
+      !RUNTIME_INACTIVE_STATES.includes(curAgentState) ? (
+        <ExternalLink
           className="w-3 h-3 text-inherit cursor-pointer"
           onClick={handleVSCodeClick}
         />

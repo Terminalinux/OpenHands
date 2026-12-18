@@ -25,14 +25,15 @@ export function BrandButton({
   return (
     <button
       name={name}
+      data-variant={variant}
       data-testid={testId}
       disabled={isDisabled}
-      // The type is alreadt passed as a prop to the button component
+      // The type is already passed as a prop to the button component
       // eslint-disable-next-line react/button-has-type
       type={type}
       onClick={onClick}
       className={cn(
-        "w-fit p-2 text-sm rounded-sm disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-80 cursor-pointer",
+        "w-fit p-2.5 text-sm rounded-xl disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-80 cursor-pointer",
         variant === "primary" && "bg-primary text-[#0D0F11]",
         variant === "secondary" && "border border-primary text-primary",
         variant === "danger" && "bg-red-600 text-white hover:bg-red-700",

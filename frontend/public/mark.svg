@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="oh-ice" x1="27" y1="1" x2="10" y2="51" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#91fff8"/><stop offset=".44" stop-color="#10ddff"/><stop offset=".73" stop-color="#088be0"/><stop offset="1" stop-color="#64f3ff"/>
+    </linearGradient>
+    <linearGradient id="oh-blue" x1="6" y1="35" x2="34" y2="51" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#099bc4"/><stop offset=".46" stop-color="#4cdeff"/><stop offset="1" stop-color="#2762e7"/>
+    </linearGradient>
+    <linearGradient id="oh-violet" x1="50" y1="7" x2="35" y2="63" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4c53df"/><stop offset=".36" stop-color="#9e8dff"/><stop offset=".66" stop-color="#656bff"/><stop offset="1" stop-color="#d5abff"/>
+    </linearGradient>
+    <linearGradient id="oh-lilac" x1="29" y1="8" x2="59" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4548cf"/><stop offset=".55" stop-color="#a89bff"/><stop offset="1" stop-color="#6c45dd"/>
+    </linearGradient>
+  </defs>
+  <path d="M31 3.8 49.5 13C55.7 16.2 59 21.5 59 28v9L48 34V24L24.7 12.2Z" fill="url(#oh-lilac)"/>
+  <path d="M33 60.2 14.5 51C8.3 47.8 5 42.5 5 36V26l11 4v10l23.3 11.8Z" fill="url(#oh-blue)"/>
+  <path d="M5 35.5V27c0-7 3.5-12.2 10-15.6L36.5 1 30 13.7 19.3 19C17 20.2 16 22.1 16 25v15c-7.1-3.2-9.2-8-9.5-11C6 31 5.5 33.2 5 35.5Z" fill="url(#oh-ice)"/>
+  <path d="M59 28.5V37c0 7-3.5 12.2-10 15.6L27.5 63 34 50.3 44.7 45C47 43.8 48 41.9 48 39V24c6.2 2.9 9 6.4 9.5 11 .5-2 .9-4.1 1.5-6.5Z" fill="url(#oh-violet)"/>
+  <path d="m36.5 1-6.3 12.7L18 20.1C12.8 22.5 8.3 25.5 6 32c1.5-9.4 6.1-13.3 11.5-16.8L36.5 1Z" fill="#bafcff" opacity=".35"/>
+  <path d="m27.5 63 6.4-12.6 12.5-6.6C52.3 40.5 56 38 58 32c-1.5 9.4-6.1 13.3-11.5 16.8L27.5 63Z" fill="#d6cfff" opacity=".4"/>
+</svg>

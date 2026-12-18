@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
-import ImageIcon from "#/icons/image.svg?react";
-import ArrowDownCurveIcon from "#/icons/arrow-down-curve.svg?react";
+import {
+  ArrowDown as ArrowDownCurveIcon,
+  ImageFile as ImageIcon,
+} from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 
 export function DragOver() {

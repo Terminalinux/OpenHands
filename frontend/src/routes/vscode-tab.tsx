@@ -5,6 +5,7 @@ import { RUNTIME_INACTIVE_STATES } from "#/types/agent-state";
 import { useUnifiedVSCodeUrl } from "#/hooks/query/use-unified-vscode-url";
 import { VSCODE_IN_NEW_TAB } from "#/utils/feature-flags";
 import { WaitingForRuntimeMessage } from "#/components/features/chat/waiting-for-runtime-message";
+import { WorkspaceFiles } from "#/components/features/production/workspace-files";
 import { useAgentState } from "#/hooks/use-agent-state";
 
 function VSCodeTab() {
@@ -50,6 +51,8 @@ function VSCodeTab() {
       </div>
     );
   }
+
+  if (data?.workspaceFiles) return <WorkspaceFiles />;
 
   if (error || (data && data.error) || !data?.url || iframeError) {
     return (

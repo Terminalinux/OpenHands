@@ -1,16 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
+import { useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useLocalStorage } from "@uidotdev/usehooks";
-import TerminalIcon from "#/icons/terminal.svg?react";
-import GlobeIcon from "#/icons/globe.svg?react";
-import ServerIcon from "#/icons/server.svg?react";
-import GitChanges from "#/icons/git_changes.svg?react";
-import VSCodeIcon from "#/icons/vscode.svg?react";
-import ThreeDotsVerticalIcon from "#/icons/three-dots-vertical.svg?react";
-import LessonPlanIcon from "#/icons/lesson-plan.svg?react";
+import {
+  CodeXml as VSCodeIcon,
+  EllipsisVertical as ThreeDotsVerticalIcon,
+  GitCompareArrows as GitChanges,
+  Globe2 as GlobeIcon,
+  ListChecks as LessonPlanIcon,
+  PanelsTopLeft as ServerIcon,
+  SquareTerminal as TerminalIcon,
+  Team,
+} from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 import { ConversationTabNav } from "./conversation-tab-nav";
-import { ChatActionTooltip } from "../../chat/chat-action-tooltip";
 import { I18nKey } from "#/i18n/declaration";
 import { VSCodeTooltipContent } from "./vscode-tooltip-content";
 import {
@@ -20,7 +23,13 @@ import {
 import { ConversationTabsContextMenu } from "./conversation-tabs-context-menu";
 import { USE_PLANNING_AGENT } from "#/utils/feature-flags";
 
-export function ConversationTabs() {
+export function ConversationTabs({
+  production = false,
+}: {
+  production?: boolean;
+}) {
+  const location = useLocation();
+  const opened = useRef<string | null>(null);
   const {
     selectedTab,
     isRightPanelShown,
@@ -56,14 +65,32 @@ export function ConversationTabs() {
   // Initialize Zustand state from localStorage on component mount
   useEffect(() => {
     // Initialize selectedTab from localStorage if available
-    setSelectedTab(persistedSelectedTab);
+    setSelectedTab(
+      !production && persistedSelectedTab === "production"
+        ? "editor"
+        : persistedSelectedTab,
+    );
     setHasRightPanelToggled(persistedIsRightPanelShown);
   }, [
     setSelectedTab,
     setHasRightPanelToggled,
     persistedSelectedTab,
     persistedIsRightPanelShown,
+    production,
   ]);
+
+  useEffect(() => {
+    if (
+      production &&
+      location.state?.openProduction &&
+      opened.current !== location.key
+    ) {
+      opened.current = location.key;
+      onTabChange("production");
+      setHasRightPanelToggled(true);
+      setPersistedIsRightPanelShown(true);
+    }
+  }, [production, location.key, location.state]);
 
   useEffect(() => {
     const handlePanelVisibilityChange = () => {
@@ -105,7 +132,6 @@ export function ConversationTabs() {
       icon: GitChanges,
       onClick: () => onTabSelected("editor"),
       tooltipContent: t(I18nKey.COMMON$CHANGES),
-      tooltipAriaLabel: t(I18nKey.COMMON$CHANGES),
       label: t(I18nKey.COMMON$CHANGES),
     },
     {
@@ -114,7 +140,6 @@ export function ConversationTabs() {
       icon: VSCodeIcon,
       onClick: () => onTabSelected("vscode"),
       tooltipContent: <VSCodeTooltipContent />,
-      tooltipAriaLabel: t(I18nKey.COMMON$CODE),
       label: t(I18nKey.COMMON$CODE),
     },
     {
@@ -123,7 +148,6 @@ export function ConversationTabs() {
       icon: TerminalIcon,
       onClick: () => onTabSelected("terminal"),
       tooltipContent: t(I18nKey.COMMON$TERMINAL),
-      tooltipAriaLabel: t(I18nKey.COMMON$TERMINAL),
       label: t(I18nKey.COMMON$TERMINAL),
       className: "pl-2",
     },
@@ -133,7 +157,6 @@ export function ConversationTabs() {
       icon: ServerIcon,
       onClick: () => onTabSelected("served"),
       tooltipContent: t(I18nKey.COMMON$APP),
-      tooltipAriaLabel: t(I18nKey.COMMON$APP),
       label: t(I18nKey.COMMON$APP),
     },
     {
@@ -142,7 +165,6 @@ export function ConversationTabs() {
       icon: GlobeIcon,
       onClick: () => onTabSelected("browser"),
       tooltipContent: t(I18nKey.COMMON$BROWSER),
-      tooltipAriaLabel: t(I18nKey.COMMON$BROWSER),
       label: t(I18nKey.COMMON$BROWSER),
     },
   ];
@@ -154,14 +176,27 @@ export function ConversationTabs() {
       icon: LessonPlanIcon,
       onClick: () => onTabSelected("planner"),
       tooltipContent: t(I18nKey.COMMON$PLANNER),
-      tooltipAriaLabel: t(I18nKey.COMMON$PLANNER),
       label: t(I18nKey.COMMON$PLANNER),
+    });
+  }
+
+  if (production) {
+    tabs.unshift({
+      tabValue: "production",
+      isActive: isTabActive("production"),
+      icon: Team,
+      onClick: () => onTabSelected("production"),
+      tooltipContent: t("PRODUCTION$TAB"),
+      label: t("PRODUCTION$TAB"),
+      className: "oh-production-tab",
     });
   }
 
   // Filter out unpinned tabs
   const visibleTabs = tabs.filter(
-    (tab) => !persistedUnpinnedTabs.includes(tab.tabValue),
+    (tab) =>
+      tab.tabValue === "production" ||
+      !persistedUnpinnedTabs.includes(tab.tabValue),
   );
 
   return (
@@ -169,34 +204,28 @@ export function ConversationTabs() {
       className={cn(
         "relative w-full",
         "flex flex-row justify-start lg:justify-end items-center gap-4.5",
+        production && "oh-conversation-tabs",
       )}
     >
       {visibleTabs.map(
-        (
-          {
-            icon,
-            onClick,
-            isActive,
-            tooltipContent,
-            tooltipAriaLabel,
-            label,
-            className,
-          },
-          index,
-        ) => (
-          <ChatActionTooltip
-            key={index}
+        ({
+          tabValue,
+          icon,
+          onClick,
+          isActive,
+          tooltipContent,
+          label,
+          className,
+        }) => (
+          <ConversationTabNav
+            key={tabValue}
+            icon={icon}
+            onClick={onClick}
+            isActive={isActive}
+            label={label}
             tooltip={tooltipContent}
-            ariaLabel={tooltipAriaLabel}
-          >
-            <ConversationTabNav
-              icon={icon}
-              onClick={onClick}
-              isActive={isActive}
-              label={label}
-              className={className}
-            />
-          </ChatActionTooltip>
+            className={className}
+          />
         ),
       )}
       <div className="relative">

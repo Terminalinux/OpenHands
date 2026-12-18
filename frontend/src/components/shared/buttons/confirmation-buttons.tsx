@@ -1,5 +1,6 @@
 import { useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { Warning as WarningIcon } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { AgentState } from "#/types/agent-state";
 import { generateAgentStateChangeEvent } from "#/services/agent-state-service";
@@ -7,7 +8,6 @@ import { ActionTooltip } from "../action-tooltip";
 import { isOpenHandsAction, isActionOrObservation } from "#/types/core/guards";
 import { ActionSecurityRisk } from "#/stores/security-analyzer-store";
 import { RiskAlert } from "#/components/shared/risk-alert";
-import WarningIcon from "#/icons/u-warning.svg?react";
 import { useEventMessageStore } from "#/stores/event-message-store";
 import { useEventStore } from "#/stores/use-event-store";
 import { isV0Event } from "#/types/v1/type-guards";
@@ -45,9 +45,12 @@ export function ConfirmationButtons() {
       }
 
       addSubmittedEventId(awaitingAction.id);
-      send(generateAgentStateChangeEvent(state));
+      send({
+        ...generateAgentStateChangeEvent(state),
+        cause: awaitingAction.id,
+      });
     },
-    [send, addSubmittedEventId],
+    [send, addSubmittedEventId, awaitingAction],
   );
 
   // Handle keyboard shortcuts

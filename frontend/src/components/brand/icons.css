@@ -1,0 +1,191 @@
+/* Small glyphs use the text color as a fallback, including disabled controls. */
+svg.vi-glyph {
+  flex-shrink: 0;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vi-glyph .vi-plane {
+  fill: currentColor;
+  fill-opacity: 0.13;
+}
+.vi-glyph .vi-edge {
+  stroke: var(--vi-flash, currentColor);
+  stroke-width: 1.95;
+}
+.vi-glyph .vi-solid {
+  stroke: none;
+  fill: var(--vi-flash, currentColor);
+}
+
+/* Accent colors are local to navigation. Status and destructive controls
+   continue to use their semantic colors. */
+:is(
+  .oh-studio,
+  .oh-nav-action,
+  .oh-pref-link,
+  [data-testid="root-layout"] > aside
+) {
+  --vi-lilac: #b7a9ff;
+  --vi-aqua: #6eddf7;
+  --vi-mint: #6beac5;
+  --vi-rose: #ff9aca;
+}
+.oh-studio[data-tone="light"],
+.oh-settings[data-tone="light"] .oh-pref-link {
+  --vi-lilac: #6844cc;
+  --vi-aqua: #007495;
+  --vi-mint: #008066;
+  --vi-rose: #b0377a;
+}
+:is(
+    .st-navlink,
+    .st-model,
+    .st-topbar,
+    .oh-nav-action,
+    .oh-pref-link,
+    [data-testid="root-layout"] > aside
+  )
+  .vi-glyph {
+  --vi-flash: var(--vi-lilac);
+}
+:is(
+    .st-navlink,
+    .st-topbar,
+    .oh-nav-action,
+    .oh-pref-link,
+    [data-testid="root-layout"] > aside
+  )
+  :is(
+    .vi-overview,
+    .vi-directory,
+    .vi-cloud,
+    .vi-language,
+    .vi-terminal,
+    .vi-rail,
+    .vi-open-rail,
+    .vi-tools,
+    .vi-secret,
+    .vi-review
+  ) {
+  --vi-flash: var(--vi-aqua);
+}
+:is(
+    .st-navlink,
+    .oh-nav-action,
+    .oh-pref-link,
+    [data-testid="root-layout"] > aside
+  )
+  :is(
+    .vi-agent,
+    .vi-team,
+    .vi-plans,
+    .vi-download,
+    .vi-diff,
+    .vi-integrations
+  ) {
+  --vi-flash: var(--vi-mint);
+}
+:is(
+    .st-navlink,
+    .oh-nav-action,
+    .oh-pref-link,
+    [data-testid="root-layout"] > aside
+  )
+  :is(.vi-sessions, .vi-preview, .vi-message, .vi-pull-request, .vi-account) {
+  --vi-flash: var(--vi-rose);
+}
+.oh-studio .st-navlink svg.vi-glyph {
+  width: 1.38rem;
+  height: 1.38rem;
+}
+.oh-studio .st-navlink[aria-current] .vi-glyph {
+  color: var(--ink);
+  filter: drop-shadow(
+    0 1px 5px color-mix(in srgb, var(--vi-flash) 18%, transparent)
+  );
+}
+
+.oh-studio :is(.st-logo span, .st-mobile-brand strong) {
+  font-weight: 810;
+  letter-spacing: -0.045em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.oh-studio .st-logo span {
+  font-size: 1.63rem;
+}
+.oh-studio .st-mobile-brand strong {
+  font-size: 1.29rem;
+}
+@supports (background-clip: text) {
+  .oh-studio :is(.st-logo span, .st-mobile-brand strong) {
+    background: linear-gradient(
+      107deg,
+      var(--ink) 13%,
+      var(--vi-aqua) 52%,
+      var(--vi-lilac) 89%
+    );
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.oh-studio .st-tile-action {
+  padding-inline: clamp(0.78rem, 1.18vw, 1.4rem);
+  gap: clamp(0.62rem, 0.94vw, 1rem);
+}
+.oh-studio .st-tile.vi-artwork {
+  width: var(--vi-side);
+  height: var(--vi-side);
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+}
+.st-tile-action .vi-artwork {
+  --vi-side: clamp(2.88rem, 4.35vw, 4.1rem);
+}
+.st-entry .vi-artwork {
+  --vi-side: 2.93rem;
+}
+.oh-studio .st-tile.vi-artwork svg.vi-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  stroke-width: 1;
+  filter: drop-shadow(
+    0 4px 7px color-mix(in srgb, var(--tile-ink) 16%, transparent)
+  );
+}
+@media (max-width: 720px) {
+  .st-tile-action .vi-artwork {
+    --vi-side: 3rem;
+  }
+  .st-entry .vi-artwork {
+    --vi-side: 2.48rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .oh-studio .vi-art {
+    transition: transform 180ms ease;
+  }
+  .oh-studio :is(.st-tile-action, .st-entry):hover .vi-art {
+    transform: translateY(-2px) scale(1.055);
+  }
+}
+@media (forced-colors: active) {
+  .oh-studio :is(.st-logo span, .st-mobile-brand strong) {
+    background: none;
+    color: ButtonText;
+  }
+  .vi-glyph .vi-edge {
+    stroke: currentColor;
+  }
+  .vi-glyph .vi-solid {
+    fill: currentColor;
+  }
+}

@@ -1,5 +1,5 @@
+import { X as CloseIcon } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
-import CloseIcon from "#/icons/close.svg?react";
 
 interface RemoveButtonProps {
   onClick: () => void;

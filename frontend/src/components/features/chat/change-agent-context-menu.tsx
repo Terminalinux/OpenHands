@@ -1,8 +1,10 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import {
+  CodeXml as CodeTagIcon,
+  ListChecks as LessonPlanIcon,
+} from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
-import CodeTagIcon from "#/icons/code-tag.svg?react";
-import LessonPlanIcon from "#/icons/lesson-plan.svg?react";
 import { ContextMenu } from "#/ui/context-menu";
 import { ContextMenuListItem } from "../context-menu/context-menu-list-item";
 import { ContextMenuIconTextWithDescription } from "../context-menu/context-menu-icon-text-with-description";

@@ -1,4 +1,4 @@
-import LinkExternalIcon from "#/icons/link-external.svg?react";
+import { ExternalLink as LinkExternalIcon } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 
 interface GitExternalLinkIconProps {

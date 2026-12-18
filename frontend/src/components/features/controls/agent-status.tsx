@@ -1,16 +1,18 @@
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
+import {
+  CircleAlert as CircleErrorIcon,
+  Clock as ClockIcon,
+} from "#/components/brand/icons";
 import { useStatusStore } from "#/state/status-store";
 import { useActiveConversation } from "#/hooks/query/use-active-conversation";
 import { getStatusCode } from "#/utils/status";
 import { ChatStopButton } from "../chat/chat-stop-button";
 import { AgentState } from "#/types/agent-state";
-import ClockIcon from "#/icons/u-clock-three.svg?react";
 import { ChatResumeAgentButton } from "../chat/chat-play-button";
 import { cn } from "#/utils/utils";
 import { AgentLoading } from "./agent-loading";
 import { useConversationStore } from "#/state/conversation-store";
-import CircleErrorIcon from "#/icons/circle-error.svg?react";
 import { useAgentState } from "#/hooks/use-agent-state";
 import { useUnifiedWebSocketStatus } from "#/hooks/use-unified-websocket-status";
 import { useTaskPolling } from "#/hooks/query/use-task-polling";
@@ -68,10 +70,11 @@ export function AgentStatus({
   const shouldShownAgentResume =
     curAgentState === AgentState.STOPPED || curAgentState === AgentState.PAUSED;
 
-  // Update global state when agent loading condition changes
+  // Show the same live runtime stage on mobile, where chat may be hidden.
+  const loadingStatus = shouldShownAgentLoading ? statusCode : undefined;
   useEffect(() => {
-    setShouldShownAgentLoading(!!shouldShownAgentLoading);
-  }, [shouldShownAgentLoading, setShouldShownAgentLoading]);
+    setShouldShownAgentLoading(!!shouldShownAgentLoading, loadingStatus);
+  }, [shouldShownAgentLoading, loadingStatus, setShouldShownAgentLoading]);
 
   return (
     <div className={cn("flex items-center gap-1 min-w-0", className)}>
