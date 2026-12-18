@@ -382,7 +382,7 @@ export function Studio({
           type="button"
           className="st-logo"
           onClick={() => go("home")}
-          aria-label={c.home}
+          aria-label={`${brand} · ${c.home}`}
         >
           <img src="/mark.svg" width="36" height="36" alt="" />
           <span>{brand}</span>
@@ -478,7 +478,7 @@ export function Studio({
             className="st-mobile-brand"
             type="button"
             onClick={() => go("home")}
-            aria-label={c.home}
+            aria-label={`${brand} · ${c.home}`}
           >
             <img src="/mark.svg" width="28" height="28" alt="" />
             <strong>{brand}</strong>

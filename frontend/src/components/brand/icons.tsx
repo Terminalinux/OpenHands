@@ -497,7 +497,13 @@ export const Pause = glyph(
   "",
   "M5 5l4-2v16l-4 2ZM15 5l4-2v16l-4 2Z",
 );
-export const Square = glyph("stop", "", "", "M5 5h10l4 4v10H5Z");
+export const Square = glyph(
+  "stop",
+  "",
+  "",
+  "",
+  "M6.8 5h10.4A1.8 1.8 0 0 1 19 6.8v10.4a1.8 1.8 0 0 1-1.8 1.8H6.8A1.8 1.8 0 0 1 5 17.2V6.8A1.8 1.8 0 0 1 6.8 5Z",
+);
 export const StopCircle = glyph("stop-run", circle, "", "", "M8 8h8v8H8Z");
 export const PlayCircle = glyph("resume", circle, "", "", "M9 7v10l8-5Z");
 export const RefreshCw = glyph(
@@ -613,6 +619,12 @@ export const RatingStar = glyph(
   "",
   "",
   "m12 2.2 3.1 6.1 6.9 1-5 4.8 1.2 6.8-6.2-3.2L5.8 21 7 14.2l-5-4.8 6.9-1Z",
+);
+export const ShieldClock = glyph(
+  "approval",
+  "M19 9V5l-8-3-8 3v5q0 6 7.5 11",
+  "M17 13.5v3.2l2 1",
+  "M22.2 16.4a5.2 5.2 0 1 1-10.4 0 5.2 5.2 0 1 1 10.4 0Z",
 );
 export const ShieldCheck = glyph(
   "sso",

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Check,
-  Circle,
   CircleAlert,
   Download,
   FilePenLine,
@@ -22,7 +21,7 @@ import {
   WorkItem,
 } from "#/api/production/production.types";
 import { DependencyMap } from "./dependency-map";
-import { downloadTemplate } from "./plan";
+import { assignmentState, downloadTemplate } from "./plan";
 
 function Assignment({
   item,
@@ -33,17 +32,13 @@ function Assignment({
 }) {
   const { t } = useTranslation();
   const entry = record.progress[item.id];
-  const waiting = item.depends_on.filter(
-    (id) => record.progress[id]?.status !== "done",
-  );
-  let status: string | undefined = entry?.status;
-  if (status === "running" && record.status === "paused") status = "paused";
-  if (status === "queued" && waiting.length) status = "waiting";
+  const { status, waiting } = assignmentState(item, record);
   const icon = () => {
     if (status === "done") return <Check size={15} />;
     if (status === "blocked") return <CircleAlert size={15} />;
     if (status === "waiting") return <LockKeyhole size={13} />;
-    if (status === "running") return <Circle size={10} fill="currentColor" />;
+    if (status === "running" || status === "paused")
+      return <StatusGlyph value={status} size={15} />;
     return item.id;
   };
   const Icon = item.mode === "review" ? Glasses : FilePenLine;
@@ -135,9 +130,15 @@ export function RunProgress({
     <div className="oh-stack">
       <div className="oh-summary">
         <div className="oh-line oh-wrap">
-          <span className="oh-badge" role="status" data-state={status}>
-            <StatusGlyph value={status} />
-            {t(`PRODUCTION$${status.toUpperCase()}`)}
+          <span
+            className="oh-badge"
+            role="status"
+            data-state={approval ? agentState : status}
+          >
+            <StatusGlyph value={approval ? agentState : status} />
+            {approval
+              ? t("AGENT_STATUS$WAITING_FOR_USER_CONFIRMATION")
+              : t(`PRODUCTION$${status.toUpperCase()}`)}
           </span>
           {!completed && status !== "planning" && (
             <span>{t(`PRODUCTION$${phase.toUpperCase()}`)}</span>

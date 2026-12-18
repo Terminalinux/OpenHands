@@ -269,7 +269,12 @@ describe("Production plan", () => {
         ),
       },
     });
-    expect(await screen.findByText("PRODUCTION$APPROVAL")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: "PRODUCTION$APPROVAL" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "AGENT_STATUS$WAITING_FOR_USER_CONFIRMATION",
+    );
     expect(screen.getByText(/#33/)).toBeInTheDocument();
     const user = userEvent.setup();
     await user.click(screen.getByText("PRODUCTION$HISTORY"));

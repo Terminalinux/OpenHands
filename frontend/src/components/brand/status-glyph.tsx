@@ -20,7 +20,7 @@ import {
   Pause,
   PlayCircle,
   Rocket,
-  ShieldCheck,
+  ShieldClock,
   StopCircle,
   Warning,
 } from "./icons";
@@ -53,7 +53,7 @@ const glyphs = new Map<string, typeof Circle>([
   ["rejected", CircleX],
   ["rate_limited", Gauge],
   ["awaiting_user_input", MessageSquare],
-  ["awaiting_user_confirmation", ShieldCheck],
+  ["awaiting_user_confirmation", ShieldClock],
   ["user_confirmed", CircleCheck],
   ["user_rejected", CircleX],
   ["ready", CircleCheck],

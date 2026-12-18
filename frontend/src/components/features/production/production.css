@@ -539,9 +539,14 @@
   border: 1px solid currentColor;
 }
 .oh-graph-view button span {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
 }
 .oh-step:focus {
   outline: 2px solid var(--oh-focus);

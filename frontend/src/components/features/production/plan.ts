@@ -1,4 +1,21 @@
-import { ProductionPlan, WorkItem } from "#/api/production/production.types";
+import {
+  ProductionPlan,
+  ProductionRecord,
+  WorkItem,
+} from "#/api/production/production.types";
+
+// Both the list and the graph must describe the same dependency and pause state.
+export function assignmentState(item: WorkItem, record: ProductionRecord) {
+  const waiting = item.depends_on.filter(
+    (id) => record.progress[id]?.status !== "done",
+  );
+  const status = record.progress[item.id]?.status;
+  if (status === "running" && record.status === "paused")
+    return { status: "paused", waiting };
+  if (status === "queued" && waiting.length)
+    return { status: "waiting", waiting };
+  return { status, waiting };
+}
 
 export const emptyPlan = (): ProductionPlan => ({
   goal: "",

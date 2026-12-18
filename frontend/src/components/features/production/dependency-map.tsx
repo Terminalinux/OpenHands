@@ -2,11 +2,12 @@ import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { StatusGlyph } from "#/components/brand/status-glyph";
 import { ProductionRecord, WorkItem } from "#/api/production/production.types";
+import { assignmentState } from "./plan";
 
-const spacingX = 148;
-const spacingY = 56;
-const width = 118;
-const height = 36;
+const width = 148;
+const height = 48;
+const spacingX = width + 28;
+const spacingY = height + 16;
 
 export function layoutGraph(tasks: WorkItem[]) {
   const levels = new Map<number, number>();
@@ -97,7 +98,9 @@ export function DependencyMap({
             )}
           </svg>
           {nodes.map(({ item, x, y }) => {
-            const state = record?.progress[item.id]?.status;
+            const state = record
+              ? assignmentState(item, record).status
+              : undefined;
             const status = state ? t(`PRODUCTION$${state.toUpperCase()}`) : "";
             return (
               <button
@@ -106,7 +109,9 @@ export function DependencyMap({
                 data-state={state}
                 type="button"
                 style={{ left: x, top: y, width, height }}
-                title={item.title}
+                title={[`${item.id} · ${item.role}`, item.title, status]
+                  .filter(Boolean)
+                  .join(" · ")}
                 aria-label={`${item.id} · ${item.role} · ${item.title} ${status}`}
                 onClick={() => onSelect(item.id)}
               >
