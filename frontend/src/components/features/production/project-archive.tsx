@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FileArchive, FolderCheck } from "lucide-react";
+import { FileArchive, FolderCheck } from "#/components/brand/icons";
 import { ProductionSnapshot } from "#/api/production/production.types";
 import { useStudioCopy } from "../studio/copy";
 import type { useProjectImport } from "#/hooks/mutation/use-production-command";

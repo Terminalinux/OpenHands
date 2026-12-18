@@ -1,5 +1,4 @@
-import { LoaderCircle } from "lucide-react";
-import FileIcon from "#/icons/file.svg?react";
+import { FileText as FileIcon, LoaderCircle } from "#/components/brand/icons";
 import { RemoveFileButton } from "./remove-file-button";
 import { cn, getFileExtension } from "#/utils/utils";
 

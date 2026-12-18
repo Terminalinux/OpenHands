@@ -1,24 +1,23 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
-  Boxes,
-  Bug,
   CirclePlus,
-  CodeXml,
+  FilePlus2,
   FileText,
   Files,
   GitBranch,
-  History,
   MessageSquare,
-  Plus,
+  MessageSquarePlus,
+  Sessions,
   Trash2,
   Workflow,
-} from "lucide-react";
-import { useTranslation } from "react-i18next";
+} from "#/components/brand/icons";
+import { Badge } from "#/components/brand/badges";
 import type { Brief, Draft, SessionListItem } from "./workspace";
 import { teamTemplates } from "./workspace";
 import { useStudioCopy } from "./copy";
 
-const symbols = [CodeXml, Bug, Boxes];
+const symbols = ["feature", "bug", "api"] as const;
 const colors = ["aqua", "pink", "violet"];
 export function TeamList({
   onChoose,
@@ -40,7 +39,7 @@ export function TeamList({
   return (
     <div className="st-list st-teams">
       {list.map((team) => {
-        const Icon = symbols[team.idx];
+        const symbol = symbols[team.idx];
         return (
           <button
             key={team.id}
@@ -48,8 +47,8 @@ export function TeamList({
             type="button"
             onClick={() => onChoose({ goal: "", tasks: team.tasks })}
           >
-            <span className="st-tile" data-color={colors[team.idx]}>
-              <Icon />
+            <span className="st-tile vi-artwork" data-color={colors[team.idx]}>
+              <Badge name={symbol} />
             </span>
             <span className="st-grow st-label">
               <strong>{team.label}</strong>
@@ -102,7 +101,7 @@ export function DraftList({
         <strong>{c.emptyDrafts}</strong>
         <p>{c.emptyDraftInfo}</p>
         <button type="button" className="st-button" onClick={onNew}>
-          <Plus />
+          <FilePlus2 />
           {c.create}
         </button>
       </div>
@@ -179,11 +178,11 @@ export function SessionList({
   if (!sessions.length)
     return (
       <div className="st-empty">
-        <History />
+        <Sessions />
         <strong>{c.noSessions}</strong>
         <p>{c.sessionsInfo}</p>
         <button type="button" className="st-button" onClick={start}>
-          <Plus />
+          <MessageSquarePlus />
           {c.chat}
         </button>
       </div>

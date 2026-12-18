@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Bot as RobotIcon } from "lucide-react";
+import { Bot as RobotIcon } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { TooltipButton } from "./tooltip-button";
 

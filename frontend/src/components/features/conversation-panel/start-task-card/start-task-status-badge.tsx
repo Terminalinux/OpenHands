@@ -1,4 +1,5 @@
 import type { V1AppConversationStartTaskStatus } from "#/api/conversation-service/v1-conversation-service.types";
+import { StatusGlyph } from "#/components/brand/status-glyph";
 import { cn } from "#/utils/utils";
 
 interface StartTaskStatusBadgeProps {
@@ -35,10 +36,11 @@ export function StartTaskStatusBadge({
   return (
     <span
       className={cn(
-        "text-xs font-medium px-2 py-0.5 rounded border flex-shrink-0",
+        "inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-md border flex-shrink-0",
         getStatusStyle(),
       )}
     >
+      <StatusGlyph value={taskStatus} />
       {formatStatus(taskStatus)}
     </span>
   );

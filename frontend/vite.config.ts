@@ -50,7 +50,6 @@ export default defineConfig(({ mode }) => {
         "clsx",
         "tailwind-merge",
         "@heroui/react",
-        "lucide-react",
         "react-select",
         "react-select/async",
         "@microlink/react-json-view",

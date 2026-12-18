@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight } from "lucide-react";
-import LessonPlanIcon from "#/icons/lesson-plan.svg?react";
+import {
+  ArrowUpRight,
+  ListChecks as LessonPlanIcon,
+} from "#/components/brand/icons";
 import { USE_PLANNING_AGENT } from "#/utils/feature-flags";
 import { Typography } from "#/ui/typography";
 import { I18nKey } from "#/i18n/declaration";

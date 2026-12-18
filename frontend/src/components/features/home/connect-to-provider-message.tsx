@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import { Blocks, FolderGit2 } from "lucide-react";
+import { Blocks, FolderGit2 } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 
 export function ConnectToProviderMessage() {

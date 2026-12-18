@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import PRIcon from "#/icons/u-pr.svg?react";
+import { GitPullRequestArrow as PRIcon } from "#/components/brand/icons";
 import { cn, getCreatePRPrompt } from "#/utils/utils";
 import { useUserProviders } from "#/hooks/use-user-providers";
 import { I18nKey } from "#/i18n/declaration";

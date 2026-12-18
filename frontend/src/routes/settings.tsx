@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link, Outlet, redirect, useLocation } from "react-router";
-import { House } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { House } from "#/components/brand/icons";
 import { useConfig } from "#/hooks/query/use-config";
 import { Route } from "./+types/settings";
 import OptionService from "#/api/option-service/option-service.api";

@@ -58,7 +58,7 @@ describe("ExpandableMessage", () => {
     );
     expect(container).toHaveClass("border-neutral-300");
     const icon = screen.getByTestId("status-icon");
-    expect(icon).toHaveClass("fill-success");
+    expect(icon).toHaveClass("text-success");
   });
 
   it("should render with error icon for failed action messages", () => {
@@ -76,7 +76,7 @@ describe("ExpandableMessage", () => {
     );
     expect(container).toHaveClass("border-neutral-300");
     const icon = screen.getByTestId("status-icon");
-    expect(icon).toHaveClass("fill-danger");
+    expect(icon).toHaveClass("text-danger");
   });
 
   it("should render with neutral border and no icon for action messages without success prop", () => {

@@ -12,7 +12,8 @@ import {
   Play,
   RefreshCw,
   Square,
-} from "lucide-react";
+} from "#/components/brand/icons";
+import { StatusGlyph } from "#/components/brand/status-glyph";
 import { AgentState } from "#/types/agent-state";
 import {
   ProductionCommand,
@@ -66,6 +67,7 @@ function Assignment({
           <small>{t(`PRODUCTION$${item.mode.toUpperCase()}`)}</small>
           {status && (
             <span className="oh-badge" data-state={status}>
+              <StatusGlyph value={status} />
               {t(`PRODUCTION$${status.toUpperCase()}`)}
             </span>
           )}
@@ -134,6 +136,7 @@ export function RunProgress({
       <div className="oh-summary">
         <div className="oh-line oh-wrap">
           <span className="oh-badge" role="status" data-state={status}>
+            <StatusGlyph value={status} />
             {t(`PRODUCTION$${status.toUpperCase()}`)}
           </span>
           {!completed && status !== "planning" && (
@@ -309,6 +312,9 @@ export function RunProgress({
                         className="oh-badge"
                         data-state={result.exit_code === 0 ? "done" : "blocked"}
                       >
+                        <StatusGlyph
+                          value={result.exit_code === 0 ? "done" : "blocked"}
+                        />
                         {t("PRODUCTION$EXIT")} {result.exit_code}{" "}
                         {`· #${result.event_id}`}
                       </span>

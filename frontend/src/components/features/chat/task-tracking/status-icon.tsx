@@ -1,9 +1,9 @@
-import { getStatusIcon } from "#/utils/utils";
+import { StatusGlyph } from "#/components/brand/status-glyph";
 
 interface StatusIconProps {
   status: string;
 }
 
 export function StatusIcon({ status }: StatusIconProps) {
-  return <span className="text-lg">{getStatusIcon(status)}</span>;
+  return <StatusGlyph value={status} size={16} />;
 }

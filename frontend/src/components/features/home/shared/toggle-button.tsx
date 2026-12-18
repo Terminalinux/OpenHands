@@ -1,5 +1,5 @@
+import { ChevronDown as ChevronDownSmallIcon } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
-import ChevronDownSmallIcon from "#/icons/chevron-down-small.svg?react";
 
 interface ToggleButtonProps {
   isOpen: boolean;

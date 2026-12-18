@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { Blocks, Layers3 } from "lucide-react";
+import { Blocks, Layers3 } from "#/components/brand/icons";
 import { useProductionHome } from "#/hooks/query/use-production";
 import { useStudioCopy } from "../studio/copy";
 import "./agents.css";

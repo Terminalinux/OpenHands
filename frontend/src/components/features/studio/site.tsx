@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import i18n from "i18next";
+import { useLocalStorage } from "@uidotdev/usehooks";
 import {
   Cloud,
   CloudOff,
@@ -6,9 +8,7 @@ import {
   ExternalLink,
   PanelLeftOpen,
   RefreshCw,
-} from "lucide-react";
-import i18n from "i18next";
-import { useLocalStorage } from "@uidotdev/usehooks";
+} from "#/components/brand/icons";
 import "../production/production.css";
 import "./site.css";
 import { useStudioCopy } from "./copy";

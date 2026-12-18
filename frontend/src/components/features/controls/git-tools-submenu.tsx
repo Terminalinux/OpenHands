@@ -1,4 +1,10 @@
 import { useTranslation } from "react-i18next";
+import {
+  ArrowDown as ArrowDownIcon,
+  ArrowUp as ArrowUpIcon,
+  GitBranch as CodeBranchIcon,
+  GitPullRequestArrow as PrIcon,
+} from "#/components/brand/icons";
 import { ContextMenu } from "#/ui/context-menu";
 import { ContextMenuListItem } from "../context-menu/context-menu-list-item";
 import { ToolsContextMenuIconText } from "./tools-context-menu-icon-text";
@@ -12,10 +18,6 @@ import {
 } from "#/utils/utils";
 import { useConversationStore } from "#/state/conversation-store";
 
-import ArrowUpIcon from "#/icons/u-arrow-up.svg?react";
-import ArrowDownIcon from "#/icons/u-arrow-down.svg?react";
-import PrIcon from "#/icons/u-pr.svg?react";
-import CodeBranchIcon from "#/icons/u-code-branch.svg?react";
 import { I18nKey } from "#/i18n/declaration";
 import { CONTEXT_MENU_ICON_TEXT_CLASSNAME } from "#/utils/constants";
 

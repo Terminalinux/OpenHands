@@ -1,18 +1,20 @@
 import { useTranslation } from "react-i18next";
 import { useLocalStorage } from "@uidotdev/usehooks";
+import {
+  CodeXml as VSCodeIcon,
+  GitCompareArrows as GitChanges,
+  Globe2 as GlobeIcon,
+  ListChecks as LessonPlanIcon,
+  PanelsTopLeft as ServerIcon,
+  Pin as PillIcon,
+  Pinned as PillFillIcon,
+  SquareTerminal as TerminalIcon,
+} from "#/components/brand/icons";
 import { ContextMenu } from "#/ui/context-menu";
 import { ContextMenuListItem } from "../../context-menu/context-menu-list-item";
 import { useClickOutsideElement } from "#/hooks/use-click-outside-element";
 import { I18nKey } from "#/i18n/declaration";
-import TerminalIcon from "#/icons/terminal.svg?react";
-import GlobeIcon from "#/icons/globe.svg?react";
-import ServerIcon from "#/icons/server.svg?react";
-import GitChanges from "#/icons/git_changes.svg?react";
-import VSCodeIcon from "#/icons/vscode.svg?react";
-import PillIcon from "#/icons/pill.svg?react";
-import PillFillIcon from "#/icons/pill-fill.svg?react";
 import { USE_PLANNING_AGENT } from "#/utils/feature-flags";
-import LessonPlanIcon from "#/icons/lesson-plan.svg?react";
 
 interface ConversationTabsContextMenuProps {
   isOpen: boolean;
@@ -104,7 +106,7 @@ export function ConversationTabsContextMenu({
             <Icon className="w-4 h-4" />
             <span className="text-white text-sm">{t(i18nKey)}</span>
             {pinned ? (
-              <PillFillIcon className="w-7 h-7 ml-auto flex-shrink-0 text-white -mr-[5px]" />
+              <PillFillIcon className="w-4.5 h-4.5 ml-auto flex-shrink-0 text-white" />
             ) : (
               <PillIcon className="w-4.5 h-4.5 ml-auto flex-shrink-0 text-white" />
             )}

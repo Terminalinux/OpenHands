@@ -7,6 +7,7 @@ import React, {
 } from "react";
 import { useCombobox } from "downshift";
 import { useTranslation } from "react-i18next";
+import { FolderGit2 as RepoIcon } from "#/components/brand/icons";
 import { Provider, ProviderOptions } from "#/types/settings";
 import { GitRepository } from "#/types/git";
 import { useDebounce } from "#/hooks/use-debounce";
@@ -22,7 +23,6 @@ import { useRepositoryData } from "./use-repository-data";
 import { GenericDropdownMenu } from "../shared/generic-dropdown-menu";
 import { useConfig } from "#/hooks/query/use-config";
 import { I18nKey } from "#/i18n/declaration";
-import RepoIcon from "#/icons/repo.svg?react";
 import { useHomeStore } from "#/stores/home-store";
 import { Typography } from "#/ui/typography";
 

@@ -115,7 +115,7 @@ export function saveBrief(brief: Brief) {
   link.href = URL.createObjectURL(
     new Blob([data], { type: "application/json" }),
   );
-  link.download = "openhands-draft.json";
+  link.download = "viaib-draft.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }

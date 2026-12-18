@@ -1,4 +1,4 @@
-import { Paperclip as PaperclipIcon } from "lucide-react";
+import { Paperclip as PaperclipIcon } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 
 export interface ChatAddFileButtonProps {

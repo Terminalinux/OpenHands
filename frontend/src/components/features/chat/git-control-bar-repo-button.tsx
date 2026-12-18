@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
+import { FolderGit2 as RepoForkedIcon } from "#/components/brand/icons";
 import { constructRepositoryUrl, cn } from "#/utils/utils";
 import { Provider } from "#/types/settings";
 import { I18nKey } from "#/i18n/declaration";
 import { GitProviderIcon } from "#/components/shared/git-provider-icon";
 import { GitExternalLinkIcon } from "./git-external-link-icon";
-import RepoForkedIcon from "#/icons/repo-forked.svg?react";
 
 interface GitControlBarRepoButtonProps {
   selectedRepository: string | null | undefined;

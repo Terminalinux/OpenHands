@@ -59,7 +59,7 @@ const en = {
   sessionsInfo: "Conversations appear here when you start a project.",
   download: "Download template",
   pack: "Downloads",
-  linuxBundle: "Full OpenHands server",
+  linuxBundle: "Full ViAib server",
   linuxDetails:
     "For Linux x86-64 with Python 3.12 and Docker. Includes the interface, agents, terminal and installers. You can download a local model during setup.",
   pagesDetails:
@@ -76,8 +76,8 @@ const en = {
     "Review tasks and permissions before starting. Only the project-wide check runs after all tasks finish.",
   attach: "Attach ZIP",
   detach: "Detach",
-  transfer: "Review in OpenHands",
-  invalid: "Choose a valid OpenHands team template.",
+  transfer: "Review in ViAib",
+  invalid: "Choose a valid ViAib team template.",
   privateText:
     "Remove possible passwords, tokens and private keys before continuing.",
   fromDevice: "On this device",
@@ -102,7 +102,7 @@ const en = {
   filePrivacy:
     "The original archive will be sent only when you confirm import in the workspace. The server filters it again.",
   cloud: "Cloud computer",
-  server: "OpenHands server",
+  server: "ViAib server",
   engine: "Execution",
   checking: "Connecting…",
   ready: "Connected",
@@ -113,11 +113,11 @@ const en = {
   retry: "Reconnect",
   resume: "Return to workspace",
   serverHelp:
-    "The agent workspace needs the private OpenHands server. Sign in with the owner account and wake the computer if needed. You can keep working on drafts here.",
+    "The agent workspace needs the private ViAib server. Sign in with the owner account and wake the computer if needed. You can keep working on drafts here.",
   draftHelp:
     "You can export the task graph and use Import template in Team. Enter your goal and final check before approval.",
   launchHelp:
-    "Wait for OpenHands to connect. No execution or release is approved by opening this workspace.",
+    "Wait for ViAib to connect. No execution or release is approved by opening this workspace.",
   current: "Current model",
   quickGuide: "Getting started",
   guide1:
@@ -158,17 +158,17 @@ const en = {
   discardButton: "Discard",
   active: "Active plans",
   configure: "Connect server",
-  serverAddress: "Trusted OpenHands URL",
+  serverAddress: "Trusted ViAib URL",
   serverAddressHelp:
-    "Enter the HTTPS address of your own authenticated OpenHands server. It will receive drafts and selected files when you send them. The address is saved in this browser.",
+    "Enter the HTTPS address of your own authenticated ViAib server. It will receive drafts and selected files when you send them. The address is saved in this browser.",
   invalidOrigin:
     "Use a secure origin with no paths, query parameters or credentials.",
-  allowStudio: "Allow this Studio in the server start command",
+  allowStudio: "Allow this ViAib site in the server start command",
   setupModel:
     "Set up a model with tool calling before starting your first team.",
   recovery: "Download draft with goal",
   recoveryHint:
-    "Use Import plan in OpenHands. Your goal and task list are included. Attach the ZIP again.",
+    "Use Import plan in ViAib. Your goal and task list are included. Attach the ZIP again.",
   onlyLocal: "Planning works in this browser even when the server is asleep.",
   connectedFile: "ZIP attached",
   toFiles: "View files",
@@ -178,7 +178,7 @@ const en = {
   manual: "Open plan editor",
   edited: "Unsaved changes",
   activeWindow: "The workspace is open in a separate tab.",
-  switchBack: "Back to Studio",
+  switchBack: "Back to ViAib",
   projectLocal: "Local project",
   focusTab: "Show tab",
   keyboard: "Keyboard shortcuts",
@@ -246,7 +246,7 @@ const ru: typeof en = {
   sessionsInfo: "Сеансы появятся здесь, когда вы начнёте работу над проектом.",
   download: "Скачать шаблон",
   pack: "Скачать сборку",
-  linuxBundle: "Сервер OpenHands",
+  linuxBundle: "Сервер ViAib",
   linuxDetails:
     "Для Linux x86-64 с Python 3.12 и Docker. В архиве есть интерфейс, агенты, терминал и установщик. При установке можно скачать локальную модель.",
   pagesDetails:
@@ -264,8 +264,8 @@ const ru: typeof en = {
     "Проверьте задачи и права до запуска. Общая проверка пройдёт после завершения всех задач.",
   attach: "Прикрепить ZIP",
   detach: "Открепить",
-  transfer: "Открыть в OpenHands",
-  invalid: "Выберите корректный шаблон команды OpenHands в формате JSON.",
+  transfer: "Открыть в ViAib",
+  invalid: "Выберите корректный шаблон команды ViAib в формате JSON.",
   privateText: "Уберите из плана возможные пароли, токены и закрытые ключи.",
   fromDevice: "На этом устройстве",
   local: "Локальный черновик",
@@ -290,7 +290,7 @@ const ru: typeof en = {
   filePrivacy:
     "Подтвердите импорт в рабочей среде для отправки исходного архива на сервер. Сервер проверит его ещё раз.",
   cloud: "Облачный компьютер",
-  server: "Сервер OpenHands",
+  server: "Сервер ViAib",
   engine: "Выполнение",
   checking: "Подключение…",
   ready: "Подключено",
@@ -301,7 +301,7 @@ const ru: typeof en = {
   retry: "Подключить снова",
   resume: "Вернуться к работе",
   serverHelp:
-    "Для работы агентов нужен приватный сервер OpenHands. Войдите как владелец и при необходимости разбудите облачный компьютер. Черновики остаются доступны здесь.",
+    "Для работы агентов нужен приватный сервер ViAib. Войдите как владелец и при необходимости разбудите облачный компьютер. Черновики остаются доступны здесь.",
   draftHelp:
     "Можно скачать шаблон и открыть его через «Импорт шаблона» в разделе «Команда». Перед запуском укажите цель и итоговую проверку.",
   launchHelp:
@@ -346,15 +346,15 @@ const ru: typeof en = {
   discardButton: "Отменить изменения",
   active: "Активные планы",
   configure: "Подключить сервер",
-  serverAddress: "Адрес вашего OpenHands",
+  serverAddress: "Адрес сервера ViAib",
   serverAddressHelp:
     "Укажите HTTPS-адрес своего сервера с авторизацией. При отправке он получит черновик и выбранный файл. Адрес сохранится в этом браузере.",
   invalidOrigin: "Нужен HTTPS-адрес без пути, параметров, логина и пароля.",
-  allowStudio: "Разрешите этой Studio подключаться при запуске сервера",
+  allowStudio: "Разрешите подключение этого сайта ViAib при запуске сервера",
   setupModel: "До запуска команды выберите модель с поддержкой инструментов.",
   recovery: "Скачать черновик с целью",
   recoveryHint:
-    "В OpenHands выберите «Импорт плана». В файл войдут цель и задачи. ZIP нужно будет прикрепить снова.",
+    "В ViAib выберите «Импорт плана». В файл войдут цель и задачи. ZIP нужно будет прикрепить снова.",
   onlyLocal: "Планы доступны в браузере и во время сна сервера.",
   connectedFile: "ZIP прикреплён",
   toFiles: "Посмотреть файлы",
@@ -364,7 +364,7 @@ const ru: typeof en = {
   manual: "Открыть редактор плана",
   edited: "Есть изменения",
   activeWindow: "Рабочая среда открыта в отдельной вкладке.",
-  switchBack: "Вернуться в Studio",
+  switchBack: "Вернуться в ViAib",
   projectLocal: "Локальный проект",
   focusTab: "Показать вкладку",
   keyboard: "Клавиши управления",

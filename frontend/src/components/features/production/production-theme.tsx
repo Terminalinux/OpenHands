@@ -1,6 +1,6 @@
-import { Sun, Moon } from "lucide-react";
 import { useLocalStorage } from "@uidotdev/usehooks";
 import { useTranslation } from "react-i18next";
+import { Moon, Sun } from "#/components/brand/icons";
 
 export function useProductionTheme() {
   const [light, setLight] = useLocalStorage("production-light", false);

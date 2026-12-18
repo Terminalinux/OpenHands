@@ -6,7 +6,7 @@ import {
   PlugZap,
   SlidersHorizontal,
   UserRound,
-} from "lucide-react";
+} from "#/components/brand/icons";
 
 export interface SettingsNavItem {
   icon: React.ReactElement;

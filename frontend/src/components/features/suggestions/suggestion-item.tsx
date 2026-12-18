@@ -1,11 +1,11 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  FileText as DocumentIcon,
   Gauge as TachometerFastIcon,
   GitPullRequestArrow as PrStatusIcon,
-  FileText as DocumentIcon,
   PackageCheck as WaterIcon,
-} from "lucide-react";
+} from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 
 export type Suggestion = { label: I18nKey | string; value: string };

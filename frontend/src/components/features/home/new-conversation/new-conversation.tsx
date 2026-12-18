@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { SquarePlus as PlusIcon } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
-import PlusIcon from "#/icons/u-plus.svg?react";
 import { CardTitle } from "#/ui/card-title";
 import { Typography } from "#/ui/typography";
 import { CreateConversationButton } from "./create-conversation-button";

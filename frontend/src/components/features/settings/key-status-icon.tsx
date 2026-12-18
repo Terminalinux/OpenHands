@@ -1,4 +1,4 @@
-import SuccessIcon from "#/icons/success.svg?react";
+import { CircleCheck as SuccessIcon } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 
 interface KeyStatusIconProps {

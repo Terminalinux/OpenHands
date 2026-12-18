@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
+import { StatusGlyph } from "#/components/brand/status-glyph";
 import { ProductionRecord, WorkItem } from "#/api/production/production.types";
 
 const spacingX = 148;
@@ -109,6 +110,7 @@ export function DependencyMap({
                 aria-label={`${item.id} · ${item.role} · ${item.title} ${status}`}
                 onClick={() => onSelect(item.id)}
               >
+                {state && <StatusGlyph value={state} />}
                 <span>
                   {item.id} · {item.role}
                 </span>

@@ -1,4 +1,4 @@
-import { SendHorizontal } from "lucide-react";
+import { SendHorizontal } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 
 export interface ChatSendButtonProps {

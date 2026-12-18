@@ -5,9 +5,9 @@ import { useActiveConversation } from "./query/use-active-conversation";
  * Hook that updates the document title based on the current conversation.
  * This ensures that any changes to the conversation title are reflected in the document title.
  *
- * @param suffix Optional suffix to append to the title (default: "OpenHands")
+ * @param suffix Optional suffix to append to the title (default: "ViAib")
  */
-export function useDocumentTitleFromState(suffix = "OpenHands") {
+export function useDocumentTitleFromState(suffix = "ViAib") {
   const { data: conversation } = useActiveConversation();
   const lastValidTitleRef = useRef<string | null>(null);
 

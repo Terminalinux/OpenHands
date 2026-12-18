@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { useLocalStorage } from "@uidotdev/usehooks";
 import {
   BookOpen,
   Bot,
@@ -8,25 +10,24 @@ import {
   CloudCog,
   Cpu,
   Download,
+  FilePenLine,
   FilePlus2,
-  FileText,
   FolderOpen,
-  Globe2,
   Hash,
-  History,
-  House,
+  Language,
   Layers3,
   Menu,
   Moon,
+  Overview,
   PanelLeft,
-  Plus,
+  PanelLeftOpen,
+  Plans,
   Search,
   Server,
-  Settings2,
+  Sessions,
+  SlidersHorizontal,
   Sun,
-} from "lucide-react";
-import { useTranslation } from "react-i18next";
-import { useLocalStorage } from "@uidotdev/usehooks";
+} from "#/components/brand/icons";
 import {
   importBrief,
   loadDrafts,
@@ -78,10 +79,10 @@ interface Props {
   installGuide?: string;
   docs?: string;
 }
-const brand = "OpenHands";
+const brand = "ViAib";
 const pagesBrand = "Cloudflare Pages";
-const serverArchive = "OpenHands-Studio.zip";
-const pagesArchive = "OpenHands-Cloudflare.zip";
+const serverArchive = "ViAib.zip";
+const pagesArchive = "ViAib-Cloudflare.zip";
 const shortcut = "Ctrl K";
 const EMPTY: Brief = { goal: "", tasks: [] };
 export function Studio({
@@ -103,10 +104,13 @@ export function Studio({
   overview,
   download,
   installGuide,
-  docs = "https://docs.openhands.dev/",
+  docs: docsOverride,
 }: Props) {
   const { i18n } = useTranslation();
   const c = useStudioCopy();
+  const docs =
+    docsOverride ||
+    `https://github.com/Terminalinux/OpenHands/blob/feat/ruflo-mcp-orchestration/docs/integrations/production-plans${i18n.language?.startsWith("ru") ? ".ru" : ""}.md`;
   const [view, setView] = useState<View>(initialView);
   const [drawer, setDrawer] = useState(false);
   const [collapsed, collapse] = useLocalStorage("oh-studio-compact", false);
@@ -255,11 +259,11 @@ export function Studio({
     search: c.search,
   };
   const nav = [
-    { key: "home", icon: House },
-    { key: "plans", icon: FileText },
+    { key: "home", icon: Overview },
+    { key: "plans", icon: Plans },
     { key: "templates", icon: Layers3 },
     { key: "files", icon: FolderOpen },
-    { key: "sessions", icon: History },
+    { key: "sessions", icon: Sessions },
   ] as const;
   const openList = (key: View) => {
     if (key === "sessions" && cloud) {
@@ -327,7 +331,7 @@ export function Studio({
       start={chat}
     />
   );
-  const navButton = (key: View, Icon: typeof House) => (
+  const navButton = (key: View, Icon: typeof Overview) => (
     <button
       key={key}
       type="button"
@@ -351,7 +355,7 @@ export function Studio({
   );
   const actionButton = (
     <button type="button" className="st-button primary" onClick={() => edit()}>
-      <Plus />
+      <FilePlus2 />
       {c.newDraft}
     </button>
   );
@@ -395,7 +399,7 @@ export function Studio({
               aria-current={view === "edit" ? "page" : undefined}
               onClick={() => go("edit")}
             >
-              <FilePlus2 />
+              <FilePenLine />
               <span>{c.edited}</span>
             </button>
           )}
@@ -426,7 +430,7 @@ export function Studio({
         </nav>
         <div className="st-rail-bottom">
           {navButton("help", CircleHelp)}
-          {navButton("settings", Settings2)}
+          {navButton("settings", SlidersHorizontal)}
           <button
             type="button"
             className="st-model"
@@ -459,7 +463,7 @@ export function Studio({
             title={c.sidebar}
             onClick={() => collapse(!collapsed)}
           >
-            <PanelLeft />
+            {collapsed ? <PanelLeftOpen /> : <PanelLeft />}
           </button>
           <button
             type="button"
@@ -504,7 +508,7 @@ export function Studio({
             aria-label={c.changeLanguage}
             onClick={switchLang}
           >
-            <Globe2 />
+            <Language />
             <span>{i18n.language?.slice(0, 2).toUpperCase()}</span>
           </button>
           <button
@@ -571,7 +575,7 @@ export function Studio({
                         guard(() => launch({ action: "settings" }))
                       }
                     >
-                      <Settings2 />
+                      <SlidersHorizontal />
                       {c.openServer}
                     </button>
                   </div>
@@ -798,7 +802,7 @@ export function Studio({
                         className="st-button"
                         onClick={switchLang}
                       >
-                        <Globe2 />
+                        <Language />
                         {c.changeLanguage}
                       </button>
                       <button
@@ -821,7 +825,7 @@ export function Studio({
                           guard(() => launch({ action: "settings" }))
                         }
                       >
-                        <Settings2 />
+                        <SlidersHorizontal />
                         {c.openServer}
                       </button>
                       {download && (

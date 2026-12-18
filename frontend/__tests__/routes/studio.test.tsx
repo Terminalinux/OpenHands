@@ -143,11 +143,22 @@ describe("Studio workspace", () => {
       <Site
         config={{
           origin,
-          download: "/OpenHands-Studio.zip",
+          download: "/ViAib.zip",
           installGuide: "https://example.org/DEPLOY.ru.md",
         }}
       />,
     );
+    expect(container.querySelector(".st-logo")).toHaveTextContent("ViAib");
+    expect(container.querySelector(".st-mobile-brand")).toHaveTextContent(
+      "ViAib",
+    );
+    const artwork = container.querySelectorAll(
+      'svg.vi-art[aria-hidden="true"]',
+    );
+    expect(artwork).toHaveLength(6);
+    expect(
+      new Set(Array.from(artwork, (svg) => svg.getAttribute("class"))).size,
+    ).toBe(6);
     await user.click(screen.getByRole("button", { name: /Feature delivery/ }));
     await user.type(screen.getByLabelText("PRODUCTION$GOAL"), "Calendar sync");
     await user.click(screen.getByRole("button", { name: "Save plan" }));
@@ -163,7 +174,7 @@ describe("Studio workspace", () => {
     await user.type(screen.getByRole("searchbox"), "CALENDAR");
     expect(screen.getByText("Calendar sync")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Downloads" }));
-    for (const name of ["OpenHands-Studio.zip", "OpenHands-Cloudflare.zip"]) {
+    for (const name of ["ViAib.zip", "ViAib-Cloudflare.zip"]) {
       const link = screen.getByRole("link", { name });
       expect(link).toHaveAttribute("href", `/${name}`);
       expect(link).toHaveAttribute("download");
@@ -187,9 +198,7 @@ describe("Studio workspace", () => {
     const { container } = render(<Site config={{ origin }} />);
     await user.click(screen.getByRole("button", { name: "Create a plan" }));
     await user.type(screen.getByLabelText("PRODUCTION$GOAL"), "Private goal");
-    await user.click(
-      screen.getByRole("button", { name: "Review in OpenHands" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Review in ViAib" }));
     const frame = container.querySelector("iframe")!;
     const target = frame.contentWindow!;
     const url = new URL(frame.src);
@@ -227,7 +236,7 @@ describe("Studio workspace", () => {
     );
     packet(origin, target, { ...ready, kind: "accepted" });
     await waitFor(() => expect(frame).toBeVisible());
-    await user.click(screen.getByRole("button", { name: "Back to Studio" }));
+    await user.click(screen.getByRole("button", { name: "Back to ViAib" }));
     expect(screen.getByLabelText("PRODUCTION$GOAL")).toHaveValue(
       "Private goal",
     );

@@ -38,10 +38,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export const meta: MetaFunction = () => [
-  { title: "OpenHands Studio" },
+  { title: "ViAib" },
   {
     name: "description",
-    content: "OpenHands for engineering projects, team plans and code review.",
+    content: "ViAib for engineering projects, team plans and code review.",
   },
 ];
 

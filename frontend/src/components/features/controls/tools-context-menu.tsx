@@ -1,5 +1,12 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  Bot as RobotIcon,
+  ChevronRight as CarretRightFillIcon,
+  GitBranch as CodeBranchIcon,
+  Settings2 as SettingsIcon,
+  Wrench as ToolsIcon,
+} from "#/components/brand/icons";
 import { useClickOutsideElement } from "#/hooks/use-click-outside-element";
 import { useActiveConversation } from "#/hooks/query/use-active-conversation";
 import { useUserProviders } from "#/hooks/use-user-providers";
@@ -9,11 +16,6 @@ import { ContextMenuListItem } from "../context-menu/context-menu-list-item";
 import { Divider } from "#/ui/divider";
 import { I18nKey } from "#/i18n/declaration";
 
-import CodeBranchIcon from "#/icons/u-code-branch.svg?react";
-import RobotIcon from "#/icons/u-robot.svg?react";
-import ToolsIcon from "#/icons/u-tools.svg?react";
-import SettingsIcon from "#/icons/settings.svg?react";
-import CarretRightFillIcon from "#/icons/carret-right-fill.svg?react";
 import { ToolsContextMenuIconText } from "./tools-context-menu-icon-text";
 import { GitToolsSubmenu } from "./git-tools-submenu";
 import { MacrosSubmenu } from "./macros-submenu";

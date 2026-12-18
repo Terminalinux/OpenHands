@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation, Trans } from "react-i18next";
-import { FaTrash, FaEye, FaEyeSlash, FaCopy } from "react-icons/fa6";
+import { Eye, EyeOff, Files, Trash2 } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { BrandButton } from "#/components/features/settings/brand-button";
 import { LoadingSpinner } from "#/components/shared/loading-spinner";
@@ -102,11 +102,7 @@ function LlmApiKeyManager({
                   title={showLlmApiKey ? "Hide API key" : "Show API key"}
                   onClick={() => setShowLlmApiKey(!showLlmApiKey)}
                 >
-                  {showLlmApiKey ? (
-                    <FaEyeSlash size={20} />
-                  ) : (
-                    <FaEye size={20} />
-                  )}
+                  {showLlmApiKey ? <EyeOff size={20} /> : <Eye size={20} />}
                 </button>
               )}
               <button
@@ -121,7 +117,7 @@ function LlmApiKeyManager({
                   }
                 }}
               >
-                <FaCopy size={20} />
+                <Files size={20} />
               </button>
             </div>
           </div>
@@ -194,7 +190,7 @@ function ApiKeysTable({ apiKeys, isLoading, onDeleteKey }: ApiKeysTableProps) {
                   aria-label={`Delete ${key.name}`}
                   className="cursor-pointer"
                 >
-                  <FaTrash size={16} />
+                  <Trash2 size={16} />
                 </button>
               </td>
             </tr>

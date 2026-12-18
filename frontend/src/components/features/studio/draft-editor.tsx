@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   Check,
   Cloud,
@@ -7,8 +8,7 @@ import {
   Save,
   Unlink,
   Workflow,
-} from "lucide-react";
-import { useTranslation } from "react-i18next";
+} from "#/components/brand/icons";
 import { ItemEditor } from "../production/plan-editor";
 import {
   addTask,

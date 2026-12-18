@@ -1,5 +1,6 @@
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Accordion, AccordionItem, Spinner } from "@heroui/react";
+import { Spinner } from "@heroui/react";
 import { MicroagentManagementRepoMicroagents } from "./microagent-management-repo-microagents";
 import { GitRepository } from "#/types/git";
 import { TabType } from "#/types/microagent-management";
@@ -13,6 +14,26 @@ type MicroagentManagementRepositoriesProps = {
   tabType: TabType;
   isSearchLoading?: boolean;
 };
+
+function RepositorySection({ repository }: { repository: GitRepository }) {
+  const panelId = useId();
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <div className="min-w-0">
+      <MicroagentManagementAccordionTitle
+        repository={repository}
+        expanded={expanded}
+        panelId={panelId}
+        onToggle={() => setExpanded((wasExpanded) => !wasExpanded)}
+      />
+      <div id={panelId} hidden={!expanded}>
+        {expanded && (
+          <MicroagentManagementRepoMicroagents repository={repository} />
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function MicroagentManagementRepositories({
   repositories,
@@ -70,30 +91,9 @@ export function MicroagentManagementRepositories({
 
   return (
     <div className="flex flex-col gap-4 w-full">
-      {/* Repositories Accordion */}
-      <Accordion
-        variant="splitted"
-        className="w-full px-0 gap-3"
-        itemClasses={{
-          base: "shadow-none bg-transparent cursor-pointer px-0",
-          trigger: "cursor-pointer gap-2 py-3",
-          indicator:
-            "flex items-center justify-center p-0.5 pr-[3px] text-white hover:bg-[#454545] rounded transition-colors duration-200 rotate-180",
-        }}
-        selectionMode="multiple"
-      >
-        {repositories.map((repository) => (
-          <AccordionItem
-            key={repository.id}
-            aria-label={repository.full_name}
-            title={
-              <MicroagentManagementAccordionTitle repository={repository} />
-            }
-          >
-            <MicroagentManagementRepoMicroagents repository={repository} />
-          </AccordionItem>
-        ))}
-      </Accordion>
+      {repositories.map((repository) => (
+        <RepositorySection key={repository.id} repository={repository} />
+      ))}
     </div>
   );
 }

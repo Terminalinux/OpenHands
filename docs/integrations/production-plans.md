@@ -1,8 +1,8 @@
-# Production plans in OpenHands
+# Production plans in ViAib
 
 [Русская инструкция](production-plans.ru.md) · [Design and comparison with Ruflo](production-plan.md) · [Optional Ruflo MCP](ruflo.md)
 
-This feature runs in the OSS 0.62 web application, inside a live **V0 CodeAct conversation with Docker**. It uses the model selected in OpenHands. Normal chats continue to use the original agent. The owner of a workspace must explicitly approve a plan before any specialist runs. The optional Ruflo connection is independent.
+This feature runs in the OSS 0.62 web application, inside a live **V0 CodeAct conversation with Docker**. It uses the model selected in ViAib. Normal chats continue to use the original agent. The owner of a workspace must explicitly approve a plan before any specialist runs. The optional Ruflo connection is independent.
 
 ## Run a project
 
@@ -20,7 +20,7 @@ Choose **Create a plan** and wait for the sandbox. In **Team**, select **Import 
 
 Use a trusted archive without secrets. Use stored or deflated files, with no encryption, ZIP64 or split volumes. The server limits expanded files to 512 MiB, the directory index to 8 MiB and the entry count to 30,000. Unsafe paths and collisions are rejected. The server omits links, special files, repository metadata, dependency directories such as `node_modules` and `.venv`, and common credential paths. Filtering by name cannot detect arbitrary credentials inside source code.
 
-The original ZIP is temporary. The displayed SHA-256 refers to those original bytes. Check the file and exclusion counts. OpenHands constructs a new directory of regular files inside the sandbox and removes one common outer directory when present. Specialists and final commands use that project directory as their root. The **Code** tab can inspect files from the workspace root. Keep a separate copy or commit reviewed changes before deleting the conversation.
+The original ZIP is temporary. The displayed SHA-256 refers to those original bytes. Check the file and exclusion counts. ViAib constructs a new directory of regular files inside the sandbox and removes one common outer directory when present. Specialists and final commands use that project directory as their root. The **Code** tab can inspect files from the workspace root. Keep a separate copy or commit reviewed changes before deleting the conversation.
 
 ## Interpreting evidence
 
@@ -86,7 +86,7 @@ The launcher uses the normal VS Code integration on a local installation. When `
 
 For managed Docker installations the launcher respects the existing Docker client configuration. `--ca-bundle /etc/ssl/certs/ca-certificates.crt` mounts the host's combined trust bundle read-only. `--volumes-file` is optional and takes a comma-separated list of read-only mounts for image dependencies already present on the Docker host. It is unnecessary with the official image above. Keep application state, model files and credentials outside the source tree. The local provider requires a llama.cpp build with the chat template, API key file, flash attention and Q8 cache options in the launcher.
 
-The launcher starts a single loopback model process and a single OpenHands web process. The default provider is configured only when creating the settings file. Changing the model or endpoint later requires updating LLM settings in the UI. The local provider has one inference slot. Multiple sessions can wait for that slot. If a deployment command is still running when a server restarts, inspect the target before starting another release. Workspace volumes persist files, while a process started during a deployment cannot survive the destruction of its container.
+The launcher starts a single loopback model process and a single ViAib web process. The default provider is configured only when creating the settings file. Changing the model or endpoint later requires updating LLM settings in the UI. The local provider has one inference slot. Multiple sessions can wait for that slot. If a deployment command is still running when a server restarts, inspect the target before starting another release. Workspace volumes persist files, while a process started during a deployment cannot survive the destruction of its container.
 
 ## API and storage
 

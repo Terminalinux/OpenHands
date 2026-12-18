@@ -1,4 +1,4 @@
-import { FaCircleInfo } from "react-icons/fa6";
+import { Info } from "#/components/brand/icons";
 
 interface MicroagentManagementNoRepositoriesProps {
   title: string;
@@ -14,7 +14,7 @@ export function MicroagentManagementNoRepositories({
       <div className="flex items-center gap-2">
         <h2 className="text-white text-sm font-medium">{title}</h2>
         <a href={documentationUrl} target="_blank" rel="noopener noreferrer">
-          <FaCircleInfo className="text-primary" />
+          <Info className="text-primary" />
         </a>
       </div>
     </div>

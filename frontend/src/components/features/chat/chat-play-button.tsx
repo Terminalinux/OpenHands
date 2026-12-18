@@ -1,4 +1,4 @@
-import PlayIcon from "#/icons/play-solid.svg?react";
+import { Play as PlayIcon } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 
 export interface ChatResumeAgentButtonProps {

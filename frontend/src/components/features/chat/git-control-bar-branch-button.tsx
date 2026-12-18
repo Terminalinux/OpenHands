@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import BranchIcon from "#/icons/u-code-branch.svg?react";
+import { GitBranch as BranchIcon } from "#/components/brand/icons";
 import { constructBranchUrl, cn } from "#/utils/utils";
 import { Provider } from "#/types/settings";
 import { I18nKey } from "#/i18n/declaration";

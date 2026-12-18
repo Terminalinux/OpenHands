@@ -1,18 +1,20 @@
 import React, { useCallback } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  Bot as RobotIcon,
+  CreditCard as CreditCardIcon,
+  Download as DownloadIcon,
+  Pencil as EditIcon,
+  Trash2 as DeleteIcon,
+  Wrench as ToolsIcon,
+  X as CloseIcon,
+} from "#/components/brand/icons";
 import { useClickOutsideElement } from "#/hooks/use-click-outside-element";
 import { ContextMenu } from "#/ui/context-menu";
 import { ContextMenuListItem } from "../../context-menu/context-menu-list-item";
 import { I18nKey } from "#/i18n/declaration";
 import { ConversationNameContextMenuIconText } from "../../conversation/conversation-name-context-menu-icon-text";
 
-import EditIcon from "#/icons/u-edit.svg?react";
-import RobotIcon from "#/icons/u-robot.svg?react";
-import ToolsIcon from "#/icons/u-tools.svg?react";
-import DownloadIcon from "#/icons/u-download.svg?react";
-import CreditCardIcon from "#/icons/u-credit-card.svg?react";
-import CloseIcon from "#/icons/u-close.svg?react";
-import DeleteIcon from "#/icons/u-delete.svg?react";
 import { Divider } from "#/ui/divider";
 
 interface ConversationCardContextMenuProps {

@@ -68,7 +68,7 @@ export function downloadTemplate(plan: ProductionPlan) {
   );
   const a = document.createElement("a");
   a.href = url;
-  a.download = "openhands-plan.json";
+  a.download = "viaib-plan.json";
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

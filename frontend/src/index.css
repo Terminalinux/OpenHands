@@ -93,7 +93,7 @@ code {
   border-inline-end: 1px solid #22283a;
   background: #0e111d;
 }
-[data-testid="root-layout"] > aside > nav svg.lucide {
+[data-testid="root-layout"] > aside > nav svg.vi-glyph {
   stroke-width: 1.65;
 }
 [data-testid="root-layout"] > aside > nav > div:first-child a {

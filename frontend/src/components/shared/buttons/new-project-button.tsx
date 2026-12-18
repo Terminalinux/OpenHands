@@ -1,6 +1,6 @@
 import { useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
-import { SquarePlus as PlusIcon } from "lucide-react";
+import { SquarePlus as PlusIcon } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { TooltipButton } from "./tooltip-button";
 

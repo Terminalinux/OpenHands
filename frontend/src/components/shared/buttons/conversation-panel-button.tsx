@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { MessagesSquare as ListIcon } from "lucide-react";
+import { MessagesSquare as ListIcon } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { TooltipButton } from "./tooltip-button";
 import { cn } from "#/utils/utils";

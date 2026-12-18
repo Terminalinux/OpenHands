@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle } from "#/components/brand/icons";
+import { StatusGlyph } from "#/components/brand/status-glyph";
 import { usePaginatedConversations } from "#/hooks/query/use-paginated-conversations";
 import { Studio, type View } from "../studio/studio";
 import { emptyPlan } from "./plan";
@@ -75,6 +76,13 @@ function Workflows() {
             {run.done} / {run.total}
           </span>
           <span className="oh-badge" data-state={run.status}>
+            <StatusGlyph
+              value={
+                run.agent_state === AgentState.AWAITING_USER_CONFIRMATION
+                  ? run.agent_state
+                  : run.status
+              }
+            />
             {run.agent_state === AgentState.AWAITING_USER_CONFIRMATION
               ? t("PRODUCTION$APPROVAL")
               : t(`PRODUCTION$${run.status.toUpperCase()}`)}

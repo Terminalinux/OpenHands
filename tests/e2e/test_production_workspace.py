@@ -110,6 +110,8 @@ def test_new_project_in_single_port_installation(tmp_path: Path):
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(origin)
+        expect(page).to_have_title('ViAib')
+        expect(page.locator('.st-logo')).to_have_text('ViAib')
         with page.expect_response(
             lambda response: response.url == f'{origin}/api/conversations'
             and response.request.method == 'POST'

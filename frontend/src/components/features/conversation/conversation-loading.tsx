@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { FileArchive, LoaderCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { FileArchive, LoaderCircle } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { useConversationStore } from "#/state/conversation-store";
 import { useConversationId } from "#/hooks/use-conversation-id";

@@ -7,7 +7,7 @@ import {
   Search,
   Workflow,
   X,
-} from "lucide-react";
+} from "#/components/brand/icons";
 import type { LocalProject } from "./archive";
 import { formatSize } from "./workspace";
 import { useStudioCopy } from "./copy";

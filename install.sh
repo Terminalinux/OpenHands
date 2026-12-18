@@ -46,5 +46,5 @@ fi
 if [[ "$local_model" == true ]]; then
     .venv/bin/python scripts/studio_model.py "$OH_DATA_HOME/model"
 fi
-echo "OpenHands Studio installed. Start it with: bash start.sh"
+echo "ViAib installed. Start it with: bash start.sh"
 echo "Application data: $OH_DATA_HOME/state"

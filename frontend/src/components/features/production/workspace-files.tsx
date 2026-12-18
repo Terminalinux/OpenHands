@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronLeft, FileText, Folder, RefreshCw } from "lucide-react";
+import {
+  ChevronLeft,
+  FileText,
+  Folder,
+  RefreshCw,
+} from "#/components/brand/icons";
 import ConversationService from "#/api/conversation-service/conversation-service.api";
 import { useConversationId } from "#/hooks/use-conversation-id";
 import { useConversationStore } from "#/state/conversation-store";

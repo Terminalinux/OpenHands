@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { BotPlus } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { useMicroagentManagementStore } from "#/state/microagent-management-store";
 import { GitRepository } from "#/types/git";
@@ -18,8 +19,7 @@ export function MicroagentManagementAddMicroagentButton({
     setSelectedRepository,
   } = useMicroagentManagementStore();
 
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
+  const handleClick = () => {
     setAddMicroagentModalVisible(!addMicroagentModalVisible);
     setSelectedRepository(repository);
   };
@@ -28,12 +28,14 @@ export function MicroagentManagementAddMicroagentButton({
     <button
       type="button"
       onClick={handleClick}
-      className="translate-y-[-1px]"
+      className="inline-flex shrink-0 h-10 w-10 justify-center items-center rounded-xl cursor-pointer text-[#c4bcff] bg-[#272544] hover:bg-[#393464] focus-visible:outline-2 focus-visible:outline-[#a79fff]"
+      title={t(I18nKey.COMMON$ADD_MICROAGENT)}
+      aria-label={[t(I18nKey.COMMON$ADD_MICROAGENT), repository.full_name].join(
+        " · ",
+      )}
       data-testid="add-microagent-button"
     >
-      <span className="text-sm font-normal leading-5 text-[#8480FF] cursor-pointer hover:text-[#6C63FF] transition-colors duration-200">
-        {t(I18nKey.COMMON$ADD_MICROAGENT)}
-      </span>
+      <BotPlus size={21} />
     </button>
   );
 }

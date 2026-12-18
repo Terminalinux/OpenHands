@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CircleUserRound as ProfileIcon } from "lucide-react";
+import { CircleUserRound as ProfileIcon } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { LoadingSpinner } from "#/components/shared/loading-spinner";
 import { cn } from "#/utils/utils";

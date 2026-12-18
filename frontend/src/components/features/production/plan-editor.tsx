@@ -3,12 +3,12 @@ import { useTranslation } from "react-i18next";
 import {
   Check,
   Download,
-  FileUp,
+  ImportPlan,
   ListPlus,
   Play,
   Wand2,
   X,
-} from "lucide-react";
+} from "#/components/brand/icons";
 import {
   ProductionPlan,
   ProductionCommand,
@@ -223,7 +223,7 @@ export function PlanEditor({
           type="button"
           onClick={() => file.current?.click()}
         >
-          <FileUp size={16} />
+          <ImportPlan size={16} />
           {t("PRODUCTION$IMPORT")}
         </button>
         {validTasks && (

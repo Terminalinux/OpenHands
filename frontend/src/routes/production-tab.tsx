@@ -5,12 +5,13 @@ import { useLocalStorage } from "@uidotdev/usehooks";
 import { isAxiosError } from "axios";
 import {
   BookOpen,
-  Box,
+  Cpu,
   History,
   ListTree,
   RefreshCw,
-  Workflow,
-} from "lucide-react";
+  Team,
+} from "#/components/brand/icons";
+import { StatusGlyph } from "#/components/brand/status-glyph";
 import {
   selectedArchive,
   forgetArchive,
@@ -96,7 +97,7 @@ function ProductionTab() {
     >
       <header className="oh-stack">
         <div className="oh-line">
-          <Workflow className="oh-accent" size={20} />
+          <Team className="oh-accent" size={20} />
           <h2 className="oh-grow">{t("PRODUCTION$TITLE")}</h2>
           <button
             className="oh-icon"
@@ -113,11 +114,12 @@ function ProductionTab() {
         {data && (
           <div className="oh-line oh-wrap oh-subline">
             <span className="oh-line">
-              <Box size={15} />
+              <Cpu size={15} />
               {data.model}
             </span>
             <span>{data.workspace}</span>
             <span className="oh-badge" data-state={data.agent_state}>
+              <StatusGlyph value={data.agent_state} />
               {t(AGENT_STATUS_MAP[data.agent_state])}
             </span>
           </div>

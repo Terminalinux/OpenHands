@@ -1,7 +1,7 @@
-import { IoLockClosed } from "react-icons/io5";
 import { Tooltip } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { LockKeyhole } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 
 export function SecurityLock() {
@@ -21,7 +21,7 @@ export function SecurityLock() {
         className="mr-2 cursor-pointer hover:opacity-80 transition-all"
         aria-label={t(I18nKey.SETTINGS$TITLE)}
       >
-        <IoLockClosed size={20} />
+        <LockKeyhole size={20} />
       </Link>
     </Tooltip>
   );

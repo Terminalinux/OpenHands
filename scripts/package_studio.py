@@ -143,7 +143,7 @@ def release(frontend: Path, output: Path) -> None:
     static = static_files(frontend / 'studio-build')
     config = json.loads(static['studio.json'][0])
     if config.get('origin') != '' or config.get('download'):
-        raise ValueError('Rebuild Studio without a server origin or installer.')
+        raise ValueError('Rebuild ViAib without a server origin or installer.')
     config['docs'] = (
         f'https://github.com/Terminalinux/OpenHands/blob/{commit}/DEPLOY.ru.md'
     )
@@ -152,12 +152,12 @@ def release(frontend: Path, output: Path) -> None:
     static['licenses/OpenHands.txt'] = files['LICENSE']
     standalone = pack(static, stamp)
     files.update({f'frontend/build/{k}': v for k, v in native.items()})
-    files['deploy/OpenHands-Cloudflare.zip'] = (standalone, False)
+    files['deploy/ViAib-Cloudflare.zip'] = (standalone, False)
     files['SOURCE_COMMIT'] = ((commit + '\n').encode(), False)
     files['SHA256SUMS'] = (checksums(files), False)
     artifacts = {
-        'OpenHands-Studio.zip': (pack(files, stamp, 'OpenHands-Studio/'), False),
-        'OpenHands-Cloudflare.zip': (standalone, False),
+        'ViAib.zip': (pack(files, stamp, 'ViAib/'), False),
+        'ViAib-Cloudflare.zip': (standalone, False),
     }
     output.mkdir(parents=True, exist_ok=True)
     for name, (data, _) in artifacts.items():

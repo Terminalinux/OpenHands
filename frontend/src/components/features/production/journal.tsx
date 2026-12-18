@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BookmarkPlus, Search, Trash2 } from "lucide-react";
+import { BookmarkPlus, Search, Trash2 } from "#/components/brand/icons";
+import { StatusGlyph } from "#/components/brand/status-glyph";
 import {
   ProductionCommand,
   ProductionSnapshot,
@@ -105,6 +106,9 @@ export function Journal({
                   data-state={entry.exit_code === 0 ? "done" : "blocked"}
                   className="oh-badge ms-2"
                 >
+                  <StatusGlyph
+                    value={entry.exit_code === 0 ? "done" : "blocked"}
+                  />
                   {t("PRODUCTION$EXIT")} {entry.exit_code}
                 </span>
               )}

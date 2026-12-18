@@ -4,12 +4,14 @@ import Markdown from "react-markdown";
 import { Link } from "react-router";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
+import {
+  ChevronDown as ArrowDown,
+  ChevronUp as ArrowUp,
+  CircleCheck as CheckCircle,
+  CircleX as XCircle,
+} from "#/components/brand/icons";
 import { useConfig } from "#/hooks/query/use-config";
 import { I18nKey } from "#/i18n/declaration";
-import ArrowDown from "#/icons/angle-down-solid.svg?react";
-import ArrowUp from "#/icons/angle-up-solid.svg?react";
-import CheckCircle from "#/icons/check-circle-solid.svg?react";
-import XCircle from "#/icons/x-circle-solid.svg?react";
 import { OpenHandsAction } from "#/types/core/actions";
 import { OpenHandsObservation } from "#/types/core/observations";
 import { cn } from "#/utils/utils";
@@ -161,14 +163,14 @@ export function ExpandableMessage({
                 <ArrowUp
                   className={cn(
                     "h-4 w-4 ml-2 inline",
-                    type === "error" ? "fill-danger" : "fill-neutral-300",
+                    type === "error" ? "text-danger" : "text-neutral-300",
                   )}
                 />
               ) : (
                 <ArrowDown
                   className={cn(
                     "h-4 w-4 ml-2 inline",
-                    type === "error" ? "fill-danger" : "fill-neutral-300",
+                    type === "error" ? "text-danger" : "text-neutral-300",
                   )}
                 />
               )}
@@ -179,12 +181,12 @@ export function ExpandableMessage({
               {success ? (
                 <CheckCircle
                   data-testid="status-icon"
-                  className={cn(statusIconClasses, "fill-success")}
+                  className={cn(statusIconClasses, "text-success")}
                 />
               ) : (
                 <XCircle
                   data-testid="status-icon"
-                  className={cn(statusIconClasses, "fill-danger")}
+                  className={cn(statusIconClasses, "text-danger")}
                 />
               )}
             </span>

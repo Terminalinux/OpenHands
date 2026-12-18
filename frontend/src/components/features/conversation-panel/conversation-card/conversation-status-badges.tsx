@@ -1,8 +1,10 @@
-import { FaArchive } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
+import {
+  ArchiveBox,
+  CircleAlert as CircleErrorIcon,
+} from "#/components/brand/icons";
 import { ConversationStatus } from "#/types/conversation-status";
 import { I18nKey } from "#/i18n/declaration";
-import CircleErrorIcon from "#/icons/circle-error.svg?react";
 
 interface ConversationStatusBadgesProps {
   conversationStatus: ConversationStatus;
@@ -15,8 +17,8 @@ export function ConversationStatusBadges({
 
   if (conversationStatus === "ARCHIVED") {
     return (
-      <span className="flex items-center gap-1 px-1.5 py-0.5 bg-[#868E96] text-white text-xs font-medium rounded-full opacity-60">
-        <FaArchive size={10} className="text-white" />
+      <span className="flex items-center gap-1 px-1.5 py-0.5 bg-[#2a2a45] text-[#cac4ff] text-xs font-medium rounded-md">
+        <ArchiveBox size={14} />
         <span>{t(I18nKey.COMMON$ARCHIVED)}</span>
       </span>
     );
@@ -24,8 +26,8 @@ export function ConversationStatusBadges({
 
   if (conversationStatus === "ERROR") {
     return (
-      <span className="flex items-center gap-1 px-1.5 py-0.5 bg-[#FF684E] text-white text-xs font-medium rounded-full">
-        <CircleErrorIcon className="text-white w-3 h-3" />
+      <span className="flex items-center gap-1 px-1.5 py-0.5 bg-[#3b2034] text-[#ffadc4] text-xs font-medium rounded-md">
+        <CircleErrorIcon size={14} />
         <span>{t(I18nKey.COMMON$ERROR)}</span>
       </span>
     );

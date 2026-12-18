@@ -1,5 +1,5 @@
-import { Bot } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Bot } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 
 export function MicroagentManagementDefault({

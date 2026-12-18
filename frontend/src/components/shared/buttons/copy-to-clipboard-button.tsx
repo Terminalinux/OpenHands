@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
-import CheckmarkIcon from "#/icons/checkmark.svg?react";
-import CopyIcon from "#/icons/copy.svg?react";
+import {
+  Check as CheckmarkIcon,
+  Files as CopyIcon,
+} from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 
 interface CopyToClipboardButtonProps {

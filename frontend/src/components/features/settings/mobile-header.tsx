@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Menu, Settings2, X } from "lucide-react";
+import { Menu, Settings2, X } from "#/components/brand/icons";
 import { Typography } from "#/ui/typography";
 import { I18nKey } from "#/i18n/declaration";
 

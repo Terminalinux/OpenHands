@@ -1,12 +1,6 @@
 import { useTranslation } from "react-i18next";
-import {
-  FileArchive,
-  FolderGit2,
-  ListChecks,
-  MessageSquarePlus,
-  Plus,
-  Workflow,
-} from "lucide-react";
+import { FilePlus2, MessageSquarePlus, Team } from "#/components/brand/icons";
+import { Badge } from "#/components/brand/badges";
 import { useStudioCopy } from "./copy";
 
 export function Dashboard({
@@ -28,21 +22,21 @@ export function Dashboard({
   const { t } = useTranslation();
   const actions = [
     {
-      icon: FolderGit2,
+      icon: "git" as const,
       label: c.git,
       info: c.gitDesc,
       open: repo,
       color: "violet",
     },
     {
-      icon: FileArchive,
+      icon: "archive" as const,
       label: c.zip,
       info: c.zipDesc,
       open: files,
       color: "cyan",
     },
     {
-      icon: ListChecks,
+      icon: "plan" as const,
       label: c.import,
       info: c.importDesc,
       open: importPlan,
@@ -63,7 +57,7 @@ export function Dashboard({
         </div>
         <div className="st-hero-body">
           <div className="st-eyebrow">
-            <Workflow />
+            <Team />
             {t("PRODUCTION$TEAM")}
           </div>
           <h1>{c.heading}</h1>
@@ -75,7 +69,7 @@ export function Dashboard({
               disabled={pending}
               onClick={plan}
             >
-              <Plus />
+              <FilePlus2 />
               {pending ? c.loading : c.create}
             </button>
             <button
@@ -96,7 +90,7 @@ export function Dashboard({
           <h2>{c.quick}</h2>
         </div>
         <div className="st-shortcuts">
-          {actions.map(({ icon: Icon, label, info, open, color }) => (
+          {actions.map(({ icon, label, info, open, color }) => (
             <button
               className="st-tile-action"
               data-color={color}
@@ -105,8 +99,8 @@ export function Dashboard({
               key={label}
               disabled={pending}
             >
-              <span className="st-tile" data-color={color}>
-                <Icon />
+              <span className="st-tile vi-artwork" data-color={color}>
+                <Badge name={icon} />
               </span>
               <span className="st-label">
                 <strong>{label}</strong>

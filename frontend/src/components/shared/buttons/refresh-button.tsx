@@ -1,4 +1,4 @@
-import Refresh from "#/icons/refresh.svg?react";
+import { RefreshCw as Refresh } from "#/components/brand/icons";
 
 interface RefreshButtonProps {
   onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;

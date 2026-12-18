@@ -1,5 +1,5 @@
-import { FaExternalLinkAlt } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
+import { ExternalLink } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { RUNTIME_INACTIVE_STATES } from "#/types/agent-state";
 import { transformVSCodeUrl } from "#/utils/vscode-url-helper";
@@ -39,7 +39,7 @@ export function VSCodeTooltipContent() {
       <span>{t(I18nKey.COMMON$CODE)}</span>
       {!editor?.workspaceFiles &&
       !RUNTIME_INACTIVE_STATES.includes(curAgentState) ? (
-        <FaExternalLinkAlt
+        <ExternalLink
           className="w-3 h-3 text-inherit cursor-pointer"
           onClick={handleVSCodeClick}
         />

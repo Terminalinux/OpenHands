@@ -1,4 +1,4 @@
-import LoadingSpinnerOuter from "#/icons/loading-outer.svg?react";
+import { LoaderCircle as LoadingSpinnerOuter } from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 
 interface LoadingSpinnerProps {

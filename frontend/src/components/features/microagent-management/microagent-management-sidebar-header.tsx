@@ -1,5 +1,5 @@
-import { CircleHelp } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { CircleHelp } from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { DOCUMENTATION_URL } from "#/utils/constants";
 

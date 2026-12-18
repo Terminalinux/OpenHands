@@ -23,5 +23,5 @@ if [[ -f "$OH_DATA_HOME/model/ready" ]]; then
 else
     args+=(--settings-provider)
 fi
-printf 'Starting OpenHands Studio at http://127.0.0.1:%s/\n' "$OH_PORT"
+printf 'Starting ViAib at http://127.0.0.1:%s/\n' "$OH_PORT"
 exec .venv/bin/python scripts/serve_production.py "${args[@]}"

@@ -145,6 +145,7 @@
 }
 .oh-production .oh-badge {
   display: inline-flex;
+  gap: 0.32rem;
   align-items: center;
   font-size: 0.8rem;
   font-weight: 550;
@@ -167,7 +168,13 @@
   color: var(--oh-info);
   background: color-mix(in srgb, var(--oh-info) 10%, var(--oh-bg));
 }
-.oh-production .oh-badge:is([data-state="blocked"], [data-state="error"]) {
+.oh-production
+  .oh-badge:is(
+    [data-state="blocked"],
+    [data-state="error"],
+    [data-state="rejected"],
+    [data-state="user_rejected"]
+  ) {
   color: var(--oh-bad);
   background: color-mix(in srgb, var(--oh-bad) 10%, var(--oh-bg));
 }
@@ -517,7 +524,7 @@
   position: relative;
   margin: auto;
 }
-.oh-graph-view svg {
+.oh-graph-view > div > svg {
   position: absolute;
   inset: 0;
   color: var(--oh-muted);
@@ -637,7 +644,7 @@
 .oh-nav-action[aria-pressed="true"] svg {
   color: #8cddff;
 }
-.oh-production .oh-graph-view svg {
+.oh-production .oh-graph-view > div > svg {
   width: 100%;
   height: 100%;
 }

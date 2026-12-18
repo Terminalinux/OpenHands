@@ -1,4 +1,4 @@
-"""Run one private OpenHands OSS server with llama.cpp or a provider selected in Settings.
+"""Run one private ViAib server with llama.cpp or a provider selected in Settings.
 
 Start from the repository root after building the frontend. Use the project's
 Python environment. Only bind externally behind an authenticated private proxy.
@@ -54,7 +54,7 @@ def arguments() -> argparse.Namespace:
     parser.add_argument(
         '--studio-origin',
         type=https_origin,
-        help='Allow draft handoff from this exact, trusted Studio.',
+        help='Allow draft handoff from this trusted ViAib site.',
     )
     parser.add_argument('--alias', default='qwen3-4b-instruct')
     parser.add_argument('--image', required=True)
@@ -74,7 +74,7 @@ def arguments() -> argparse.Namespace:
     if not args.settings_provider and args.model_port == args.port:
         parser.error('Use different ports for the local model and the API.')
     if not Path('frontend/build/index.html').is_file():
-        parser.error('Build frontend/ and launch from the OpenHands repository root.')
+        parser.error('Build frontend/ and launch from the ViAib repository root.')
     return args
 
 
@@ -87,7 +87,7 @@ def environment(args: argparse.Namespace) -> tuple[dict[str, str], Path]:
         )
     if root.exists() and any(root.iterdir()) and not (root / 'settings.json').is_file():
         raise ValueError(
-            'State path must be empty or contain an OpenHands installation.'
+            'State path must be empty or contain an existing ViAib or OpenHands installation.'
         )
     root.mkdir(exist_ok=True, parents=True, mode=0o700)
     root.chmod(0o700)

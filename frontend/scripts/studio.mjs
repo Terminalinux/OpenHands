@@ -35,7 +35,7 @@ for (const file of [
 }
 const config = {
   origin,
-  docs: process.env.STUDIO_GUIDE_URL || "https://docs.openhands.dev/",
+  docs: process.env.STUDIO_GUIDE_URL,
 };
 if (process.env.STUDIO_PACKAGE) {
   // Both downloads must come from one release, even if only the server
@@ -46,8 +46,7 @@ if (process.env.STUDIO_PACKAGE) {
   });
   try {
     const pages = (await reader.getEntries()).find(
-      (entry) =>
-        entry.filename === "OpenHands-Studio/deploy/OpenHands-Cloudflare.zip",
+      (entry) => entry.filename === "ViAib/deploy/ViAib-Cloudflare.zip",
     );
     if (!pages || pages.directory || pages.uncompressedSize > 25 * 1024 * 1024)
       throw new Error("Use a release from scripts/package_studio.py.");
@@ -55,8 +54,8 @@ if (process.env.STUDIO_PACKAGE) {
       checkSignature: true,
     });
     const files = [
-      ["OpenHands-Cloudflare.zip", standalone],
-      ["OpenHands-Studio.zip", bundle],
+      ["ViAib-Cloudflare.zip", standalone],
+      ["ViAib.zip", bundle],
     ];
     let manifest = "";
     for (const [name, bytes] of files) {
@@ -68,7 +67,7 @@ if (process.env.STUDIO_PACKAGE) {
   } finally {
     await reader.close();
   }
-  config.download = "/OpenHands-Studio.zip";
+  config.download = "/ViAib.zip";
   config.installGuide = process.env.STUDIO_INSTALL_GUIDE_URL || config.docs;
 }
 await writeFile(

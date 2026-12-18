@@ -1,4 +1,4 @@
-import CloseIcon from "#/icons/u-close.svg?react";
+import { X as CloseIcon } from "#/components/brand/icons";
 import { cn, isMobileDevice } from "#/utils/utils";
 
 interface RemoveFileButtonProps {

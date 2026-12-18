@@ -1,17 +1,17 @@
 import { useEffect, useState, useRef } from "react";
 import { useLocation } from "react-router";
-import {
-  Workflow,
-  SquareTerminal as TerminalIcon,
-  Globe2 as GlobeIcon,
-  PanelsTopLeft as ServerIcon,
-  GitCompareArrows as GitChanges,
-  CodeXml as VSCodeIcon,
-  EllipsisVertical as ThreeDotsVerticalIcon,
-  ListChecks as LessonPlanIcon,
-} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocalStorage } from "@uidotdev/usehooks";
+import {
+  CodeXml as VSCodeIcon,
+  EllipsisVertical as ThreeDotsVerticalIcon,
+  GitCompareArrows as GitChanges,
+  Globe2 as GlobeIcon,
+  ListChecks as LessonPlanIcon,
+  PanelsTopLeft as ServerIcon,
+  SquareTerminal as TerminalIcon,
+  Team,
+} from "#/components/brand/icons";
 import { cn } from "#/utils/utils";
 import { ConversationTabNav } from "./conversation-tab-nav";
 import { I18nKey } from "#/i18n/declaration";
@@ -184,7 +184,7 @@ export function ConversationTabs({
     tabs.unshift({
       tabValue: "production",
       isActive: isTabActive("production"),
-      icon: Workflow,
+      icon: Team,
       onClick: () => onTabSelected("production"),
       tooltipContent: t("PRODUCTION$TAB"),
       label: t("PRODUCTION$TAB"),

@@ -32,14 +32,14 @@ Chromium loaded the built React client against the Python server, using a real Q
 
 5. **Project import and end-to-end acceptance.** A separate conversation rejected a ZIP with a parent path (HTTP 422). Chromium then sent a 34,603,752-byte example ZIP in nine chunks. The archive hash matched and the three expected files were writable by the sandbox user. The import omitted `.env` and Git metadata. In the new directory, the developer changed the return value from 1 to 42 (11) and the reviewer read the implementation (15). Both workers recovered from an invalid handoff with a correction. A single final command checked the Python value, its type and the SHA-256 of a 33 MiB binary asset (19, exit 0). The run reached **Verified**.
 
-## OpenHands Studio release checks
+## ViAib release checks
 
-The [Studio workspace](../../frontend/src/components/features/studio) is shared by the native application and the static planner. Drafts stay in the browser. The server has to opt into one trusted origin before it will accept a draft. The receiving window checks the sender, protocol, nonce and plan structure. A handoff cannot approve a run or transfer a verification or deployment command.
+The [ViAib workspace](../../frontend/src/components/features/studio) is shared by the native application and the static planner. Drafts stay in the browser. The server has to opt into one trusted origin before it will accept a draft. The receiving window checks the sender, protocol, nonce and plan structure. A handoff cannot approve a run or transfer a verification or deployment command.
 
 - **Full project run.** In Chromium the operator imported a two-role draft and selected a ZIP. The draft deliberately included approval and command fields. Those fields were dropped, and the ZIP stayed in the browser until the operator confirmed import. The server accepted two project files, excluded the Git metadata and returned the expected SHA-256. A developer read and edited `report.py` (events 9 and 11). A read-only reviewer inspected the result (15). Both specialists needed one automatic correction to return valid handoffs. The only project command was `python3 check.py`, after both tasks. It checked trimming, deduplication, sorting and empty inputs and exited 0 (19). The coordinator reported `verified`. This example did not request a deployment.
 - **Navigation.** Chromium checked the dashboard, plan editor, Git integration form, model settings, agent navigation and team templates. The phone viewport was 390 × 844. The test used the built client with the OSS server and included both light and dark appearance.
 - **Portability.** The [release script](../../scripts/package_studio.py) exports tracked OSS sources and built assets. The server ZIP was installed in a separate directory using the local Docker runtime. The launcher bound to loopback, honored its origin allowlist, opened model settings in provider mode and returned an authenticated completion with local Qwen3. The standalone Pages ZIP was compared byte-for-byte with the copy in the server package.
-- **Backend regression.** The Studio installer, plan controller, ZIP importer and production routes passed 73 tests. The wider baseline suite is listed below.
+- **Backend regression.** The ViAib installer, plan controller, ZIP importer and production routes passed 73 tests. The wider baseline suite is listed below.
 
 See the [installation guide](../../DEPLOY.ru.md) for server prerequisites, checksums, remote access and the separate Cloudflare Pages build.
 

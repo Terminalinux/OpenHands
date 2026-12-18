@@ -1,8 +1,10 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import CircleIcon from "#/icons/u-circle.svg?react";
-import CheckCircleIcon from "#/icons/u-check-circle.svg?react";
-import LoadingIcon from "#/icons/loading.svg?react";
+import {
+  Circle as CircleIcon,
+  CircleCheck as CheckCircleIcon,
+  LoaderCircle as LoadingIcon,
+} from "#/components/brand/icons";
 import { I18nKey } from "#/i18n/declaration";
 import { cn } from "#/utils/utils";
 import { Typography } from "#/ui/typography";
