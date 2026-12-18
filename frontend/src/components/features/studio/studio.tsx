@@ -12,6 +12,7 @@ import {
   FileText,
   FolderOpen,
   Globe2,
+  Hash,
   History,
   House,
   Layers3,
@@ -20,6 +21,7 @@ import {
   PanelLeft,
   Plus,
   Search,
+  Server,
   Settings2,
   Sun,
 } from "lucide-react";
@@ -52,6 +54,7 @@ export type View =
   | "edit"
   | "help"
   | "settings"
+  | "downloads"
   | "repository"
   | "search";
 interface Props {
@@ -72,9 +75,13 @@ interface Props {
   openSession?: (id: string) => void;
   overview?: ReactNode;
   download?: string;
+  installGuide?: string;
   docs?: string;
 }
 const brand = "OpenHands";
+const pagesBrand = "Cloudflare Pages";
+const serverArchive = "OpenHands-Studio.zip";
+const pagesArchive = "OpenHands-Cloudflare.zip";
 const shortcut = "Ctrl K";
 const EMPTY: Brief = { goal: "", tasks: [] };
 export function Studio({
@@ -95,6 +102,7 @@ export function Studio({
   openSession,
   overview,
   download,
+  installGuide,
   docs = "https://docs.openhands.dev/",
 }: Props) {
   const { i18n } = useTranslation();
@@ -240,6 +248,7 @@ export function Studio({
     files: c.files,
     sessions: c.sessions,
     settings: c.controls,
+    downloads: c.pack,
     edit: c.planLabel,
     help: c.help,
     repository: c.git,
@@ -413,18 +422,7 @@ export function Studio({
               <span>{canReturn ? c.resume : c.server}</span>
             </button>
           )}
-          {download && (
-            <a
-              className="st-navlink"
-              href={download}
-              download
-              title={c.archiveHint}
-              aria-label={c.pack}
-            >
-              <Download />
-              <span>{c.pack}</span>
-            </a>
-          )}
+          {download && navButton("downloads", Download)}
         </nav>
         <div className="st-rail-bottom">
           {navButton("help", CircleHelp)}
@@ -725,6 +723,58 @@ export function Studio({
                     )}
                   </>
                 )}
+                {view === "downloads" && download && (
+                  <>
+                    <div className="st-releases">
+                      <article className="st-box">
+                        <div className="st-row">
+                          <Server aria-hidden />
+                          <h2>{c.linuxBundle}</h2>
+                        </div>
+                        <p>{c.linuxDetails}</p>
+                        <a
+                          href={download}
+                          download={serverArchive}
+                          className="st-button primary"
+                        >
+                          <Download aria-hidden />
+                          {serverArchive}
+                        </a>
+                      </article>
+                      <article className="st-box">
+                        <div className="st-row">
+                          <Cloud aria-hidden />
+                          <h2>{pagesBrand}</h2>
+                        </div>
+                        <p>{c.pagesDetails}</p>
+                        <a
+                          href={`/${pagesArchive}`}
+                          download={pagesArchive}
+                          className="st-button"
+                        >
+                          <Download aria-hidden />
+                          {pagesArchive}
+                        </a>
+                      </article>
+                    </div>
+                    <div className="st-row">
+                      <a
+                        className="st-button"
+                        href={installGuide || docs}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <BookOpen aria-hidden />
+                        {c.installGuide}
+                      </a>
+                      <a className="st-button" href="/SHA256SUMS.txt" download>
+                        <Hash aria-hidden />
+                        {c.checksums}
+                      </a>
+                    </div>
+                    <p className="st-hint">{c.bundlePrivacy}</p>
+                  </>
+                )}
                 {view === "help" && (
                   <div className="st-box">
                     <h2>{c.quickGuide}</h2>
@@ -775,10 +825,14 @@ export function Studio({
                         {c.openServer}
                       </button>
                       {download && (
-                        <a className="st-button" href={download} download>
+                        <button
+                          type="button"
+                          className="st-button"
+                          onClick={() => go("downloads")}
+                        >
                           <Download />
                           {c.pack}
-                        </a>
+                        </button>
                       )}
                     </div>
                     <small>{c.deviceInfo}</small>

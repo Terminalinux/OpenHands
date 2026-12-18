@@ -683,7 +683,7 @@ function LlmSettingsScreen() {
           )}
         </div>
 
-        <div className="flex gap-6 p-6 justify-end">
+        <div className="oh-settings-footer flex gap-6 p-6 justify-end">
           <BrandButton
             testId="submit-button"
             type="submit"

@@ -1,5 +1,7 @@
 // Package a static workspace without shipping any machine-specific secrets.
+import { createHash } from "node:crypto";
 import { cp, writeFile, readFile } from "node:fs/promises";
+import { Uint8ArrayReader, Uint8ArrayWriter, ZipReader } from "@zip.js/zip.js";
 import { build } from "vite";
 const origin = process.env.STUDIO_SERVER_ORIGIN || "";
 if (origin) {
@@ -36,8 +38,38 @@ const config = {
   docs: process.env.STUDIO_GUIDE_URL || "https://docs.openhands.dev/",
 };
 if (process.env.STUDIO_PACKAGE) {
-  await cp(process.env.STUDIO_PACKAGE, "studio-build/OpenHands-Studio.zip");
+  // Both downloads must come from one release, even if only the server
+  // archive is provided to the site builder. Extract only this fixed entry.
+  const bundle = await readFile(process.env.STUDIO_PACKAGE);
+  const reader = new ZipReader(new Uint8ArrayReader(bundle), {
+    useWebWorkers: false,
+  });
+  try {
+    const pages = (await reader.getEntries()).find(
+      (entry) =>
+        entry.filename === "OpenHands-Studio/deploy/OpenHands-Cloudflare.zip",
+    );
+    if (!pages || pages.directory || pages.uncompressedSize > 25 * 1024 * 1024)
+      throw new Error("Use a release from scripts/package_studio.py.");
+    const standalone = await pages.getData(new Uint8ArrayWriter(), {
+      checkSignature: true,
+    });
+    const files = [
+      ["OpenHands-Cloudflare.zip", standalone],
+      ["OpenHands-Studio.zip", bundle],
+    ];
+    let manifest = "";
+    for (const [name, bytes] of files) {
+      await writeFile("studio-build/" + name, bytes);
+      manifest +=
+        createHash("sha256").update(bytes).digest("hex") + "  " + name + "\n";
+    }
+    await writeFile("studio-build/SHA256SUMS.txt", manifest);
+  } finally {
+    await reader.close();
+  }
   config.download = "/OpenHands-Studio.zip";
+  config.installGuide = process.env.STUDIO_INSTALL_GUIDE_URL || config.docs;
 }
 await writeFile(
   "studio-build/studio.json",

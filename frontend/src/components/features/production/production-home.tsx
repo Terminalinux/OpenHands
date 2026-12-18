@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { AlertCircle } from "lucide-react";
 import { usePaginatedConversations } from "#/hooks/query/use-paginated-conversations";
@@ -93,7 +93,10 @@ export function ProductionHome() {
   const isCreating = useIsCreatingConversation();
   const { tone } = useProductionTheme();
   const [selectedRepo, setSelectedRepo] = useState<GitRepository | null>(null);
-  const [page, setPage] = useState<View>("home");
+  const location = useLocation();
+  const [page, setPage] = useState<View>(
+    location.state?.studioView === "templates" ? "templates" : "home",
+  );
   const history = usePaginatedConversations(20);
   const sessions = (history.data?.pages.flatMap((p) => p.results) ?? []).map(
     (item) => ({

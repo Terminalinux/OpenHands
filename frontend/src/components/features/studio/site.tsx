@@ -19,6 +19,7 @@ import { Studio } from "./studio";
 interface SiteConfig {
   origin?: string;
   download?: string;
+  installGuide?: string;
   docs?: string;
 }
 type Connection = {
@@ -181,6 +182,7 @@ export function Site({ config }: { config: SiteConfig }) {
           launch={connect}
           serverSetup={setup({ action: "home" })}
           download={config.download}
+          installGuide={config.installGuide}
           docs={config.docs}
         />
       </div>

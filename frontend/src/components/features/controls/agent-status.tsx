@@ -68,10 +68,11 @@ export function AgentStatus({
   const shouldShownAgentResume =
     curAgentState === AgentState.STOPPED || curAgentState === AgentState.PAUSED;
 
-  // Update global state when agent loading condition changes
+  // Show the same live runtime stage on mobile, where chat may be hidden.
+  const loadingStatus = shouldShownAgentLoading ? statusCode : undefined;
   useEffect(() => {
-    setShouldShownAgentLoading(!!shouldShownAgentLoading);
-  }, [shouldShownAgentLoading, setShouldShownAgentLoading]);
+    setShouldShownAgentLoading(!!shouldShownAgentLoading, loadingStatus);
+  }, [shouldShownAgentLoading, loadingStatus, setShouldShownAgentLoading]);
 
   return (
     <div className={cn("flex items-center gap-1 min-w-0", className)}>

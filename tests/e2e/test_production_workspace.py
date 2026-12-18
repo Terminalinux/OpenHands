@@ -68,6 +68,9 @@ def exercise(page: Page, origin: str, cid: str, archive: Path, invalid: Path):
     files.get_by_role('button', name='README.md').click()
     expect(files.locator('pre')).to_contain_text('Example project')
     tab.click()
+    expect(goal).to_have_value('Preserve this draft')
+    expect(check).to_have_value('test -s README.md')
+    expect(panel.get_by_label('Specialist role').last).to_have_value('Рецензент')
     panel.get_by_role('button', name='Memory').click()
     note = 'Preserve the public API.'
     editor = panel.get_by_label('Project note')

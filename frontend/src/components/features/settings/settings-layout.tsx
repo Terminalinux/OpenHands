@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { MobileHeader } from "./mobile-header";
 import { SettingsNavigation } from "./settings-navigation";
 
@@ -27,8 +27,29 @@ export function SettingsLayout({
     setIsMobileMenuOpen(false);
   };
 
+  useEffect(() => {
+    if (!isMobileMenuOpen) return undefined;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    const wider = window.matchMedia?.("(min-width: 768px)");
+    const reflow = () => {
+      if (wider?.matches) setIsMobileMenuOpen(false);
+    };
+    document
+      .getElementById("settings-navigation")
+      ?.querySelector("button")
+      ?.focus();
+    window.addEventListener("keydown", close);
+    wider?.addEventListener?.("change", reflow);
+    return () => {
+      window.removeEventListener("keydown", close);
+      wider?.removeEventListener?.("change", reflow);
+    };
+  }, [isMobileMenuOpen]);
+
   return (
-    <div className="flex flex-col h-full px-[14px] pt-8">
+    <div className="oh-settings-layout">
       {/* Mobile header */}
       <MobileHeader
         isMobileMenuOpen={isMobileMenuOpen}
@@ -36,7 +57,7 @@ export function SettingsLayout({
       />
 
       {/* Desktop layout with navigation and main content */}
-      <div className="flex flex-1 overflow-hidden gap-10">
+      <div className="oh-settings-body">
         {/* Navigation */}
         <SettingsNavigation
           isMobileMenuOpen={isMobileMenuOpen}
@@ -45,9 +66,9 @@ export function SettingsLayout({
         />
 
         {/* Main content */}
-        <main className="flex-1 overflow-auto custom-scrollbar-always">
+        <div className="oh-settings-section" inert={isMobileMenuOpen}>
           {children}
-        </main>
+        </div>
       </div>
     </div>
   );

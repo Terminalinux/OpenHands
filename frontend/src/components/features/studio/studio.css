@@ -69,7 +69,7 @@
   font-family: inherit;
   letter-spacing: inherit;
 }
-.oh-studio :where(button, input, select, textarea),
+.oh-studio :where(button, input, select, textarea):where(:not(.st-repo *)),
 .st-remote :where(button) {
   margin: 0;
   background: none;
@@ -1432,4 +1432,23 @@
 .st-remote .st-gateway {
   max-height: calc(100dvh - 5rem);
   overflow-y: auto;
+}
+.st-releases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1.1rem;
+}
+.st-releases > .st-box {
+  min-width: 0;
+}
+.st-releases .st-row > svg {
+  color: var(--accent);
+  width: 1.55rem;
+  height: 1.55rem;
+}
+.st-releases .st-box > a {
+  margin-top: auto;
+}
+.st-releases .st-box > a svg {
+  flex: none;
 }

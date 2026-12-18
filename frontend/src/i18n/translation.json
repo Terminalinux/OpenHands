@@ -12407,7 +12407,7 @@
     "tr": "Bir mikro ajan eklemeye hazır mısınız?",
     "de": "Bereit, einen Microagent hinzuzufügen?",
     "uk": "Готові додати мікроагента?",
-    "ru": "Добавить микроагент?"
+    "ru": "Добавить микроагента?"
   },
   "MICROAGENT_MANAGEMENT$OPENHANDS_CAN_LEARN_ABOUT_REPOSITORIES": {
     "en": "OpenHands can automatically learn about your repositories and store its findings as markdown in a microagent. The microagent will help OpenHands run faster and more accurately in any future conversations.",
@@ -12492,7 +12492,7 @@
     "tr": "OpenHands, talimatlarınıza göre yeni bir mikro ajan oluşturacaktır.",
     "de": "OpenHands erstellt einen neuen Microagenten basierend auf Ihren Anweisungen.",
     "uk": "OpenHands створить нового мікроагента відповідно до ваших інструкцій.",
-    "ru": "OpenHands создаст микроагент по вашим инструкциям."
+    "ru": "OpenHands создаст микроагента по вашим инструкциям."
   },
   "MICROAGENT_MANAGEMENT$WHAT_TO_DO": {
     "en": "What would you like the Microagent to do?",

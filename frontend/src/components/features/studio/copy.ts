@@ -58,7 +58,16 @@ const en = {
   noSessions: "No conversations yet",
   sessionsInfo: "Conversations appear here when you start a project.",
   download: "Download template",
-  pack: "Download installer",
+  pack: "Downloads",
+  linuxBundle: "Full OpenHands server",
+  linuxDetails:
+    "For Linux x86-64 with Python 3.12 and Docker. Includes the interface, agents, terminal and installers. You can download a local model during setup.",
+  pagesDetails:
+    "Upload this ZIP to Cloudflare Pages to plan tasks and browse files. Connect a protected Linux server for the agents and terminal.",
+  installGuide: "Installation guide",
+  checksums: "SHA-256 checksums",
+  bundlePrivacy:
+    "The packages contain no project files, conversations, API keys or local model weights.",
   add: "Add task",
   taskCount: "Tasks",
   emptyGoal: "Untitled plan",
@@ -160,7 +169,6 @@ const en = {
   recovery: "Download draft with goal",
   recoveryHint:
     "Use Import plan in OpenHands. Your goal and task list are included. Attach the ZIP again.",
-  archiveHint: "Linux installer with Cloudflare Tunnel support",
   onlyLocal: "Planning works in this browser even when the server is asleep.",
   connectedFile: "ZIP attached",
   toFiles: "View files",
@@ -238,6 +246,15 @@ const ru: typeof en = {
   sessionsInfo: "Сеансы появятся здесь, когда вы начнёте работу над проектом.",
   download: "Скачать шаблон",
   pack: "Скачать сборку",
+  linuxBundle: "Сервер OpenHands",
+  linuxDetails:
+    "Для Linux x86-64 с Python 3.12 и Docker. В архиве есть интерфейс, агенты, терминал и установщик. При установке можно скачать локальную модель.",
+  pagesDetails:
+    "Загрузите этот ZIP в Cloudflare Pages, чтобы составлять планы и просматривать файлы. Для агентов и терминала подключите защищённый сервер Linux.",
+  installGuide: "Как установить",
+  checksums: "Контрольные суммы SHA-256",
+  bundlePrivacy:
+    "В сборки не входят ваши проекты, переписка, ключи API и файлы модели.",
   add: "Добавить задачу",
   taskCount: "Задачи",
   emptyGoal: "План без названия",
@@ -338,7 +355,6 @@ const ru: typeof en = {
   recovery: "Скачать черновик с целью",
   recoveryHint:
     "В OpenHands выберите «Импорт плана». В файл войдут цель и задачи. ZIP нужно будет прикрепить снова.",
-  archiveHint: "Установка на Linux с поддержкой Cloudflare Tunnel",
   onlyLocal: "Планы доступны в браузере и во время сна сервера.",
   connectedFile: "ZIP прикреплён",
   toFiles: "Посмотреть файлы",

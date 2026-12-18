@@ -154,3 +154,62 @@ code {
     padding: 0.7rem;
   }
 }
+.oh-provider-link,
+.oh-studio .oh-provider-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.52rem;
+  min-height: 2.85rem;
+  padding: 0.68rem 1.2rem;
+  background: linear-gradient(115deg, #7158ed, #5550d8);
+  border: 1px solid #897ef6;
+  border-radius: 0.8rem;
+  color: white;
+  font-weight: 660;
+  align-self: flex-start;
+  font-size: 0.93rem;
+}
+.oh-provider-link:hover {
+  filter: brightness(1.1);
+}
+.oh-runtime {
+  height: 100%;
+  display: flex;
+  padding: 1.5rem;
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at top, #766aff1c, transparent 68%), var(--oh-bg);
+  border-radius: 1rem;
+  text-align: center;
+}
+.oh-runtime > div {
+  display: grid;
+  justify-items: center;
+  max-width: 22rem;
+  width: 100%;
+  margin: auto;
+  gap: 0.96rem;
+}
+.oh-runtime img {
+  filter: drop-shadow(0 4px 16px #596cff42);
+  margin-bottom: 0.38rem;
+}
+.oh-runtime p {
+  color: var(--oh-muted);
+  font-size: 0.96rem;
+  margin: 0;
+  text-wrap: balance;
+}
+.oh-runtime .oh-line {
+  font-size: 0.86rem;
+  color: var(--oh-accent);
+  max-width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.oh-runtime .oh-line span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}

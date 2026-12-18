@@ -34,7 +34,9 @@
 
 Open **Team** in a Docker-backed CodeAct conversation to assign specialists, review dependencies, and run one project-wide verification after implementation. Start from a repository or import a project ZIP in a new conversation. Deployment is optional and requires a separate approval.
 
-[Setup and use](docs/integrations/production-plans.md) · [Русская инструкция](docs/integrations/production-plans.ru.md) · [Design decisions](docs/integrations/production-plan.md) · [Validation results](docs/integrations/production-validation.md)
+OpenHands Studio includes a bilingual workspace, a browser-based plan editor and a portable Linux installer. You can host the planner separately on Cloudflare Pages. Code execution stays on the private Docker server.
+
+[Setup and use](docs/integrations/production-plans.md) · [Русская инструкция](docs/integrations/production-plans.ru.md) · [Установка на сервер и Cloudflare](DEPLOY.ru.md) · [Design decisions](docs/integrations/production-plan.md) · [Validation results](docs/integrations/production-validation.md)
 
 There are a few ways to work with OpenHands:
 

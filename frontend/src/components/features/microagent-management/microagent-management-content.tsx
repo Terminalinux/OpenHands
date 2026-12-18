@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
+import { Blocks, Layers3 } from "lucide-react";
+import { useProductionHome } from "#/hooks/query/use-production";
+import { useStudioCopy } from "../studio/copy";
+import "./agents.css";
 import { MicroagentManagementSidebar } from "./microagent-management-sidebar";
 import { MicroagentManagementMain } from "./microagent-management-main";
 import { MicroagentManagementUpsertMicroagentModal } from "./microagent-management-upsert-microagent-modal";
@@ -105,7 +110,9 @@ export function MicroagentManagementContent() {
     setLearnThisRepoModalVisible,
   } = useMicroagentManagementStore();
 
-  const { providers } = useUserProviders();
+  const { providers, isLoadingSettings } = useUserProviders();
+  const studio = useProductionHome();
+  const labels = useStudioCopy();
 
   const { t } = useTranslation();
 
@@ -316,32 +323,34 @@ export function MicroagentManagementContent() {
     </>
   );
 
+  const compact = width < 1024;
   const providersAreSet = providers.length > 0;
-
-  if (width < 1024) {
-    return (
-      <div className="w-full h-full flex flex-col gap-6">
-        <div className="w-full rounded-lg border border-[#525252] bg-[#24272E] max-h-[494px] min-h-[494px]">
-          {providersAreSet && (
-            <MicroagentManagementSidebar
-              isSmallerScreen
-              providers={providers}
-            />
-          )}
-        </div>
-        <div className="w-full rounded-lg border border-[#525252] bg-[#24272E] flex-1 min-h-[494px]">
-          <MicroagentManagementMain />
-        </div>
-        {renderModals()}
-      </div>
-    );
-  }
-
+  const actions = (
+    <div className="oh-agent-links">
+      {!providersAreSet && !isLoadingSettings && (
+        <Link to="/settings/integrations">
+          <Blocks size={18} />
+          {t(I18nKey.SETTINGS$NAV_INTEGRATIONS)}
+        </Link>
+      )}
+      {studio && (
+        <Link to="/" state={{ studioView: "templates" }}>
+          <Layers3 size={18} />
+          {labels.templates}
+        </Link>
+      )}
+    </div>
+  );
   return (
-    <div className="w-full h-full flex rounded-lg border border-[#525252] bg-[#24272E] overflow-hidden">
-      {providersAreSet && <MicroagentManagementSidebar providers={providers} />}
-      <div className="flex-1">
-        <MicroagentManagementMain />
+    <div className="oh-agent-space" data-compact={compact}>
+      {providersAreSet && (
+        <MicroagentManagementSidebar
+          isSmallerScreen={compact}
+          providers={providers}
+        />
+      )}
+      <div className="oh-agent-panel">
+        <MicroagentManagementMain actions={actions} />
       </div>
       {renderModals()}
     </div>

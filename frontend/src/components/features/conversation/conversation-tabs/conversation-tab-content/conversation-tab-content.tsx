@@ -98,28 +98,30 @@ export function ConversationTabContent() {
     isPlannerActive,
   ]);
 
-  if (shouldShownAgentLoading) {
-    return <ConversationLoading />;
-  }
-
+  // A reconnect must not discard edits in an already opened team plan.
+  const loading = shouldShownAgentLoading;
   return (
     <TabContainer>
-      {!isProduction && <ConversationTabTitle title={conversationTabTitle} />}
+      {!isProduction && !loading && (
+        <ConversationTabTitle title={conversationTabTitle} />
+      )}
       <TabContentArea>
-        <PlanSlot active={isProduction} key={conversationId} />
-        {tabs.map(({ key, component: Component, isActive }) => (
-          <TabWrapper
-            // Force Terminal tab remount to reset XTerm buffer/state when conversationId changes
-            key={
-              key === "terminal" || key === "vscode"
-                ? `${key}-${conversationId}`
-                : key
-            }
-            isActive={isActive}
-          >
-            <Component />
-          </TabWrapper>
-        ))}
+        <PlanSlot active={isProduction && !loading} key={conversationId} />
+        {loading && <ConversationLoading key={`loading-${conversationId}`} />}
+        {!loading &&
+          tabs.map(({ key, component: Component, isActive }) => (
+            <TabWrapper
+              // Force Terminal tab remount to reset XTerm buffer/state when conversationId changes
+              key={
+                key === "terminal" || key === "vscode"
+                  ? `${key}-${conversationId}`
+                  : key
+              }
+              isActive={isActive}
+            >
+              <Component />
+            </TabWrapper>
+          ))}
       </TabContentArea>
     </TabContainer>
   );

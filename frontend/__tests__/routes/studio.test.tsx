@@ -139,7 +139,15 @@ describe("Studio workspace", () => {
 
   it("allows planning and search while the server is offline", async () => {
     const user = userEvent.setup();
-    const { container } = render(<Site config={{ origin }} />);
+    const { container } = render(
+      <Site
+        config={{
+          origin,
+          download: "/OpenHands-Studio.zip",
+          installGuide: "https://example.org/DEPLOY.ru.md",
+        }}
+      />,
+    );
     await user.click(screen.getByRole("button", { name: /Feature delivery/ }));
     await user.type(screen.getByLabelText("PRODUCTION$GOAL"), "Calendar sync");
     await user.click(screen.getByRole("button", { name: "Save plan" }));
@@ -154,6 +162,19 @@ describe("Studio workspace", () => {
     await user.keyboard("{Control>}k{/Control}");
     await user.type(screen.getByRole("searchbox"), "CALENDAR");
     expect(screen.getByText("Calendar sync")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Downloads" }));
+    for (const name of ["OpenHands-Studio.zip", "OpenHands-Cloudflare.zip"]) {
+      const link = screen.getByRole("link", { name });
+      expect(link).toHaveAttribute("href", `/${name}`);
+      expect(link).toHaveAttribute("download");
+    }
+    expect(
+      screen.getByRole("link", { name: "Installation guide" }),
+    ).toHaveAttribute("href", "https://example.org/DEPLOY.ru.md");
+    expect(screen.getByRole("link", { name: /SHA-256/ })).toHaveAttribute(
+      "href",
+      "/SHA256SUMS.txt",
+    );
     expect(container.querySelector("iframe")).toBeNull();
   });
 

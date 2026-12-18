@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ConnectToProviderMessage } from "./connect-to-provider-message";
 import { RepositorySelectionForm } from "./repo-selection-form";
 import { useUserProviders } from "#/hooks/use-user-providers";
@@ -8,6 +9,7 @@ interface RepoConnectorProps {
 }
 
 export function RepoConnector({ onRepoSelection }: RepoConnectorProps) {
+  const { t } = useTranslation();
   const { providers, isLoadingSettings } = useUserProviders();
 
   const providersAreSet = providers.length > 0;
@@ -17,7 +19,8 @@ export function RepoConnector({ onRepoSelection }: RepoConnectorProps) {
       data-testid="repo-connector"
       className="w-full flex flex-col gap-6 rounded-[12px] p-[20px] border border-[#727987] bg-[#26282D] min-h-[263.5px] relative"
     >
-      {!providersAreSet && <ConnectToProviderMessage />}
+      {isLoadingSettings && <p role="status">{t("HOME$LOADING")}</p>}
+      {!isLoadingSettings && !providersAreSet && <ConnectToProviderMessage />}
       {providersAreSet && (
         <RepositorySelectionForm
           onRepoSelection={onRepoSelection}

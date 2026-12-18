@@ -26,6 +26,7 @@ interface ConversationState {
   loadingImages: string[]; // Image names currently being processed
   messageToSend: IMessageToSend | null;
   shouldShownAgentLoading: boolean;
+  agentLoadingStatus: string | null;
   submittedMessage: string | null;
   shouldHideSuggestions: boolean; // New state to hide suggestions when input expands
   hasRightPanelToggled: boolean;
@@ -36,7 +37,10 @@ interface ConversationState {
 interface ConversationActions {
   setIsRightPanelShown: (isRightPanelShown: boolean) => void;
   setSelectedTab: (selectedTab: ConversationTab | null) => void;
-  setShouldShownAgentLoading: (shouldShownAgentLoading: boolean) => void;
+  setShouldShownAgentLoading: (
+    shouldShownAgentLoading: boolean,
+    status?: string,
+  ) => void;
   setShouldHideSuggestions: (shouldHideSuggestions: boolean) => void;
   addImages: (images: File[]) => void;
   addFiles: (files: File[]) => void;
@@ -77,6 +81,7 @@ export const useConversationStore = create<ConversationStore>()(
       loadingImages: [],
       messageToSend: null,
       shouldShownAgentLoading: false,
+      agentLoadingStatus: null,
       submittedMessage: null,
       shouldHideSuggestions: false,
       hasRightPanelToggled: true,
@@ -90,8 +95,15 @@ export const useConversationStore = create<ConversationStore>()(
       setSelectedTab: (selectedTab) =>
         set({ selectedTab }, false, "setSelectedTab"),
 
-      setShouldShownAgentLoading: (shouldShownAgentLoading) =>
-        set({ shouldShownAgentLoading }, false, "setShouldShownAgentLoading"),
+      setShouldShownAgentLoading: (shouldShownAgentLoading, status) =>
+        set(
+          {
+            shouldShownAgentLoading,
+            agentLoadingStatus: shouldShownAgentLoading ? status || null : null,
+          },
+          false,
+          "setShouldShownAgentLoading",
+        ),
 
       setShouldHideSuggestions: (shouldHideSuggestions) =>
         set({ shouldHideSuggestions }, false, "setShouldHideSuggestions"),
