@@ -463,11 +463,10 @@ describe("RepoConnector", () => {
   it("should not display a button to settings if the user is signed in with their git provider", async () => {
     renderRepoConnector();
 
-    await waitFor(() => {
-      expect(
-        screen.queryByTestId("navigate-to-settings-button"),
-      ).not.toBeInTheDocument();
-    });
+    await screen.findByTestId("git-provider-dropdown");
+    expect(
+      screen.queryByTestId("navigate-to-settings-button"),
+    ).not.toBeInTheDocument();
   });
 
   it("should display a button to settings if the user needs to sign in with their git provider", async () => {
@@ -490,6 +489,10 @@ describe("RepoConnector", () => {
     expect(providerLinks.length).toBe(0);
 
     expect(goToSettingsButton).toBeInTheDocument();
+    expect(goToSettingsButton).toHaveAttribute(
+      "href",
+      "/settings/integrations",
+    );
 
     await userEvent.click(goToSettingsButton);
     await screen.findByTestId("git-settings-screen");
